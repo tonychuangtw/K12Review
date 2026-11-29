@@ -1,9 +1,10 @@
-STATUS: blocked
+STATUS: done
 OBJECTIVE: 吳敏男 2026/11/27 國文補習複習；字形與改錯字逐筆手寫
-NEXT_ACTION: Tony 核准 11/27 課程上線後，將 chinese/wu-20261127 合入 main，驗收正式站日曆及手寫格，補維護記錄
+NEXT_ACTION: 本堂已發布並驗收正式站，維護記錄已更新
 VALIDATION: 6 段、26 題（18 手寫含 5 題改錯字）；本堂 6 組配對通過操作及排版檢查，18 字注音逐字符合教育部簡編本；已跑完複習、測驗計分、精熟度保存、錯題重練。全站元件稽核的 16 組文字重疊與 main 的檢查報告完全相同。
-BLOCKERS: 等 Tony 自 11/29 核准 11/27 補習課發布；另案 Duo 橫向學習範圍面板仍待核准（chinese/duo-grade-menu）
-PATHS: js/data/tutor.js、js/app.js、strokes/；分支 chinese/wu-20261127
+BLOCKERS: 本堂無。另案 Duo 橫向學習範圍面板仍待核准（chinese/duo-grade-menu）
+PATHS: js/data/tutor.js、js/app.js、strokes/；https://tony-plans.pages.dev/chinese/k12review-tutor
+正式站：Pages 46273771612 成功；日曆點選 11/27 顯示六段，實測改錯字手寫格，教材檔案與驗收版逐位元相同。
 UPDATED: 2026-11-29 台北
 
 ---
