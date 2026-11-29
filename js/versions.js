@@ -1,5 +1,6 @@
 /* 版本紀錄（新版在最上面）。每次改版在最上方加一條：{ v, date, items: [...] } */
 window.APP_VERSIONS = [
+  { v: "v140", date: "2026-11-29", items: ["補習複習的字形題可以直接逐筆手寫。11 月 27 日吳敏男國文課已加入看注音寫國字和改錯字練習。"] },
   {
     v: "v139", date: "2026-10-21", items: [
       "**LINE／Telegram 內建瀏覽器的登入改版**：跳不出去的時候（例如 Android 的 Telegram），右上角不再放 Google 登入鈕，改成「App 內不能登入」＋「複製網址」，複製後貼到 Safari／Chrome 開就能登入；iPhone 還會多一顆「用 Safari 開」。"

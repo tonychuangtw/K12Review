@@ -390,19 +390,20 @@
      item：{ t:'write', ch:'紋', zhuyin, pinyin, hint:'皺紋、紋路', options:[4個形近字], ai:正解索引 }
      ── 手寫格靠 q.item.answer 取要寫的字，所以這裡把 answer 換成那個字；
         筆順資料載不到時 hqFallback 會把 q.hw 關掉改用選擇題，所以 options/correct 也要備好。*/
-  function buildEduWriteQ(item) {
+  function buildBankWriteQ(item, cat) {
     var zy = state.phon === 'zhuyin' ? item.zhuyin : (item.pinyin || item.zhuyin);
     // 提示詞一定要把要寫的那個字挖掉（牽扯 → 牽□）。
     // 2026-09-13 Tony 回報：「那個字都在上面了，沒效果，練習寫照抄而已」。
     var hint = String(item.hint || '').split(item.ch).join('□');
     return {
-      type: 'eduKx',
+      type: cat,
       item: { id: item.id, answer: item.ch, zhuyin: item.zhuyin, pinyin: item.pinyin,
               book: item.book, lesson: item.lesson },
       question: '【' + [item.book, item.lesson].filter(Boolean).join(' ') + '】' +
-        '「' + hint + '」的□讀「' + zy + '」——請在下面的格子裡手寫這個字',
+        (item.wrongChar ? item.q + '。請手寫正確的字（' + zy + '）' :
+          '「' + hint + '」的□讀「' + zy + '」——請在下面的格子裡手寫這個字'),
       options: (item.options || []).slice(),
-      correct: item.ai,
+      correct: cat === 'eduKx' ? item.ai : item.answer,
       explain: (item.exp || '') + '\n正確答案：' + item.ch
     };
   }
@@ -2208,7 +2209,7 @@
   function buildEntryQ(e) {
     var it = findItem(e.t, e.id);
     if (!it) return null;
-    if (e.t === 'eduKx' && it.t === 'write') return buildEduWriteQ(it);
+    if ((e.t === 'eduKx' || e.t === 'tutorCustom') && it.t === 'write') return buildBankWriteQ(it, e.t);
     if (isBankCat(e.t)) {
       var q = buildCustomQ(it);
       q.type = e.t;
@@ -2344,7 +2345,7 @@
     if (!q) { quiz.i++; if (quiz.i < quiz.entries.length) return renderQ(); return finishRound(); }
     if (hwEntry(e)) {
       q.hw = true;   // 手寫來源的字形題：測驗裡也用手寫作答
-      if (e.t !== 'eduKx') {     // 康軒版的手寫題在 buildEduWriteQ 裡已經寫好題幹
+      if (e.t === 'chars') {
         q.question = q.item.sentence + '\n括號中讀「' +
           (state.phon === 'zhuyin' ? q.item.zhuyin : q.item.pinyin) + '」— 請在下面的格子裡手寫這個字';
       }
@@ -2561,8 +2562,8 @@
   // 這個字形題是否該用手寫出題：entry 明確標了 hw，或錯題本裡這題是手寫來源（wr）
   function hwEntry(e) {
     // 康軒版「生字表・字音字形」的手寫題：題目自己標 t:'write'
-    if (e.t === 'eduKx') {
-      var eit = findItem('eduKx', e.id);
+    if (e.t === 'eduKx' || e.t === 'tutorCustom') {
+      var eit = findItem(e.t, e.id);
       return !!(eit && eit.t === 'write');
     }
     if (e.t !== 'chars') return false;
@@ -2695,12 +2696,12 @@
       logAnswer(q, null, ok);
       logGen(q, e, ok);
     }
-    if (ok) touchWrongOnCorrect('chars', q.item.id);
+    if (ok) touchWrongOnCorrect(e.t, q.item.id);
     else {
       quiz.wrongNow.push(e);
-      if (quiz.round === 1) addWrong('chars', q.item.id, true);
+      if (quiz.round === 1) addWrong(e.t, q.item.id, true);
     }
-    bumpStat('chars', ok);
+    bumpStat(e.t, ok);
     logAct('chinese', quizAct(), ok);
     if (quiz.mode !== 'daily') $('quizScore').textContent = '得分 ' + quiz.score;
     if (quiz.mode === 'daily') saveDailyRun(quiz.i + 1);

@@ -1,4 +1,14 @@
-STATUS: done
+STATUS: blocked
+OBJECTIVE: 吳敏男 2026/11/27 國文補習複習；字形與改錯字逐筆手寫
+NEXT_ACTION: Tony 核准 11/27 課程上線後，將 chinese/wu-20261127 合入 main，驗收正式站日曆及手寫格，補維護記錄
+VALIDATION: 6 段、26 題（18 手寫含 5 題改錯字）；本堂 6 組配對通過操作及排版檢查，18 字注音逐字符合教育部簡編本；已跑完複習、測驗計分、精熟度保存、錯題重練。全站元件稽核的 16 組文字重疊與 main 的檢查報告完全相同。
+BLOCKERS: 等 Tony 自 11/29 核准 11/27 補習課發布；另案 Duo 橫向學習範圍面板仍待核准（chinese/duo-grade-menu）
+PATHS: js/data/tutor.js、js/app.js、strokes/；分支 chinese/wu-20261127
+UPDATED: 2026-11-29 台北
+
+---
+
+PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/20 國文補習複習，白居易〈賦得古原草送別〉
 NEXT_ACTION: 本堂已發布並完成正式站驗收
 VALIDATION: 題庫、注音及教育部既有題庫比對通過；瀏覽器指定 11/20 日曆走完四段與八題總測驗，確認精熟度保存；本堂四組配對的操作與圖文檢查通過

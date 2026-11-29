@@ -25,6 +25,11 @@ if (fs.existsSync(eduFile)) {
   });
 }
 
+eval(fs.readFileSync(path.join(ROOT, 'js/data/tutor.js'), 'utf8'));
+for (const session of window.APP_TUTOR) {
+  for (const q of session.qs) if (q.t === 'write') chars.push(q.ch);
+}
+
 const missing = [];
 chars.forEach(function (ch) {
   if (!ch || KNOWN_NO_DATA.indexOf(ch) >= 0) return;

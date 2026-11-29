@@ -1415,7 +1415,8 @@ async (js) => {
     String(await js(`document.getElementById('tutorCalTitle').textContent`)));
   check('日曆上有補習的那一天會亮起來',
     await js(`document.querySelectorAll('#tutorCalGrid .cal-day.has').length >= 1`));
-  await js(`document.querySelector('#tutorCalGrid .cal-day.has').click()`);
+  await js(`Array.from(document.querySelectorAll('#tutorCalList .card')).find(
+    b => b.textContent.includes('2026-11-27')).click()`);
   // 日曆預設停在本月，點到的不一定是 APP_TUTOR[0]；照標題找出畫面上那一堂（2026-10-04：本月只有新加的那堂時測試會對錯堂）
   await js(`window.__TT = window.APP_TUTOR.filter(function(t){
     return document.getElementById('tutorTitle').textContent.indexOf(t.title) >= 0; })[0] || window.APP_TUTOR[0]; true`);
@@ -1499,7 +1500,13 @@ async (js) => {
   for (let i = 0; i < tutorTotal; i++) {
     await js(`(function(){ var id = window.QuizDebug.id();
       var it = window.APP_DATA.tutorCustom.filter(function(x){ return x.id === id; })[0];
-      if (it) document.querySelectorAll('#quizOptions .q-opt')[it.answer].click(); })()`);
+      if (it.t === 'write') {
+        if (document.getElementById('quizHwWrap').classList.contains('hidden') ||
+            !document.getElementById('quizOptions').classList.contains('hidden') ||
+            window.__hw.char !== it.ch || document.getElementById('quizQuestion').textContent.includes(it.ch))
+          throw new Error('手寫格或題幹錯誤：' + it.id);
+        window.__hw.onComplete({ totalMistakes: 0 });
+      } else document.querySelectorAll('#quizOptions .q-opt')[it.answer].click(); })()`);
     await sleep(200);
     await js(`(function(){ var c = document.getElementById('quizChk');
       if (c && !c.classList.contains('hidden')) {

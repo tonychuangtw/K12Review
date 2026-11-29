@@ -1100,6 +1100,12 @@ console.log('歷屆學測');
       if (qids.has(q.id)) bad.push(qt + ' 題目 id 重複');
       qids.add(q.id);
       if (!(q.q || '').trim()) bad.push(qt + ' 沒有題幹');
+      if (q.t === 'write') {
+        if (!q.zhuyin || !q.pinyin || !q.ch || !(q.hint || '').includes(q.ch) ||
+            (q.options || [])[q.answer] !== q.ch) bad.push(qt + ' 手寫提示或正解不完整');
+        if (!q.ch || !fs.existsSync(path.join(root, 'strokes', 'u' + q.ch.codePointAt(0).toString(16) + '.json')))
+          bad.push(qt + ' 手寫筆順缺檔');
+      }
       if (!Array.isArray(q.options) || q.options.length !== 4) bad.push(qt + ' 選項要 4 個');
       if (!(q.answer >= 0 && q.answer < (q.options || []).length)) bad.push(qt + ' 答案索引超出選項');
       if (!(q.exp || '').trim()) bad.push(qt + ' 沒有解析');
