@@ -1,4 +1,14 @@
-STATUS: done
+STATUS: in-progress
+OBJECTIVE: 持續以 Codex 擴充 LanExamMock 五級原創英檢題庫，閱讀優先；依 Tony 11/30 指示，批數不設上限。
+NEXT_ACTION: 進入 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md 及遠端工作分支最近提交，從最後驗收的位置接續。每批完成即開始下一批，直到 Tony 叫停或額度用完。
+VALIDATION: 在 LanExamMock 跑 node test/test.js 及 git diff --check，核對各級新增資料確實載入，再 commit、push 工作分支。
+BLOCKERS: 擴題無阻礙；英檢正式發布另待 Tony 授權。
+PATHS: ~/TelegramClaude/LanExamMock/PROGRESS-reading.md；chinese/reading-20261126
+UPDATED: 2026-11-30 台北
+
+---
+
+PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/27 國文補習複習；字形與改錯字逐筆手寫
 NEXT_ACTION: 本堂已發布並驗收正式站，維護記錄已更新
 VALIDATION: 6 段、26 題（18 手寫含 5 題改錯字）；本堂 6 組配對通過操作及排版檢查，18 字注音逐字符合教育部簡編本；已跑完複習、測驗計分、精熟度保存、錯題重練。全站元件稽核的 16 組文字重疊與 main 的檢查報告完全相同。
