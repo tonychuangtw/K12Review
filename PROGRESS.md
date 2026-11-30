@@ -1,6 +1,6 @@
 STATUS: in-progress
 OBJECTIVE: 持續以 Codex 擴充 LanExamMock 五級原創英檢題庫，閱讀優先；依 Tony 11/30 指示，批數不設上限。
-NEXT_ACTION: 進入 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md 及遠端工作分支最近提交，從最後驗收的位置接續。第 87 批 36c1253 已驗收，五級各新增一篇，共 28 題；後續依各級正式題型及推論難度擴寫。每批完成即開始下一批，直到 Tony 叫停或額度用完。
+NEXT_ACTION: 進入 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md 及遠端工作分支最近提交，從最後驗收的位置接續。第 88 批 25588b9 已驗收，五級各新增一篇，共 28 題；後續依各級正式題型及推論難度擴寫。每批完成即開始下一批，直到 Tony 叫停或額度用完。
 VALIDATION: 在 LanExamMock 跑 node test/test.js 及 git diff --check，核對各級新增資料確實載入，再 commit、push 工作分支。
 BLOCKERS: 擴題無阻礙；英檢正式發布另待 Tony 授權。
 PATHS: ~/TelegramClaude/LanExamMock/PROGRESS-reading.md；chinese/reading-20261126
