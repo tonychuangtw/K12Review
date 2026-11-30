@@ -23,9 +23,3 @@ else
 fi
 bash "$scripts/tg-send.sh" chinese <<< "$msg"
 echo "$tip" > "$state_dir/last"
-# Allow one ordinary, same-line wake per stalled commit. A stopped or exhausted
-# worker must not accumulate a queue of repeated wake requests.
-if [[ "$old" == "$tip" && "$(cat "$state_dir/woken" 2>/dev/null || true)" != "$tip" ]]; then
-  ssh -o BatchMode=yes -o ConnectTimeout=8 tony@192.168.1.154 'test "$(cat ~/.claude/channels/telegram-chinese/engine)" = codex-neutral && bash ~/TelegramClaude/claude-shared/machines/claudebot500/tg-sessions/tg-wake-line.sh chinese'
-  echo "$tip" > "$state_dir/woken"
-fi
