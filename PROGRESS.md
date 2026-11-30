@@ -4,6 +4,7 @@ NEXT_ACTION: 進入 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md 及�
 VALIDATION: 在 LanExamMock 跑 node test/test.js 及 git diff --check，核對各級新增資料確實載入，再 commit、push 工作分支。
 BLOCKERS: 擴題無阻礙；英檢正式發布另待 Tony 授權。
 PATHS: ~/TelegramClaude/LanExamMock/PROGRESS-reading.md；chinese/reading-20261126
+回報：runner 的 chinese-cambridge-progress.timer 每 15 分鐘核對遠端並回報；連續相同提交最多喚醒 chinese 一次。Tony 叫停或額度用完時設定本檔狀態並停用此 timer。
 UPDATED: 2026-11-30 台北
 
 ---
