@@ -280,3 +280,4 @@ node test/test.js
 | e5b-add29.jsonl / e8b-add29.jsonl | 五下、八下逐題詳解（12/02） | 各 3 題 |
 | e5-add28.jsonl / e8-add29.jsonl | 五上、八上逐題詳解（12/02） | 各 3 題 |
 | e5b-add30.jsonl / e8b-add30.jsonl | 五下、八下逐題詳解（12/02） | 各 3 題 |
+| e5-add29.jsonl / e8-add30.jsonl | 五上、八上逐題詳解（12/02） | 各 3 題 |
