@@ -1,13 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: Tony 12/01 12:40：K12 小五、國二截圖五科各自翻倍，新題附詳解；LanExamMock 劍橋先停止擴題，全面補齊既有題詳解。
-NEXT_ACTION: 五線並行，主線補兩年級上冊自然。劍橋四線接續 KET p3-w1 #41–50 與 #71 起、CAE reading-gap-w17 末兩組、CAE reading-head-w6 與 PET listening-w1。劍橋擴題繼續暫停。
+NEXT_ACTION: 五線並行，主線補兩年級上冊社會。劍橋四線接續 KET p3-w1 #81 起、其他仍有短解的句子還原與標題配對、PET listening-w1 第三篇起。劍橋擴題繼續暫停。
 VALIDATION: K12 重建 counts、node test/test.js、node test/zy-check.js、git diff --check；劍橋核對題目與答案未動、詳解可呈現，node test/test.js、git diff --check。
 BLOCKERS: 正式發布另待 Tony 授權。
 PATHS: 本 repo 原創題庫；../LanExamMock 工作分支 chinese/reading-20261126。
 回報：runner 的 chinese-cambridge-progress.timer（每 15 分回報）與 chinese-cambridge-continue.timer（僅 codex 當班時喚醒）都只在本檔 STATUS: in-progress 時動作，暫停期間自動靜音，timer 本身未停用。
 固定起點／目標（全年科目卡）：小五國語 393→786、國二國語 470→940，兩年級英文、數學、自然、社會各 576→1152。合計須新增 5471 個卡片計數單位。
-本輪已驗收：五、八年級上冊英文各增九題附詳解（22d6a45a）。全年國語小五 439、國二 516；兩年級數學與英文各 855，自然與社會各 846，十張卡尚差 3183。英文既有兩組重複題（e5320/e2044、e6780/e2564）。劍橋補強 62 則全英文詳解，另校訂七個還原選句與一個聽力選項（0714212）。
-UPDATED: 2026-12-01 23:19 台北
+本輪已驗收：五、八年級上冊自然各增九題附詳解（32c11e3f）。全年國語小五 439、國二 516；兩年級數學、英文、自然各 855，社會各 846，十張卡尚差 3165。英文既有兩組重複題（e5320/e2044、e6780/e2564）。劍橋補強 72 則全英文詳解，校訂九處還原選句及一個 KET 例句（31faa90）。
+UPDATED: 2026-12-01 23:24 台北
 
 ---
 
