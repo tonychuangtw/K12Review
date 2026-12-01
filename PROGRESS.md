@@ -1,12 +1,12 @@
 STATUS: in-progress
 OBJECTIVE: 持續以 Codex 擴充 LanExamMock 五級原創英檢題庫，閱讀優先；依 Tony 11/30 指示，批數不設上限。
-NEXT_ACTION: Tony 11/30 選 B：由 codex 續做（12/01 切回 codex）。進 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md，從第 166 批開始（第 165 批 c22bf7b 已驗收）；每批完成即開始下一批，直到 Tony 叫停或額度用完；額度用完時把本檔 STATUS 改 paused（兩個 timer 自動靜音）。
+NEXT_ACTION: Tony 11/30 選 B：由 codex 續做（12/01 切回 codex）。進 ~/TelegramClaude/LanExamMock，讀 PROGRESS-reading.md，從第 167 批開始（第 166 批 61cf19b 已驗收）；每批完成即開始下一批，直到 Tony 叫停或額度用完；額度用完時把本檔 STATUS 改 paused（兩個 timer 自動靜音）。
 VALIDATION: 在 LanExamMock 同一個 set -e shell 跑 node test/test.js 及 git diff --check，核對各級新增資料確實載入，再 commit、push 工作分支。
 BLOCKERS: 擴題無阻礙；英檢正式發布另待 Tony 授權。
 PATHS: ~/TelegramClaude/LanExamMock/PROGRESS-reading.md；chinese/reading-20261126
 回報：runner 的 chinese-cambridge-progress.timer（每 15 分回報）與 chinese-cambridge-continue.timer（僅 codex 當班時喚醒）都只在本檔 STATUS: in-progress 時動作，暫停期間自動靜音，timer 本身未停用。
-第 165 批驗收（Codex 12/01）：c22bf7b 五級各一篇共 28 題，node test/test.js 141069 passed 0 failed，git diff --check 通過，五檔皆可載入。
-UPDATED: 2026-12-01 10:58 台北
+第 166 批驗收（Codex 12/01）：61cf19b 五級各一篇共 28 題，node test/test.js 141173 passed 0 failed，git diff --check 通過，五檔皆可載入。
+UPDATED: 2026-12-01 11:02 台北
 
 ---
 
