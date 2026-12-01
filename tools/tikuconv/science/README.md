@@ -96,6 +96,7 @@
 | n5b-add20.jsonl | 五下逐題詳解（12/01） | 9 題 |
 | n8b-add19.jsonl | 八下逐題詳解（12/01） | 9 題 |
 | n5-add20.jsonl / n8-add20.jsonl | 五上、八上詳解（12/02） | 各 9 題 |
+| n5b-add21.jsonl / n8b-add20.jsonl | 五下、八下詳解（12/02） | 各 9 題 |
 
 重建：
 
@@ -219,7 +220,9 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n5b-add20.jsonl \
   tools/tikuconv/science/n8b-add19.jsonl \
   tools/tikuconv/science/n5-add20.jsonl \
-  tools/tikuconv/science/n8-add20.jsonl
+  tools/tikuconv/science/n8-add20.jsonl \
+  tools/tikuconv/science/n5b-add21.jsonl \
+  tools/tikuconv/science/n8b-add20.jsonl
 node test/test.js
 ```
 
