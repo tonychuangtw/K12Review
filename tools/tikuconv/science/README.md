@@ -33,6 +33,7 @@
 | n6b-add4.jsonl | 自然六下加題（2026-08-26，改走具體事實題路線後重做，補到每單元 32 題） | — |
 | n5-add4.jsonl | 五上逐題詳解（12/01） | 9 題 |
 | n8-add4.jsonl | 八上逐題詳解（12/01） | 9 題 |
+| n5b-add5.jsonl | 五下逐題詳解（12/01） | 9 題 |
 
 重建：
 
@@ -92,7 +93,8 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n6-add3.jsonl \
   tools/tikuconv/science/n6b-add4.jsonl \
   tools/tikuconv/science/n5-add4.jsonl \
-  tools/tikuconv/science/n8-add4.jsonl
+  tools/tikuconv/science/n8-add4.jsonl \
+  tools/tikuconv/science/n5b-add5.jsonl
 node test/test.js
 ```
 
