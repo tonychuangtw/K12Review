@@ -35,6 +35,8 @@ o8b-add6.jsonl：八下九個單元各新增一題，附詳解。
 
 o5-add6.jsonl：五上九個單元各新增一題，附詳解。
 
+o8-add7.jsonl：八上九個單元各新增一題，附詳解。
+
 重建：
 
 ```bash
@@ -101,7 +103,8 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o8-add6.jsonl \
   tools/tikuconv/social/o5b-add6.jsonl \
   tools/tikuconv/social/o8b-add6.jsonl \
-  tools/tikuconv/social/o5-add6.jsonl
+  tools/tikuconv/social/o5-add6.jsonl \
+  tools/tikuconv/social/o8-add7.jsonl
 node test/test.js
 ```
 
