@@ -104,7 +104,8 @@ node tools/tikuconv/build-bank.js english js/data/english.js $EF/header.txt --re
   $EF/e8-add12.jsonl \
   $EF/e5b-add12.jsonl \
   $EF/e8b-add12.jsonl \
-  $EF/e5-add12.jsonl
+  $EF/e5-add12.jsonl \
+  $EF/e8-add13.jsonl
 node test/test.js
 ```
 
@@ -201,3 +202,4 @@ node test/test.js
 | e5b-add12.jsonl | 五下逐題詳解（12/01） | 9 題 |
 | e8b-add12.jsonl | 八下逐題詳解（12/01） | 9 題 |
 | e5-add12.jsonl | 五上逐題詳解（12/01） | 9 題 |
+| e8-add13.jsonl | 八上逐題詳解（12/01） | 9 題 |
