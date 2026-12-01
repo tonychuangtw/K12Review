@@ -9,6 +9,8 @@
 「檔案順序 → 檔內順序」重編號，加在尾巴既有題目的 id 才不會位移（id 一變，使用者的
 錯題本就會對到別題）。新題的 `book`／`lesson` 照舊填，前端依這兩個欄位分單元。
 
+o5-add3.jsonl：五上九個單元各新增一題，附詳解。
+
 重建：
 
 ```bash
@@ -62,7 +64,8 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5-add2.jsonl \
   tools/tikuconv/social/o5b-add3.jsonl \
   tools/tikuconv/social/o6-add3.jsonl \
-  tools/tikuconv/social/o6b-add3.jsonl
+  tools/tikuconv/social/o6b-add3.jsonl \
+  tools/tikuconv/social/o5-add3.jsonl
 node test/test.js
 ```
 
