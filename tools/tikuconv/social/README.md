@@ -92,6 +92,8 @@ o5b-add17.jsonl：五下九個單元各新增一題，附詳解。
 o8b-add17.jsonl：八下九個單元各新增一題，附詳解。
 o5-add17.jsonl：五上九個單元各新增一題，附詳解。
 o8-add18.jsonl：八上九個單元各新增一題，附詳解。
+o5b-add18.jsonl：五下九個單元各新增一題，附詳解。
+o8b-add18.jsonl：八下九個單元各新增一題，附詳解。
 
 重建：
 
@@ -204,7 +206,9 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5b-add17.jsonl \
   tools/tikuconv/social/o8b-add17.jsonl \
   tools/tikuconv/social/o5-add17.jsonl \
-  tools/tikuconv/social/o8-add18.jsonl
+  tools/tikuconv/social/o8-add18.jsonl \
+  tools/tikuconv/social/o5b-add18.jsonl \
+  tools/tikuconv/social/o8b-add18.jsonl
 node test/test.js
 ```
 
