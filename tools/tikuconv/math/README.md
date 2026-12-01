@@ -117,6 +117,7 @@
 | m8-add19.jsonl | 八上逐題詳解（12/01） | 9 題 |
 | m5b-add19.jsonl | 五下逐題詳解（12/01） | 9 題 |
 | m8b-add19.jsonl | 八下逐題詳解（12/01） | 9 題 |
+| m5-add20.jsonl / m8-add20.jsonl | 五上、八上逐題詳解（12/02） | 各 9 題 |
 
 重建：
 
@@ -282,7 +283,9 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m5-add19.jsonl \
   $MF/m8-add19.jsonl \
   $MF/m5b-add19.jsonl \
-  $MF/m8b-add19.jsonl
+  $MF/m8b-add19.jsonl \
+  $MF/m5-add20.jsonl \
+  $MF/m8-add20.jsonl
 node test/test.js
 ```
 
