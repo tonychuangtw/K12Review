@@ -267,3 +267,4 @@ node test/test.js
 | e5-add21.jsonl / e8-add22.jsonl | 五上、八上逐題詳解（12/02） | 各 3 題 |
 | e5b-add23.jsonl / e8b-add23.jsonl | 五下、八下逐題詳解（12/02） | 各 3 題 |
 | e5-add22.jsonl / e8-add23.jsonl | 五上、八上逐題詳解（12/02） | 各 3 題 |
+| e5b-add24.jsonl / e8b-add24.jsonl | 五下、八下逐題詳解（12/02） | 各 3 題 |
