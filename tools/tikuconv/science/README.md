@@ -62,6 +62,7 @@
 | n5-add11.jsonl | 五上逐題詳解（12/01） | 9 題 |
 | n8-add11.jsonl | 八上逐題詳解（12/01） | 9 題 |
 | n5b-add12.jsonl | 五下逐題詳解（12/01） | 9 題 |
+| n8b-add11.jsonl | 八下逐題詳解（12/01） | 9 題 |
 
 重建：
 
@@ -150,7 +151,8 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n8b-add10.jsonl \
   tools/tikuconv/science/n5-add11.jsonl \
   tools/tikuconv/science/n8-add11.jsonl \
-  tools/tikuconv/science/n5b-add12.jsonl
+  tools/tikuconv/science/n5b-add12.jsonl \
+  tools/tikuconv/science/n8b-add11.jsonl
 node test/test.js
 ```
 
