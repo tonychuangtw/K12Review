@@ -263,7 +263,8 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5b-add30.jsonl \
   tools/tikuconv/social/o8b-add30.jsonl \
   tools/tikuconv/social/o5-add29.jsonl \
-  tools/tikuconv/social/o8-add30.jsonl
+  tools/tikuconv/social/o8-add30.jsonl \
+  tools/tikuconv/social/o5-add30.jsonl
 node test/test.js
 ```
 
@@ -271,3 +272,5 @@ node test/test.js
 ✅正解／❌其他選項為何不對／📚課綱重點）。
 
 sync-js-only.jsonl（12/02）：建置清單補上之前漏列的 40 個 add 檔（o5/o5b/o8/o8b 的 add20–30），並把只存在 js/data/social.js、不在任何 jsonl 的 54 題（五上 15、八上 15、五下 12、八下 12）收進這檔，順序照 js 現況，重建後 id 與題目內容不變（130 題只有選項順序被 build-bank 重新旋轉）。
+
+o5-add30.jsonl：社會五上加題（12/02，補到每單元 64 題的第一批）
