@@ -1,6 +1,6 @@
 STATUS: in-progress
 OBJECTIVE: Tony 12/01 12:40：K12 小五、國二五科各自翻倍，新題附詳解；劍橋站（英檢）先停擴題，補齊既有題詳解。12/02 12:20 Tony「繼續做. 開3線做比較快」→ Claude 接手，三路平行。
-NEXT_ACTION: 三路子代理在 worktree 各自加題並 push 分支：英數自社四科已完成合併、chinese-wt-ms（數學已完成合併）、chinese-wt-zh（國語五類，chinese/k12x2-zh）；各 worktree 的 LANE-PROGRESS.md 記進度。主線定期把三分支 merge 進 chinese/cambridge-handoff-20261130，重產 counts.js、stamp、跑全站測試、抽查品質。三路中斷時照 LANE-PROGRESS.md 重派。劍橋詳解本輪完成（LanExamMock f8c5efd，PROGRESS-reading.md done）；13:48 Tony 選 A：英檢再開三路，worktree ../LanExamMock-wt-{wr,gr,rd}（分支 chinese/cam-{wr,gr,rd}：寫作範文、文法解析、閱讀聽力解析），完成後主線合併回 chinese/reading-20261126 並統一同步 CamReview。 （runner 的 15 分鐘自動回報只認 OBJECTIVE 含 LanExamMock，本輪劍橋暫不動、改由主線每合併一輪自己回報，故刻意不寫該字）
+NEXT_ACTION: 三路子代理在 worktree 各自加題並 push 分支：K12 五科全部完成合併（國語小五 788、國二 941，其餘四科 1152）、chinese-wt-ms（數學已完成合併）、chinese-wt-zh（國語五類，chinese/k12x2-zh）；各 worktree 的 LANE-PROGRESS.md 記進度。主線定期把三分支 merge 進 chinese/cambridge-handoff-20261130，重產 counts.js、stamp、跑全站測試、抽查品質。三路中斷時照 LANE-PROGRESS.md 重派。劍橋詳解本輪完成（LanExamMock f8c5efd，PROGRESS-reading.md done）；13:48 Tony 選 A：英檢再開三路，worktree ../LanExamMock-wt-{wr,gr,rd}（分支 chinese/cam-{wr,gr,rd}：寫作範文、文法解析、閱讀聽力解析），完成後主線合併回 chinese/reading-20261126 並統一同步 CamReview。 （runner 的 15 分鐘自動回報只認 OBJECTIVE 含 LanExamMock，本輪劍橋暫不動、改由主線每合併一輪自己回報，故刻意不寫該字）
 VALIDATION: K12 重建 counts、node test/test.js、node test/zy-check.js、git diff --check；國語另跑 moe-zy-audit.js；主線抽查題目品質（拒收模板題）。
 BLOCKERS: 正式發布（merge main）另待 Tony 授權。
 PATHS: ../chinese-wt-{es,ms,zh}；分支 chinese/k12x2-{es,ms,zh}；../LanExamMock 分支 chinese/reading-20261126。
