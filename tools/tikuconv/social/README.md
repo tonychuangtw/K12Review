@@ -222,9 +222,52 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5-add19.jsonl \
   tools/tikuconv/social/o8-add20.jsonl \
   tools/tikuconv/social/o5b-add20.jsonl \
-  tools/tikuconv/social/o8b-add20.jsonl
+  tools/tikuconv/social/o8b-add20.jsonl \
+  tools/tikuconv/social/sync-js-only.jsonl \
+  tools/tikuconv/social/o5b-add21.jsonl \
+  tools/tikuconv/social/o8b-add21.jsonl \
+  tools/tikuconv/social/o5-add20.jsonl \
+  tools/tikuconv/social/o8-add21.jsonl \
+  tools/tikuconv/social/o5b-add22.jsonl \
+  tools/tikuconv/social/o8b-add22.jsonl \
+  tools/tikuconv/social/o5-add21.jsonl \
+  tools/tikuconv/social/o8-add22.jsonl \
+  tools/tikuconv/social/o5b-add23.jsonl \
+  tools/tikuconv/social/o8b-add23.jsonl \
+  tools/tikuconv/social/o5-add22.jsonl \
+  tools/tikuconv/social/o8-add23.jsonl \
+  tools/tikuconv/social/o5b-add24.jsonl \
+  tools/tikuconv/social/o8b-add24.jsonl \
+  tools/tikuconv/social/o5-add23.jsonl \
+  tools/tikuconv/social/o8-add24.jsonl \
+  tools/tikuconv/social/o5b-add25.jsonl \
+  tools/tikuconv/social/o8b-add25.jsonl \
+  tools/tikuconv/social/o5-add24.jsonl \
+  tools/tikuconv/social/o8-add25.jsonl \
+  tools/tikuconv/social/o5b-add26.jsonl \
+  tools/tikuconv/social/o8b-add26.jsonl \
+  tools/tikuconv/social/o5-add25.jsonl \
+  tools/tikuconv/social/o8-add26.jsonl \
+  tools/tikuconv/social/o5b-add27.jsonl \
+  tools/tikuconv/social/o8b-add27.jsonl \
+  tools/tikuconv/social/o5-add26.jsonl \
+  tools/tikuconv/social/o8-add27.jsonl \
+  tools/tikuconv/social/o5b-add28.jsonl \
+  tools/tikuconv/social/o8b-add28.jsonl \
+  tools/tikuconv/social/o5-add27.jsonl \
+  tools/tikuconv/social/o8-add28.jsonl \
+  tools/tikuconv/social/o5b-add29.jsonl \
+  tools/tikuconv/social/o8b-add29.jsonl \
+  tools/tikuconv/social/o5-add28.jsonl \
+  tools/tikuconv/social/o8-add29.jsonl \
+  tools/tikuconv/social/o5b-add30.jsonl \
+  tools/tikuconv/social/o8b-add30.jsonl \
+  tools/tikuconv/social/o5-add29.jsonl \
+  tools/tikuconv/social/o8-add30.jsonl
 node test/test.js
 ```
 
 撰寫規格見 `PROGRESS.md`（每單元 24 題＝一次段考 3 單元共 72 題；每題附
 ✅正解／❌其他選項為何不對／📚課綱重點）。
+
+sync-js-only.jsonl（12/02）：建置清單補上之前漏列的 40 個 add 檔（o5/o5b/o8/o8b 的 add20–30），並把只存在 js/data/social.js、不在任何 jsonl 的 54 題（五上 15、八上 15、五下 12、八下 12）收進這檔，順序照 js 現況，重建後 id 與題目內容不變（130 題只有選項順序被 build-bank 重新旋轉）。
