@@ -185,7 +185,8 @@ node tools/tikuconv/build-bank.js english js/data/english.js $EF/header.txt --re
   $EF/e5b-add33.jsonl \
   $EF/e8-add31.jsonl \
   $EF/e8-add32.jsonl \
-  $EF/e8-add33.jsonl
+  $EF/e8-add33.jsonl \
+  $EF/e8b-add31.jsonl
 node test/test.js
 ```
 
@@ -340,3 +341,4 @@ node test/test.js
 | e8-add31.jsonl | 英文八上加題（12/02，補到每單元 64 題的第一批） | — |
 | e8-add32.jsonl | 英文八上加題（12/02，補到每單元 64 題的第二批） | — |
 | e8-add33.jsonl | 英文八上加題（12/02，補到每單元 64 題的第三批） | — |
+| e8b-add31.jsonl | 英文八下加題（12/02，補到每單元 64 題的第一批） | — |
