@@ -265,7 +265,8 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5-add29.jsonl \
   tools/tikuconv/social/o8-add30.jsonl \
   tools/tikuconv/social/o5-add30.jsonl \
-  tools/tikuconv/social/o5-add31.jsonl
+  tools/tikuconv/social/o5-add31.jsonl \
+  tools/tikuconv/social/o5-add32.jsonl
 node test/test.js
 ```
 
@@ -277,3 +278,5 @@ sync-js-only.jsonl（12/02）：建置清單補上之前漏列的 40 個 add 檔
 o5-add30.jsonl：社會五上加題（12/02，補到每單元 64 題的第一批）
 
 o5-add31.jsonl：社會五上加題（12/02，補到每單元 64 題的第二批）
+
+o5-add32.jsonl：社會五上加題（12/02，補到每單元 64 題的第三批）
