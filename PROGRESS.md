@@ -4,7 +4,7 @@ NEXT_ACTION: 等三線完成 → 抽查（克漏句用 tools/showgap.js 照網�
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；抽查每線每級一組
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock-wt-{lis,headtf,gap}（分支 chinese/exp-{lis,headtf,gap}-20261202，各線進度看 worktree 的 LANE-PROGRESS.md）；出題規則正本 LanExamMock/docs/authoring-pitfalls.md；派工說明 scratchpad brief-exp.md（重啟後可能消失，規則以 authoring-pitfalls.md 為準）
-UPDATED: 2026-12-02 22:20 台北
+UPDATED: 2026-12-02 22:02 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
