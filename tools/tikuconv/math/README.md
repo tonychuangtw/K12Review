@@ -122,6 +122,7 @@
 | m5-add31.jsonl | 五上加題（12/02，第1–3單元各 10 題，共 30 題） | — |
 | m5-add32.jsonl | 五上加題（12/02，第4–6單元各 10 題，共 30 題） | — |
 | m5-add33.jsonl | 五上加題（12/02，第7–9單元各 10 題，共 30 題） | — |
+| m5b-add31.jsonl | 五下 第1–3單元加題 32 題（分數乘除、小數除法） | — |
 
 重建：
 
@@ -335,7 +336,8 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m8-add30.jsonl \
   $MF/m5-add31.jsonl \
   $MF/m5-add32.jsonl \
-  $MF/m5-add33.jsonl
+  $MF/m5-add33.jsonl \
+  $MF/m5b-add31.jsonl
 node test/test.js
 ```
 
