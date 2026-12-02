@@ -74,7 +74,7 @@
 - 改到概念卡的 viz 或互動元件，另跑 `node test/viz-match.mjs`：把每張「卡片自己有傳資料」的概念卡畫出來，
   檢查那些字有沒有真的出現在圖上。2026-08-29 Tony 回報「高二地理氣候的圖是生物的細胞層次」——
   就是 levels／cycle 兩個元件無視卡片傳進來的 items／steps，改畫自己內建的內容，一次影響 111 張卡
-- 改到前端行為（測驗流程、手寫題、家長檢視）再跑 `node test/browser-smoke.mjs`：無 npm 依賴，用 CDP 驅動 playwright 快取裡的 chrome-headless-shell 真的點過一遍（找不到 shell 會自動跳過）。⚠️ 不要用 `node -e "require('tools/weekly-report.js')"` 檢查語法——那支 require 進去就會真的發週報給 Tony，要檢查語法用 `node --check`
+- 改到前端行為（測驗流程、手寫題、家長檢視）再跑 `node test/browser-smoke.mjs`：無 npm 依賴，用 CDP 驅動 playwright 快取裡的 chrome-headless-shell 真的點過一遍（找不到 shell 會自動跳過）。⚠️ 2026-12-02 起 brain 升 Ubuntu 26.04，playwright 不再提供 chrome-headless-shell（install 會回 not supported），smoke 會印「找不到…」然後跳過；改用完整版 chromium 包一層 `--headless=new` 的 wrapper：`printf '#!/bin/sh\nexec ~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome --headless=new "$@"\n'` 存成可執行檔，`CHROME_SHELL=<該檔> node test/browser-smoke.mjs`（直接指完整 chrome 不加 --headless 會 ECONNREFUSED 127.0.0.1:9331）。⚠️ 不要用 `node -e "require('tools/weekly-report.js')"` 檢查語法——那支 require 進去就會真的發週報給 Tony，要檢查語法用 `node --check`
 - 加題直接改 `js/data/*.js`，遵守檔頭既有 schema；id 連號不重複、grade 1-12、繁體台灣用字
 - ⚠️ **新增字形題（chars.js）後必跑 `node tools/fetch-strokes.js` 補筆順資料**，否則手寫練習顯示答案時沒有一筆一劃的動畫（2026-08-13 Tony 回報；test.js 已加守門，缺字會測試失敗）
 - ⚠️ **新增成語／字音／字形題後必須同時寫「解析確認題」**到 `js/data/checks-{idioms,phonics,chars}.js`（`{q, o:[4], a}`，答案只能在該題自己的 deep 解析裡找得到），2026-08-17 起 `test/test.js` 要求 100% 覆蓋，漏寫會測試失敗
