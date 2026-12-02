@@ -1,8 +1,10 @@
-STATUS: done
-OBJECTIVE: 英檢詳解與修題本輪結案：v61（短解析第二輪）、v62（克漏句對位＋可疑題）12/02 已上線。
-NEXT_ACTION: 無。之後發現題目問題自己查證修好再回報（Tony 12/02 TG 3119）。
+STATUS: in-progress
+OBJECTIVE: 劍橋英檢五級擴題（Tony 12/02 TG 3124「記住處理過的問題. 然後現在開3線繼續擴題」）。三線：聽力每級 +8 組（listening-w6）、段落標題＋是非每級各 +6 組、段落填句每級 +8 組。
+NEXT_ACTION: 等三線完成 → 抽查（克漏句用 tools/showgap.js 照網站順序讀）→ 合併到 main（loader.js LEVEL_EXTRA_BANKS 衝突手動解）→ node test/test.js → versions.js 加 v63、index.html 的 versions.js／loader.js 戳記換 20261203 → push main → 確認 Pages 部署 → 案子頁維護記錄 → TG 回報。這輪不動 FCE 以外的 CamReview，但 FCE 有新題要 sync-banks。
+VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；抽查每線每級一組
 BLOCKERS: 無
-UPDATED: 2026-12-02 21:56 台北
+PATHS: ~/TelegramClaude/LanExamMock-wt-{lis,headtf,gap}（分支 chinese/exp-{lis,headtf,gap}-20261202，各線進度看 worktree 的 LANE-PROGRESS.md）；出題規則正本 LanExamMock/docs/authoring-pitfalls.md；派工說明 scratchpad brief-exp.md（重啟後可能消失，規則以 authoring-pitfalls.md 為準）
+UPDATED: 2026-12-02 22:20 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
