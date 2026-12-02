@@ -129,6 +129,7 @@
 | m8-add32.jsonl | 八上 第4–6單元加題 31 題（因式分解二、平方根與根式、畢氏定理） | — |
 | m8-add33.jsonl | 八上 第5、7–9單元加題 29 題（根式、一元二次方程式、統計），八上補滿 576 | — |
 | m8b-add31.jsonl | 八下 第1–3單元加題 29 題（等差數列、等差級數、生活中的規律） | — |
+| m8b-add32.jsonl | 八下 第3–6單元加題 33 題（規律、三角形性質、全等、平行線） | — |
 
 重建：
 
@@ -349,7 +350,8 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m8-add31.jsonl \
   $MF/m8-add32.jsonl \
   $MF/m8-add33.jsonl \
-  $MF/m8b-add31.jsonl
+  $MF/m8b-add31.jsonl \
+  $MF/m8b-add32.jsonl
 node test/test.js
 ```
 
