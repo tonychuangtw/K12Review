@@ -271,7 +271,8 @@ node tools/tikuconv/build-bank.js social js/data/social.js tools/tikuconv/social
   tools/tikuconv/social/o5b-add32.jsonl \
   tools/tikuconv/social/o5b-add33.jsonl \
   tools/tikuconv/social/o8-add31.jsonl \
-  tools/tikuconv/social/o8-add32.jsonl
+  tools/tikuconv/social/o8-add32.jsonl \
+  tools/tikuconv/social/o8-add33.jsonl
 node test/test.js
 ```
 
@@ -295,3 +296,5 @@ o5b-add33.jsonl：社會五下加題（12/02，補到每單元 64 題的第三�
 o8-add31.jsonl：社會八上加題（12/02，補到每單元 64 題的第一批）
 
 o8-add32.jsonl：社會八上加題（12/02，補到每單元 64 題的第二批）
+
+o8-add33.jsonl：社會八上加題（12/02，補到每單元 64 題的第三批）
