@@ -126,6 +126,7 @@
 | m5b-add32.jsonl | 五下 第4–6單元加題 25 題（比率與百分率、折扣、體積容積） | — |
 | m5b-add33.jsonl | 五下 第7–9單元加題 36 題（表面積、線對稱、時間與速率） | — |
 | m8-add31.jsonl | 八上 第1–3單元加題 30 題（乘法公式、多項式運算、因式分解一） | — |
+| m8-add32.jsonl | 八上 第4–6單元加題 31 題（因式分解二、平方根與根式、畢氏定理） | — |
 
 重建：
 
@@ -343,7 +344,8 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m5b-add31.jsonl \
   $MF/m5b-add32.jsonl \
   $MF/m5b-add33.jsonl \
-  $MF/m8-add31.jsonl
+  $MF/m8-add31.jsonl \
+  $MF/m8-add32.jsonl
 node test/test.js
 ```
 
