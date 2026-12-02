@@ -100,6 +100,7 @@
 | sync-js-only.jsonl | 收納只存在 js 的 54 題（12/02，見文末） | 54 題 |
 | n5-add21〜30 / n5b-add22〜31 / n8-add21〜30 / n8b-add21〜30 | 五上、五下、八上、八下詳解（12/02，原漏列於建置清單） | 各 3 題 |
 | n5-add31.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5-add32.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
 
 重建：
 
@@ -267,7 +268,8 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n8b-add30.jsonl \
   tools/tikuconv/science/n5-add30.jsonl \
   tools/tikuconv/science/n8-add30.jsonl \
-  tools/tikuconv/science/n5-add31.jsonl
+  tools/tikuconv/science/n5-add31.jsonl \
+  tools/tikuconv/science/n5-add32.jsonl
 node test/test.js
 ```
 
