@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 5 輪 v67 已上線（12/03 01:47）。第 6 輪進行中（p3+p4 w7 各級各 +40、標題＋是非各級 +6、克漏句各級 +8；worktree LanExamMock-wt-{uoe34,headtf,gap}，分支 chinese/exp-<名>-r6）。下一輪 v68、戳記 20261203f；第 7 輪：聽力 w9、閱讀選擇、多篇配對。重複掃描腳本 scratchpad/dups.js
+NEXT_ACTION: 第 6 輪 v68 已上線（12/03 02:20）。第 7 輪進行中（聽力 w9 各級 +8、閱讀選擇各級 +6、多篇配對各級 +4；worktree LanExamMock-wt-{lis,mc,match}，分支 chinese/exp-<名>-r7）。下一輪 v69、戳記 20261203g；第 8 輪：p1+p2 w8、克漏句、標題＋是非。重複掃描腳本 scratchpad/dups.js
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock-wt-{lis,matchx,mcx}（分支 chinese/exp-<名>-r2，各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 scratchpad brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
-UPDATED: 2026-12-03 01:47 台北
+UPDATED: 2026-12-03 02:20 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
