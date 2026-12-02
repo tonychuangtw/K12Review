@@ -1,10 +1,10 @@
-STATUS: done
-OBJECTIVE: 劍橋英檢站（LanExamMock）詳解補強：12/02 五路全數完成並合併在 ../LanExamMock 分支 chinese/reading-20261126（寫作範文、文法 2,756、閱讀聽力約 2,000；v60）。K12 小五國二已上線 v141。
-NEXT_ACTION: Tony 回 A → 在 ../LanExamMock `git push origin HEAD:main`（可 fast-forward），gh run 看部署、curl 驗 versions.js 有 v60，CamReview 的 chinese/reading-20261126（17bad5d）一併合併 main；tony-plans chinese/lanexammock 待確認那條移除、補維護記錄。回 B → 把 review-queue-20261202.md 32 條整理成白話清單給他。
-VALIDATION: LanExamMock node test/test.js（174102 過）；CamReview node test/test.js（102 過）；browser-smoke 唯一失敗「鎖的秒數依題目長度」main 也失敗，非本輪。
-BLOCKERS: 無（12/02 15:31 Tony 回 A，已上線 LanExamMock 45bd1a4、CamReview 17bad5d）
-PATHS: ../LanExamMock（chinese/reading-20261126、PROGRESS-reading.md、review-queue-20261202.md）；CamReview worktree 在 scratchpad/camreview；tony-plans chinese/lanexammock。
-UPDATED: 2026-12-02 14:34 台北
+STATUS: in-progress
+OBJECTIVE: 英檢（LanExamMock）詳解第二輪：Tony 12/02 16:02 回 A——解析 ≤14 英文字的題（約 8,000 題）逐題判斷，只有引句或沒講理由的改寫，清楚的保留。v60 已於 15:31 上線。
+NEXT_ACTION: 五路子代理依級別在 ../LanExamMock-wt-{ket,pet,fce,cae,cpe}（分支 chinese/expl2-<級>，從 main 開）各自 commit/push；收工後主線 merge 到 chinese/expl2-20261202，跑 test、抽查，FCE 改過要同步 CamReview（tools/sync-banks.js），加 v61、bump index.html 的 loader/versions ?v=，問 Tony 上線。中斷時看各 worktree git log 與 LANE-NOTES.md 重派，規則在 scratchpad cam-brief.md「第二輪」段（判準：有依據＋為什麼才保留）。
+VALIDATION: LanExamMock node test/test.js、git diff --check；抽查拒收模板句。
+BLOCKERS: 上線待 Tony 授權。
+PATHS: ../LanExamMock-wt-<級>；分支 chinese/expl2-*；review-queue-20261202.md（32 條可疑題，未處理）。
+UPDATED: 2026-12-02 16:03 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
