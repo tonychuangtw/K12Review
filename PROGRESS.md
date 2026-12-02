@@ -1,8 +1,8 @@
-STATUS: blocked
+STATUS: done
 OBJECTIVE: 劍橋英檢站（LanExamMock）詳解補強：12/02 五路全數完成並合併在 ../LanExamMock 分支 chinese/reading-20261126（寫作範文、文法 2,756、閱讀聽力約 2,000；v60）。K12 小五國二已上線 v141。
 NEXT_ACTION: Tony 回 A → 在 ../LanExamMock `git push origin HEAD:main`（可 fast-forward），gh run 看部署、curl 驗 versions.js 有 v60，CamReview 的 chinese/reading-20261126（17bad5d）一併合併 main；tony-plans chinese/lanexammock 待確認那條移除、補維護記錄。回 B → 把 review-queue-20261202.md 32 條整理成白話清單給他。
 VALIDATION: LanExamMock node test/test.js（174102 過）；CamReview node test/test.js（102 過）；browser-smoke 唯一失敗「鎖的秒數依題目長度」main 也失敗，非本輪。
-BLOCKERS: 等 Tony 回上線 A/B（TG 3083，自 12/02 14:40）。
+BLOCKERS: 無（12/02 15:31 Tony 回 A，已上線 LanExamMock 45bd1a4、CamReview 17bad5d）
 PATHS: ../LanExamMock（chinese/reading-20261126、PROGRESS-reading.md、review-queue-20261202.md）；CamReview worktree 在 scratchpad/camreview；tony-plans chinese/lanexammock。
 UPDATED: 2026-12-02 14:34 台北
 
