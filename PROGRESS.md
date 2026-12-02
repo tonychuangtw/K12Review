@@ -1,10 +1,8 @@
-STATUS: in-progress
-OBJECTIVE: 英檢修題（Tony 12/02 TG 3119「把你找到的那些問題都處理好；以後有問題自己處理」）：五級克漏句 500 組逐組對位＋review-queue-20261202.md 全部條目。v61 已上線（LanExamMock 2d9b803、CamReview 7d02351）。
-NEXT_ACTION: 五路子代理在 ../LanExamMock-wt-<級>（分支 chinese/fix-<級>，從 main）；收工後主線 merge 到新分支、test、抽查、FCE 有動就同步 CamReview，加 v62，Tony 已授權「處理好」→ 直接上線（他說以後不用問），回報修了什麼。規則在 scratchpad fix-brief.md。
-VALIDATION: node test/test.js；git diff --check；抽查改過的克漏句整篇讀一遍。
+STATUS: done
+OBJECTIVE: 英檢詳解與修題本輪結案：v61（短解析第二輪）、v62（克漏句對位＋可疑題）12/02 已上線。
+NEXT_ACTION: 無。之後發現題目問題自己查證修好再回報（Tony 12/02 TG 3119）。
 BLOCKERS: 無
-PATHS: ../LanExamMock-wt-<級>；review-queue-20261202.md
-UPDATED: 2026-12-02 21:30 台北
+UPDATED: 2026-12-02 23:00 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
