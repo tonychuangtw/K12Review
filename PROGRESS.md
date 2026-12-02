@@ -1,10 +1,10 @@
 STATUS: in-progress
-OBJECTIVE: 英檢（LanExamMock）詳解第二輪：Tony 12/02 16:02 回 A——解析 ≤14 英文字的題（約 8,000 題）逐題判斷，只有引句或沒講理由的改寫，清楚的保留。v60 已於 15:31 上線。
-NEXT_ACTION: （17:10 五路已完成並合併，v61 在 LanExamMock 分支 chinese/expl2-20261202、CamReview 分支 chinese/expl2-20261202，等 Tony 回 A 就各 merge 到 main、push、確認 Pages 與線上 versions.js=v61）原：五路子代理依級別在 ../LanExamMock-wt-{ket,pet,fce,cae,cpe}（分支 chinese/expl2-<級>，從 main 開）各自 commit/push；收工後主線 merge 到 chinese/expl2-20261202，跑 test、抽查，FCE 改過要同步 CamReview（tools/sync-banks.js），加 v61、bump index.html 的 loader/versions ?v=，問 Tony 上線。中斷時看各 worktree git log 與 LANE-NOTES.md 重派，規則在 scratchpad cam-brief.md「第二輪」段（判準：有依據＋為什麼才保留）。
-VALIDATION: LanExamMock node test/test.js、git diff --check；抽查拒收模板句。
-BLOCKERS: 上線待 Tony 授權。
-PATHS: ../LanExamMock-wt-<級>；分支 chinese/expl2-*；review-queue-20261202.md（32 條可疑題，未處理）。
-UPDATED: 2026-12-02 17:10 台北（原 16:03 台北
+OBJECTIVE: 英檢修題（Tony 12/02 TG 3119「把你找到的那些問題都處理好；以後有問題自己處理」）：五級克漏句 500 組逐組對位＋review-queue-20261202.md 全部條目。v61 已上線（LanExamMock 2d9b803、CamReview 7d02351）。
+NEXT_ACTION: 五路子代理在 ../LanExamMock-wt-<級>（分支 chinese/fix-<級>，從 main）；收工後主線 merge 到新分支、test、抽查、FCE 有動就同步 CamReview，加 v62，Tony 已授權「處理好」→ 直接上線（他說以後不用問），回報修了什麼。規則在 scratchpad fix-brief.md。
+VALIDATION: node test/test.js；git diff --check；抽查改過的克漏句整篇讀一遍。
+BLOCKERS: 無
+PATHS: ../LanExamMock-wt-<級>；review-queue-20261202.md
+UPDATED: 2026-12-02 21:30 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
