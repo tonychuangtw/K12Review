@@ -103,6 +103,7 @@
 | n5-add32.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
 | n5-add33.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
 | n5b-add32.jsonl | 五下加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5b-add33.jsonl | 五下加題（12/02，小五國二翻倍，補到每單元 64 題） | 32 題 |
 
 重建：
 
@@ -273,7 +274,8 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n5-add31.jsonl \
   tools/tikuconv/science/n5-add32.jsonl \
   tools/tikuconv/science/n5-add33.jsonl \
-  tools/tikuconv/science/n5b-add32.jsonl
+  tools/tikuconv/science/n5b-add32.jsonl \
+  tools/tikuconv/science/n5b-add33.jsonl
 node test/test.js
 ```
 
