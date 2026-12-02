@@ -1,11 +1,10 @@
 STATUS: in-progress
-OBJECTIVE: Tony 12/01 12:40：K12 小五、國二五科各自翻倍，新題附詳解；劍橋站（英檢）先停擴題，補齊既有題詳解。12/02 12:20 Tony「繼續做. 開3線做比較快」→ Claude 接手，三路平行。
-NEXT_ACTION: 三路子代理在 worktree 各自加題並 push 分支：K12 五科全部完成合併（國語小五 788、國二 941，其餘四科 1152）、chinese-wt-ms（數學已完成合併）、chinese-wt-zh（國語五類，chinese/k12x2-zh）；各 worktree 的 LANE-PROGRESS.md 記進度。主線定期把三分支 merge 進 chinese/cambridge-handoff-20261130，重產 counts.js、stamp、跑全站測試、抽查品質。三路中斷時照 LANE-PROGRESS.md 重派。劍橋詳解本輪完成（LanExamMock f8c5efd，PROGRESS-reading.md done）；13:48 Tony 選 A：英檢再開三路，worktree ../LanExamMock-wt-{wr,gr,rd}（分支 chinese/cam-{wr,gr,rd}：寫作範文、文法解析、閱讀聽力解析），完成後主線合併回 chinese/reading-20261126 並統一同步 CamReview。 （runner 的 15 分鐘自動回報只認 OBJECTIVE 含 LanExamMock，本輪劍橋暫不動、改由主線每合併一輪自己回報，故刻意不寫該字）
-VALIDATION: K12 重建 counts、node test/test.js、node test/zy-check.js、git diff --check；國語另跑 moe-zy-audit.js；主線抽查題目品質（拒收模板題）。
-BLOCKERS: 正式發布（merge main）另待 Tony 授權。
-PATHS: ../chinese-wt-{es,ms,zh}；分支 chinese/k12x2-{es,ms,zh}；../LanExamMock 分支 chinese/reading-20261126。
-目標（全年科目卡）：英數自社小五、國二各 1152（上下冊各 576；起點 上486/下483）；國語小五 786（起點 472）、國二 940（起點 549）。
-UPDATED: 2026-12-02 13:49 台北
+OBJECTIVE: 劍橋英檢站（LanExamMock）補強：Tony 12/02 選 A——寫作範文補成完整字數範文、7–10 字過短解析逐題補理由（文法約 2,400、閱讀聽力約 1,900）。K12 小五國二五科翻倍已於 12/02 14:00 上線 v141（main ceb8579f，Tony TG 3076 授權），本項結案。
+NEXT_ACTION: 三路子代理在 ../LanExamMock-wt-{wr,gr,rd}（分支 chinese/cam-{wr,gr,rd}：寫作範文、文法解析、閱讀聽力解析）各自 commit/push；完成後主線 merge 回 ../LanExamMock 分支 chinese/reading-20261126，跑 node test/test.js，統一同步 CamReview（~/TelegramClaude/CamReview/tools/sync-banks.js，見 PROGRESS-reading.md），抽查後問 Tony 上線。子代理中斷時看各 worktree 的 LANE-NOTES.md 與 git log 重派（共用說明 cam-brief.md 內容：題目答案不動、全英文、逐題人工寫、不碰 PROGRESS-reading.md）。
+VALIDATION: LanExamMock node test/test.js、git diff --check；CamReview 自己的 test；抽查拒收模板句。
+BLOCKERS: 上線（merge main）待 Tony 授權。
+PATHS: ../LanExamMock（chinese/reading-20261126、PROGRESS-reading.md 含待校訂清單）；../LanExamMock-wt-{wr,gr,rd}；tony-plans chinese/lanexammock。
+UPDATED: 2026-12-02 14:00 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
