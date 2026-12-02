@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: v76（第 14 輪：Part1+2 400 題、gap 40 組、head 30＋tfng 30）12/03 已上線並回報（LanExamMock f59f76c、CamReview e77750e、案子頁已記）。第 15 輪進行中（三線 model opus）：worktree LanExamMock-wt-{match,lis,mc}（分支 chinese/exp-{match,lis,mc}-r15）＝reading-match 各級 4 組（KET/FCE w23、PET/CAE/CPE w22）／listening-w13 各級 8 組／reading-mc 各級 6 篇（KET w31、PET/CAE/CPE w36、FCE w32）。中斷時看各 worktree 的 git log 與 LANE-PROGRESS.md，沒做完的級別另開 agent（model opus）接。合併前抽查各讀一組＋看回報的重複主題。三條齊了→合併 chinese/r15-merge（resolve.py）→versions.js v77→戳記 20261203o→test.js＋browser-smoke→push main（deploy 失敗 gh run rerun --failed）→刪 worktree→CamReview sync-banks→確認線上 v77→案子頁（plans 有別線未 commit 檔，用 pull --rebase --autostash）＋TG→第 16 輪：p1/p2 w11、gap、head/tfng。
+NEXT_ACTION: v77（第 15 輪：多篇配對 20 組、聽力 40 組、閱讀選擇 30 篇）12/03 已上線並回報（LanExamMock a1d8025、CamReview deeed53、案子頁已記）。第 16 輪進行中（三線 model opus）：worktree LanExamMock-wt-{p12,gap,headtf}（分支 chinese/exp-{p12,gap,headtf}-r16）＝p1-w11＋p2-w11 各級各 40 題／reading-gap 各級 8 組（KET w27、PET/CAE/CPE w28、FCE w30）／head 6＋tfng 6（KET/PET/CAE head-w17 tfng-w17、FCE head-w18 tfng-w18、CPE head-w18 tfng-w17）。中斷時看各 worktree 的 git log 與 LANE-PROGRESS.md，沒做完的級別另開 agent（model opus）接。合併前抽查＋查三線之間主題有沒有撞。三條齊了→合併 chinese/r16-merge（resolve.py）→versions.js v78→戳記 20261203p→test.js＋browser-smoke→push main（deploy 失敗開新的 gh workflow run，不用 rerun --failed）→刪 worktree→CamReview sync-banks→確認線上 v78→案子頁（plans 用 pull --rebase --autostash）＋TG→第 17 輪：多篇配對、聽力、閱讀選擇。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
-PATHS: ~/TelegramClaude/LanExamMock-wt-{match,lis,mc}（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
-UPDATED: 2026-12-03 05:52 台北
+PATHS: ~/TelegramClaude/LanExamMock-wt-{p12,gap,headtf}（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
+UPDATED: 2026-12-03 06:16 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
