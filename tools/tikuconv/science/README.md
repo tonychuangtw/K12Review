@@ -97,6 +97,20 @@
 | n8b-add19.jsonl | 八下逐題詳解（12/01） | 9 題 |
 | n5-add20.jsonl / n8-add20.jsonl | 五上、八上詳解（12/02） | 各 9 題 |
 | n5b-add21.jsonl / n8b-add20.jsonl | 五下、八下詳解（12/02） | 各 9 題 |
+| sync-js-only.jsonl | 收納只存在 js 的 54 題（12/02，見文末） | 54 題 |
+| n5-add21〜30 / n5b-add22〜31 / n8-add21〜30 / n8b-add21〜30 | 五上、五下、八上、八下詳解（12/02，原漏列於建置清單） | 各 3 題 |
+| n5-add31.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5-add32.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5-add33.jsonl | 五上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5b-add32.jsonl | 五下加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n5b-add33.jsonl | 五下加題（12/02，小五國二翻倍，補到每單元 64 題） | 32 題 |
+| n5b-add34.jsonl | 五下加題（12/02，小五國二翻倍，補到每單元 64 題） | 31 題 |
+| n8-add31.jsonl | 八上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n8-add32.jsonl | 八上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n8-add33.jsonl | 八上加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n8b-add31.jsonl | 八下加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n8b-add32.jsonl | 八下加題（12/02，小五國二翻倍，補到每單元 64 題） | 30 題 |
+| n8b-add33.jsonl | 八下加題（12/02，小五國二翻倍，補到每單元 64 題） | 33 題 |
 
 重建：
 
@@ -222,10 +236,65 @@ node tools/tikuconv/build-bank.js science js/data/science.js tools/tikuconv/scie
   tools/tikuconv/science/n5-add20.jsonl \
   tools/tikuconv/science/n8-add20.jsonl \
   tools/tikuconv/science/n5b-add21.jsonl \
-  tools/tikuconv/science/n8b-add20.jsonl
+  tools/tikuconv/science/n8b-add20.jsonl \
+  tools/tikuconv/science/sync-js-only.jsonl \
+  tools/tikuconv/science/n5b-add22.jsonl \
+  tools/tikuconv/science/n8b-add21.jsonl \
+  tools/tikuconv/science/n5-add21.jsonl \
+  tools/tikuconv/science/n8-add21.jsonl \
+  tools/tikuconv/science/n5b-add23.jsonl \
+  tools/tikuconv/science/n8b-add22.jsonl \
+  tools/tikuconv/science/n5-add22.jsonl \
+  tools/tikuconv/science/n8-add22.jsonl \
+  tools/tikuconv/science/n5b-add24.jsonl \
+  tools/tikuconv/science/n8b-add23.jsonl \
+  tools/tikuconv/science/n5-add23.jsonl \
+  tools/tikuconv/science/n8-add23.jsonl \
+  tools/tikuconv/science/n5b-add25.jsonl \
+  tools/tikuconv/science/n8b-add24.jsonl \
+  tools/tikuconv/science/n5-add24.jsonl \
+  tools/tikuconv/science/n8-add24.jsonl \
+  tools/tikuconv/science/n5b-add26.jsonl \
+  tools/tikuconv/science/n8b-add25.jsonl \
+  tools/tikuconv/science/n5-add25.jsonl \
+  tools/tikuconv/science/n8-add25.jsonl \
+  tools/tikuconv/science/n5b-add27.jsonl \
+  tools/tikuconv/science/n8b-add26.jsonl \
+  tools/tikuconv/science/n5-add26.jsonl \
+  tools/tikuconv/science/n8-add26.jsonl \
+  tools/tikuconv/science/n5b-add28.jsonl \
+  tools/tikuconv/science/n8b-add27.jsonl \
+  tools/tikuconv/science/n5-add27.jsonl \
+  tools/tikuconv/science/n8-add27.jsonl \
+  tools/tikuconv/science/n5b-add29.jsonl \
+  tools/tikuconv/science/n8b-add28.jsonl \
+  tools/tikuconv/science/n5-add28.jsonl \
+  tools/tikuconv/science/n8-add28.jsonl \
+  tools/tikuconv/science/n5b-add30.jsonl \
+  tools/tikuconv/science/n8b-add29.jsonl \
+  tools/tikuconv/science/n5-add29.jsonl \
+  tools/tikuconv/science/n8-add29.jsonl \
+  tools/tikuconv/science/n5b-add31.jsonl \
+  tools/tikuconv/science/n8b-add30.jsonl \
+  tools/tikuconv/science/n5-add30.jsonl \
+  tools/tikuconv/science/n8-add30.jsonl \
+  tools/tikuconv/science/n5-add31.jsonl \
+  tools/tikuconv/science/n5-add32.jsonl \
+  tools/tikuconv/science/n5-add33.jsonl \
+  tools/tikuconv/science/n5b-add32.jsonl \
+  tools/tikuconv/science/n5b-add33.jsonl \
+  tools/tikuconv/science/n5b-add34.jsonl \
+  tools/tikuconv/science/n8-add31.jsonl \
+  tools/tikuconv/science/n8-add32.jsonl \
+  tools/tikuconv/science/n8-add33.jsonl \
+  tools/tikuconv/science/n8b-add31.jsonl \
+  tools/tikuconv/science/n8b-add32.jsonl \
+  tools/tikuconv/science/n8b-add33.jsonl
 node test/test.js
 ```
 
 build-bank.js 會順便報：每冊題數與單元數、答案位置分布、id 重複、完全重複題。
 撰寫規格見 `PROGRESS.md`（每單元 24 題＝一次段考 3 單元共 72 題；每題附
 ✅正解／❌其他選項為何不對／📚課綱重點）。
+
+sync-js-only.jsonl（12/02）：建置清單補上之前漏列的 40 個 add 檔（n5-add21–30、n5b-add22–31、n8-add21–30、n8b-add21–30），並把只存在 js/data/science.js、不在任何 jsonl 的 54 題（五上 15、八上 15、五下 12、八下 12）收進這檔，順序照 js 現況，重建後 id 與題目內容不變。
