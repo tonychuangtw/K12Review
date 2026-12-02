@@ -7,6 +7,7 @@
 - 劍橋英檢五級站 KET/PET/FCE/CAE/CPE：https://tonychuangtw.github.io/LanExamMock/（repo tonychuangtw/LanExamMock，本機 clone `~/TelegramClaude/LanExamMock`）
 - 後端在本機（500）systemd：`lanexammock-backend.service`（127.0.0.1:4100，Tailscale Funnel 對外）＝進度同步 + Kimi K3 作文/口說批改；chinese 站的登入同步也共用這個 API（app=chinese）
 - 改動守則：改完必跑 `node test/test.js`（85k+ checks）；內容 UI 一律不顯示中文翻譯（全英文沉浸）；題目原創不可抄劍橋官方題
+- 部署：2026-12-03 起走 GitHub Actions（`.github/workflows/pages.yml`＋`.nojekyll`，比照 K12Review）。舊的 Jekyll builder 要從 ghcr.io 拉映像，ghcr.io 斷線時連續失敗（症狀：`pages-build-deployment` failure、log 有 `Docker pull failed`、線上 versions.js 停在舊版）。push 後若 `gh run list --workflow pages.yml` 沒有新的執行，就跑 `gh workflow run pages.yml --repo tonychuangtw/LanExamMock` 手動觸發
 - 協作歷史在 `claude-shared/projects/LanExamMock/discussion.md`；07-19 起穩定維運，五級站+AI 批改皆已上線
 
 ## 補習複習（js/data/tutor.js）
