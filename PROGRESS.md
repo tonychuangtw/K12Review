@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 10 輪進行中（12/03 04:01 重啟前存檔）。多篇配對 lane 已完成並驗收（分支 chinese/exp-match-r10，五級各 +4 組共 200 題，test 過；題目順序前台本來就會打亂，不用改）。克漏句 lane（wt-gap，chinese/exp-gap-r10，KET w24／PET CAE CPE w25／FCE w27 各 8 組）與標題＋是非 lane（wt-headtf，chinese/exp-headtf-r10，各 6+6 組）重啟時還在做、會中斷：重啟後先看兩個 worktree 的 git log 與 LANE-PROGRESS.md，已 commit 的級別保留，沒做完的級別另開 agent 接著做（brief：scratchpad/brief-exp.md，若 scratchpad 被清就照 docs/authoring-pitfalls.md 重寫）。三條齊了→合併 chinese/r10-merge→versions.js 加 v72→index.html 戳記 20261203j→test.js＋browser-smoke→push main→刪 worktree→CamReview sync-banks→確認線上 v72→案子頁維護記錄＋TG 回報。第 11 輪：p1+p2 w9、聽力 w11、閱讀選擇。
+NEXT_ACTION: v72（第 10 輪）12/03 04:25 已上線並回報（LanExamMock 44a118d、CamReview a77009f、案子頁已記）。第 11 輪進行中：worktree LanExamMock-wt-{p12,lis,mc}（分支 chinese/exp-{p12,lis,mc}-r11）＝p1-w9＋p2-w9 各級各 40 題／listening-w11 各級 8 組／reading-mc 各級 6 篇（KET w29、PET w34、FCE w30、CAE w34、CPE w34）。中斷時看各 worktree 的 git log 與 LANE-PROGRESS.md，沒做完的級別另開 agent 接（brief：scratchpad/brief-exp.md）。三條齊了→合併 chinese/r11-merge（loader.js 衝突用 scratchpad resolve.py 聯集）→versions.js v73→index.html 戳記 20261203k→test.js＋browser-smoke→push main→刪 worktree→CamReview sync-banks→確認線上 v73→案子頁維護記錄＋TG 回報。第 12 輪：多篇配對、克漏句、標題＋是非。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
-PATHS: ~/TelegramClaude/LanExamMock-wt-{lis,matchx,mcx}（分支 chinese/exp-<名>-r2，各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 scratchpad brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
-UPDATED: 2026-12-03 04:01 台北
+PATHS: ~/TelegramClaude/LanExamMock-wt-{p12,lis,mc}（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
+UPDATED: 2026-12-03 04:30 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
