@@ -1,6 +1,6 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢站（LanExamMock）補強：Tony 12/02 選 A——寫作範文補成完整字數範文、7–10 字過短解析逐題補理由（文法約 2,400、閱讀聽力約 1,900）。K12 小五國二五科翻倍已於 12/02 14:00 上線 v141（main ceb8579f，Tony TG 3076 授權），本項結案。
-NEXT_ACTION: 三路子代理在 ../LanExamMock-wt-{wr,gr,rd}（分支 chinese/cam-{wr,gr,rd}：寫作範文、文法解析、閱讀聽力解析）各自 commit/push；完成後主線 merge 回 ../LanExamMock 分支 chinese/reading-20261126，跑 node test/test.js，統一同步 CamReview（~/TelegramClaude/CamReview/tools/sync-banks.js，見 PROGRESS-reading.md），抽查後問 Tony 上線。子代理中斷時看各 worktree 的 LANE-NOTES.md 與 git log 重派（共用說明 cam-brief.md 內容：題目答案不動、全英文、逐題人工寫、不碰 PROGRESS-reading.md）。
+NEXT_ACTION: 寫作（cam-wr）、文法（cam-gr）已完成並合併 4ce75b0。14:20 Tony 要 5 路：cam-rd（CPE match/tfng/listening/mc w1–9,27–29）、cam-m1/m2/m3（CPE mc w10–15/16–21/22–26）、cam-lf（KET–CAE 閱讀聽力殘餘短解析）各自 commit/push；完成後主線 merge 回 ../LanExamMock 分支 chinese/reading-20261126，跑 node test/test.js，統一同步 CamReview（~/TelegramClaude/CamReview/tools/sync-banks.js，見 PROGRESS-reading.md），抽查後問 Tony 上線。子代理中斷時看各 worktree 的 LANE-NOTES.md 與 git log 重派（共用說明 cam-brief.md 內容：題目答案不動、全英文、逐題人工寫、不碰 PROGRESS-reading.md）。
 VALIDATION: LanExamMock node test/test.js、git diff --check；CamReview 自己的 test；抽查拒收模板句。
 BLOCKERS: 上線（merge main）待 Tony 授權。
 PATHS: ../LanExamMock（chinese/reading-20261126、PROGRESS-reading.md 含待校訂清單）；../LanExamMock-wt-{wr,gr,rd}；tony-plans chinese/lanexammock。
