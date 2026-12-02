@@ -120,6 +120,8 @@
 | m5-add20.jsonl / m8-add20.jsonl | 五上、八上逐題詳解（12/02） | 各 9 題 |
 | m5b-add20.jsonl / m8b-add20.jsonl | 五下、八下逐題詳解（12/02） | 各 9 題 |
 
+| m5-add31.jsonl | 五上加題（12/02，第1–3單元各 10 題，共 30 題） | — |
+
 重建：
 
 ```bash
@@ -329,7 +331,8 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m5b-add30.jsonl \
   $MF/m8b-add30.jsonl \
   $MF/m5-add30.jsonl \
-  $MF/m8-add30.jsonl
+  $MF/m8-add30.jsonl \
+  $MF/m5-add31.jsonl
 node test/test.js
 ```
 
