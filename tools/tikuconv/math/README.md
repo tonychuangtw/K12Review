@@ -288,7 +288,48 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m5-add20.jsonl \
   $MF/m8-add20.jsonl \
   $MF/m5b-add20.jsonl \
-  $MF/m8b-add20.jsonl
+  $MF/m8b-add20.jsonl \
+  $MF/m-recover-ae9dd433.jsonl \
+  $MF/m5b-add21.jsonl \
+  $MF/m8b-add21.jsonl \
+  $MF/m5-add21.jsonl \
+  $MF/m8-add21.jsonl \
+  $MF/m5b-add22.jsonl \
+  $MF/m8b-add22.jsonl \
+  $MF/m5-add22.jsonl \
+  $MF/m8-add22.jsonl \
+  $MF/m5b-add23.jsonl \
+  $MF/m8b-add23.jsonl \
+  $MF/m5-add23.jsonl \
+  $MF/m8-add23.jsonl \
+  $MF/m5b-add24.jsonl \
+  $MF/m8b-add24.jsonl \
+  $MF/m5-add24.jsonl \
+  $MF/m8-add24.jsonl \
+  $MF/m5b-add25.jsonl \
+  $MF/m8b-add25.jsonl \
+  $MF/m5-add25.jsonl \
+  $MF/m8-add25.jsonl \
+  $MF/m5b-add26.jsonl \
+  $MF/m8b-add26.jsonl \
+  $MF/m5-add26.jsonl \
+  $MF/m8-add26.jsonl \
+  $MF/m5b-add27.jsonl \
+  $MF/m8b-add27.jsonl \
+  $MF/m5-add27.jsonl \
+  $MF/m8-add27.jsonl \
+  $MF/m5b-add28.jsonl \
+  $MF/m8b-add28.jsonl \
+  $MF/m5-add28.jsonl \
+  $MF/m8-add28.jsonl \
+  $MF/m5b-add29.jsonl \
+  $MF/m8b-add29.jsonl \
+  $MF/m5-add29.jsonl \
+  $MF/m8-add29.jsonl \
+  $MF/m5b-add30.jsonl \
+  $MF/m8b-add30.jsonl \
+  $MF/m5-add30.jsonl \
+  $MF/m8-add30.jsonl
 node test/test.js
 ```
 
