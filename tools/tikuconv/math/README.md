@@ -119,6 +119,18 @@
 | m8b-add19.jsonl | 八下逐題詳解（12/01） | 9 題 |
 | m5-add20.jsonl / m8-add20.jsonl | 五上、八上逐題詳解（12/02） | 各 9 題 |
 | m5b-add20.jsonl / m8b-add20.jsonl | 五下、八下逐題詳解（12/02） | 各 9 題 |
+| m5-add31.jsonl | 五上加題（12/02，第1–3單元各 10 題，共 30 題） | — |
+| m5-add32.jsonl | 五上加題（12/02，第4–6單元各 10 題，共 30 題） | — |
+| m5-add33.jsonl | 五上加題（12/02，第7–9單元各 10 題，共 30 題） | — |
+| m5b-add31.jsonl | 五下 第1–3單元加題 32 題（分數乘除、小數除法） | — |
+| m5b-add32.jsonl | 五下 第4–6單元加題 25 題（比率與百分率、折扣、體積容積） | — |
+| m5b-add33.jsonl | 五下 第7–9單元加題 36 題（表面積、線對稱、時間與速率） | — |
+| m8-add31.jsonl | 八上 第1–3單元加題 30 題（乘法公式、多項式運算、因式分解一） | — |
+| m8-add32.jsonl | 八上 第4–6單元加題 31 題（因式分解二、平方根與根式、畢氏定理） | — |
+| m8-add33.jsonl | 八上 第5、7–9單元加題 29 題（根式、一元二次方程式、統計），八上補滿 576 | — |
+| m8b-add31.jsonl | 八下 第1–3單元加題 29 題（等差數列、等差級數、生活中的規律） | — |
+| m8b-add32.jsonl | 八下 第3–6單元加題 33 題（規律、三角形性質、全等、平行線） | — |
+| m8b-add33.jsonl | 八下 第7–9單元加題 31 題（平行四邊形、特殊四邊形、幾何證明入門） | — |
 
 重建：
 
@@ -288,7 +300,60 @@ node tools/tikuconv/build-bank.js math js/data/math.js $MF/header.txt --renumber
   $MF/m5-add20.jsonl \
   $MF/m8-add20.jsonl \
   $MF/m5b-add20.jsonl \
-  $MF/m8b-add20.jsonl
+  $MF/m8b-add20.jsonl \
+  $MF/m-recover-ae9dd433.jsonl \
+  $MF/m5b-add21.jsonl \
+  $MF/m8b-add21.jsonl \
+  $MF/m5-add21.jsonl \
+  $MF/m8-add21.jsonl \
+  $MF/m5b-add22.jsonl \
+  $MF/m8b-add22.jsonl \
+  $MF/m5-add22.jsonl \
+  $MF/m8-add22.jsonl \
+  $MF/m5b-add23.jsonl \
+  $MF/m8b-add23.jsonl \
+  $MF/m5-add23.jsonl \
+  $MF/m8-add23.jsonl \
+  $MF/m5b-add24.jsonl \
+  $MF/m8b-add24.jsonl \
+  $MF/m5-add24.jsonl \
+  $MF/m8-add24.jsonl \
+  $MF/m5b-add25.jsonl \
+  $MF/m8b-add25.jsonl \
+  $MF/m5-add25.jsonl \
+  $MF/m8-add25.jsonl \
+  $MF/m5b-add26.jsonl \
+  $MF/m8b-add26.jsonl \
+  $MF/m5-add26.jsonl \
+  $MF/m8-add26.jsonl \
+  $MF/m5b-add27.jsonl \
+  $MF/m8b-add27.jsonl \
+  $MF/m5-add27.jsonl \
+  $MF/m8-add27.jsonl \
+  $MF/m5b-add28.jsonl \
+  $MF/m8b-add28.jsonl \
+  $MF/m5-add28.jsonl \
+  $MF/m8-add28.jsonl \
+  $MF/m5b-add29.jsonl \
+  $MF/m8b-add29.jsonl \
+  $MF/m5-add29.jsonl \
+  $MF/m8-add29.jsonl \
+  $MF/m5b-add30.jsonl \
+  $MF/m8b-add30.jsonl \
+  $MF/m5-add30.jsonl \
+  $MF/m8-add30.jsonl \
+  $MF/m5-add31.jsonl \
+  $MF/m5-add32.jsonl \
+  $MF/m5-add33.jsonl \
+  $MF/m5b-add31.jsonl \
+  $MF/m5b-add32.jsonl \
+  $MF/m5b-add33.jsonl \
+  $MF/m8-add31.jsonl \
+  $MF/m8-add32.jsonl \
+  $MF/m8-add33.jsonl \
+  $MF/m8b-add31.jsonl \
+  $MF/m8b-add32.jsonl \
+  $MF/m8b-add33.jsonl
 node test/test.js
 ```
 
