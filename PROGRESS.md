@@ -5,7 +5,9 @@ NEXT_ACTION: 第 33 輪 chinese-r33-{match,listening,mc} 已啟動，只寫 FCE�
 VALIDATION: 第 32 輪 v94 兩站已發布。LanExamMock 3cbcd6df 共 488 題（FCE 116、CAE 116、CPE 120、先前 KET／PET 136），319688 passed，瀏覽器測試通過。CamReview ac8b3bd 同步 FCE 52 題，102 passed，brain 瀏覽器測試通過。Pages 47128351125、47128347524 成功，22 個異動檔與正式站逐位元相符。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 22:36 台北
+UPDATED: 2026-12-03 22:43 台北
+
+第 33 輪首批已驗收：FCE 多篇配對 4 組 40 題（2d42ecb5）、聽力 8 組 40 題（1979a499）、閱讀選擇 6 篇 36 題（067f2aaf），共 116 題。18 個標題互異，每題詳解至少 32 個英文詞。三份提交合載 320310 passed, 0 failed，差異格式檢查通過。三線接續 CAE、CPE。
 
 第 32 輪：CPE 填句 12fbb87e 八篇 56 格全附詳解，showgap 已重建；填句及寫作口說合併並推送 chinese/r32-integrated（6f752e5c），兩線已完成。與聽力 6301fb63 隔離合載 319462 passed, 0 failed。三級新題共 312 題，加上先前保留的 136 題，本輪累計 448 題。待 upper-listening 提交最後 CPE 八組後併入既有整合分支，整輪驗收並發布。
 
