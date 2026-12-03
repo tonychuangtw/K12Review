@@ -5,7 +5,9 @@ NEXT_ACTION: 多篇配對三級已完成。檢查 chinese-r39-listening、chines
 VALIDATION: v100 第 38 輪新增 608 題（FCE 200、CAE 200、CPE 208）。LanExamMock 1f7bd9cd，332904 passed，瀏覽器測試通過。CamReview ffa08fe 同步 FCE 200 題，102 passed，brain 瀏覽器測試通過。Pages 47163373404、47163382903 成功，19 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 01:46 台北
+UPDATED: 2026-12-04 01:49 台北
+
+第 39 輪 CAE 聽力 e8b9ff40：獨白、對話各 4 組，共 40 題，詳解至少 33 個英文詞。3 題沿用通用決策問句（其中 2 題問句相同），對話情境與正解各異。累計 FCE 116、CAE 116、CPE 40，共 272 題；合載 334338 passed, 0 failed。待 CPE 聽力與閱讀選擇。
 
 第 39 輪 CPE 多篇配對 6193bf69 已驗收，4 組 40 題，篇名與題幹查重通過，每題詳解至少 34 個英文詞。累計 FCE 116、CAE 76、CPE 40，共 232 題；合載 334112 passed, 0 failed。
 
