@@ -5,7 +5,9 @@ NEXT_ACTION: 第 25 輪 B 組由 v86 4ca7135e 開三線，先查 systemctl --use
 VALIDATION: v86 第 24 輪 568 題：段落填句 40 組 232 格、聽力 40 組 200 題，皆有詳解；寫作 20 題皆有範文與檢核表，口說 116 題皆有提示。四類新增標題／口說題幹無完全重複。整合 293068 passed、browser-smoke 全過，CamReview 8ddadef 同步 FCE 8 組填句與 4 題寫作，102 passed。
 BLOCKERS: 兩站正式發布待 Tony 確認；第 25 輪已繼續。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 17:34 台北
+UPDATED: 2026-12-03 17:44 台北
+
+第 25 輪第二批驗收：6597c37b、e225f28d、047ee0eb 三分支快照共 64 組 412 題。配對與閱讀選擇已到 CAE，分別 160 與 132 題；聽力已到 FCE，共 120 題。64 個標題互異，每題詳解至少 25 個英文詞。隔離合載 295270 passed, 0 failed，三分支 git diff --check 通過，三線執行中。
 
 第 25 輪首批驗收：KET 配對 4 組 40 題（9a41be92）、聽力 8 組 40 題（c3e54244）、閱讀選擇 6 篇 30 題（d7ddd91d），共 18 組 110 題。18 個標題互異，每題詳解至少 26 個英文詞。隔離合載 293660 passed, 0 failed，三分支 diff --check 通過。三線仍在執行。
 
