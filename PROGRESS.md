@@ -5,7 +5,9 @@ NEXT_ACTION: 第 28 輪從 v89 a3d46361 啟動三線。查看 systemctl --user s
 VALIDATION: v89 第 27 輪五級 90 組 568 題：配對 200 題、聽力 200 題、閱讀選擇 168 題，90 個標題互異，每題詳解至少 26 個英文詞。整合 304462 passed、browser-smoke 全部通過。CamReview 177b4b7 已同步 FCE 配對 4 組與閱讀選擇 6 篇，102 passed。 Tony 12/03 19:23 同意兩站發布 v89。兩個 Pages 流程 47096996016、47096993599 均成功；LanExamMock 43 個異動檔與 CamReview 題庫均與正式站逐位元一致。brain 的 CamReview 隔離瀏覽器測試全過，兩案維護頁已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 19:34 台北
+UPDATED: 2026-12-03 19:43 台北
+
+第 28 輪第二批驗收：填句 e0a5d81f、聽力 443f918a、寫作口說 4bc9d47d，共 424 題。KET 至 FCE 填句 24 篇 128 格、KET 至 CAE 聽力 32 組 160 題均有詳解。五級寫作 20 題都有範文與檢核表、口說 116 題都有提示。隔離合載 305998 passed, 0 failed，三分支 diff --check 通過。寫作口說線完成勿重開；填句與聽力仍執行中。
 
 第 28 輪首批：KET 寫作／口說 f0568328 已推送，4 題寫作均有範文及檢核表，24 題口說均有提示。排除撞題後用獨立提交快照測試，304498 passed, 0 failed，diff --check 通過。活動工作目錄內尚未登記的 PET 草稿不納入驗收。填句、聽力的 KET 草稿亦未計入。三線執行中。
 
