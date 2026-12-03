@@ -5,7 +5,9 @@ NEXT_ACTION: 第 38 輪 chinese-r38-{use,gap,headings} 三線已啟動，只做 
 VALIDATION: v99 第 37 輪三級各 116 題，共 348 題，逐題附詳解。LanExamMock 4fdb0282，329738 passed，瀏覽器測試通過。CamReview 6a55ff4 同步 FCE 76 題，102 passed，brain 瀏覽器測試通過。兩站 Pages 47157332978、47157318611 成功，13 個異動網站檔案與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 01:01 台北
+UPDATED: 2026-12-04 01:10 台北
+
+第 38 輪首批 FCE 段落填句 7a5f34df：8 篇 48 格，showgap 已重建八篇，每格詳解至少 49 個英文詞，標題查重通過。隔離測試 329900 passed, 0 failed。
 
 第 37 輪 CPE 多篇配對 8af2ed23：4 組 40 題，逐題詳解至少 32 個英文詞，標題查重通過。累計 FCE 116、CAE 116、CPE 76，共 308 題；合載 329512 passed, 0 failed。
 
