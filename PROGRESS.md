@@ -5,7 +5,9 @@ NEXT_ACTION: 第 32 輪已改派三條進程 chinese-r32-upper-{gap,listening,pr
 VALIDATION: v93 第 31 輪五級 90 組 568 題（配對 200、聽力 200、閱讀選擇 168），每題附詳解，317958 passed，browser-smoke 全過。CamReview 1540204 同步 FCE 76 題，102 passed，brain 隔離 browser-smoke 全過。兩站 Pages 47120724210、47120723663 均成功。英檢 18 個異動檔及 CamReview 題庫均與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 22:13 台北
+UPDATED: 2026-12-03 22:23 台北
+
+第 32 輪三級階段驗收：2bc971ab、6301fb63、02e8ad38。FCE 116 題、CAE 116 題、CPE 24 題，共 256 題；加上先前保留的 136 題共 392 題。寫作口說三級全數完成，勿重開；填句及聽力剩 CPE。隔離合載 319284 passed, 0 failed，三分支 diff --check 通過，客觀題詳解、寫作範文與檢核表、口說提示均已確認。
 
 第 32 輪改派後首批：356fc0c7 新增 FCE 寫作 4 題（逐題有範文及檢核表）與口說 24 題（逐題有提示），三級新題 28 題，加上先前保留的 136 題共 164 題。與 f81f1b03、2f589e81 隔離合載，318438 passed, 0 failed，提交差異檢查通過。三線持續執行。
 
