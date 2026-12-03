@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 31 輪 B 組從 v92 532cfef4 開三線。查 systemctl --user status chinese-r31-{match,listening,mc} 與 ~/TelegramClaude/LanExamMock-wt-r31-<尾碼> 提交及新檔，執行中勿重開，逐級驗收；三線完成後整合、驗收、依例行授權發布兩站、逐檔核對、更新維護記錄並接下一輪。
+NEXT_ACTION: 第 32 輪自 v93 324ab30f 三線啟動。查看 systemctl --user status chinese-r32-{gap,listening,productive} 與 ~/TelegramClaude/LanExamMock-wt-r32-<尾碼> 的提交及新檔；執行中勿重開。逐級驗收，三線完成後整合、依例行授權發布兩站、逐檔核對、更新維護記錄並接下一輪。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
-VALIDATION: v92 第 30 輪五級共 1004 題（英語運用 400、填句 232、標題 150、判斷 222），逐題有詳解；修正三題可能產生多解的填空，showgap 重建 40 篇，314908 passed，browser-smoke 全部通過。CamReview e7dfa53 同步 FCE 200 題，102 passed、brain 隔離 browser-smoke 全過。Pages 47115614988、47115627891 成功，28 個英檢異動檔與 CamReview 題庫均與正式站逐位元一致，兩案維護頁已更新。
+VALIDATION: v93 第 31 輪五級 90 組 568 題（配對 200、聽力 200、閱讀選擇 168），每題附詳解，317958 passed，browser-smoke 全過。CamReview 1540204 同步 FCE 76 題，102 passed，brain 隔離 browser-smoke 全過。兩站 Pages 47120724210、47120723663 均成功。英檢 18 個異動檔及 CamReview 題庫均與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 21:46 台北
+UPDATED: 2026-12-03 21:55 台北
 
 第 31 輪第四批驗收：CAE 聽力 7cd5477e 新增八組 40 題，CAE 閱讀選擇 1276dde4 新增六篇 36 題，與配對 8f1abb29 合載共 76 組 492 題，標題互異，詳解最短 27 個英文詞。317526 passed, 0 failed。剩 CPE 聽力與閱讀選擇，原兩線仍在執行。
 
