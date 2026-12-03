@@ -5,7 +5,9 @@ NEXT_ACTION: 第 35 輪 chinese-r35-{match,listening,mc} 三線已啟動，僅�
 VALIDATION: 第 34 輪 v96 已發布。LanExamMock 5b9a19f5 共 608 題（FCE 200、CAE 200、CPE 208），詳解至少 24 個英文詞。324720 passed，瀏覽器測試通過。CamReview 52c6c86 同步 FCE 200 題，102 passed，brain 瀏覽器測試通過。Pages 47142575913 首次找不到產物，重跑成功；47142563773 成功。兩站 19 個異動檔與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 00:03 台北
+UPDATED: 2026-12-04 00:05 台北
+
+第 35 輪 CAE 多篇配對 1e40beed：4 組 40 題，每題詳解至少 33 個英文詞，標題查重通過。FCE、CAE 各 116 題，共 232 題；合載 325964 passed, 0 failed。待 CPE 三線提交。
 
 第 35 輪 CAE 聽力 b36292bd：8 組 40 題，每題詳解至少 31 個英文詞，標題查重通過。累計 FCE 116、CAE 76，共 192 題，合載 325774 passed, 0 failed。待 CAE 配對及 CPE 三線提交。
 
