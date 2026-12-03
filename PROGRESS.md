@@ -5,7 +5,9 @@ NEXT_ACTION: 第 31 輪 B 組從 v92 532cfef4 開三線。查 systemctl --user s
 VALIDATION: v92 第 30 輪五級共 1004 題（英語運用 400、填句 232、標題 150、判斷 222），逐題有詳解；修正三題可能產生多解的填空，showgap 重建 40 篇，314908 passed，browser-smoke 全部通過。CamReview e7dfa53 同步 FCE 200 題，102 passed、brain 隔離 browser-smoke 全過。Pages 47115614988、47115627891 成功，28 個英檢異動檔與 CamReview 題庫均與正式站逐位元一致，兩案維護頁已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 21:43 台北
+UPDATED: 2026-12-03 21:46 台北
+
+第 31 輪第四批驗收：CAE 聽力 7cd5477e 新增八組 40 題，CAE 閱讀選擇 1276dde4 新增六篇 36 題，與配對 8f1abb29 合載共 76 組 492 題，標題互異，詳解最短 27 個英文詞。317526 passed, 0 failed。剩 CPE 聽力與閱讀選擇，原兩線仍在執行。
 
 第 31 輪第三批驗收：8f1abb29、7bf6ef86、492adf96 共 62 組 416 題。配對五級 200 題完成，含 PET 一條詳解代名詞修訂，勿重開。聽力及閱讀選擇皆到 FCE，分別 120 與 96 題。每題詳解至少 27 個英文詞；隔離合載 317094 passed, 0 failed，三分支 diff --check 通過。剩餘兩線仍執行中。
 
