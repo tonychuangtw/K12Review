@@ -5,7 +5,9 @@ NEXT_ACTION: 第 36 輪寫作口說線已完成，勿重開。檢查 chinese-r36
 VALIDATION: v97 第 35 輪三級各 116 題，共 348 題，逐題附詳解，326586 passed，瀏覽器測試通過。CamReview e938c0a 同步 FCE 76 題，102 passed，brain 瀏覽器測試通過。模考題庫 a86899ff；部署流程 24e2a1c2 新增等待上傳產物可讀。兩站 Pages 47147914503、47147469319 成功，13 個異動網站檔案與正式站逐位元一致。維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 00:26 台北
+UPDATED: 2026-12-04 00:28 台北
+
+第 36 輪 CAE 段落填句 a78aaf23：8 篇 48 格，showgap 已重建八篇，逐格詳解至少 50 個英文詞，標題查重通過。累計 FCE 116、CAE 76、CPE 24，共 216 題；合載 327242 passed, 0 failed。待 CAE 聽力、CPE 填句及聽力提交。
 
 第 36 輪 CPE 寫作口說 deb6ff51：寫作 4 題均附符合題目字數的範文與檢核表；口說 20 題各附 3 個提示，標題與口說題幹查重通過。累計 FCE 116、CAE 28、CPE 24，共 168 題；合載 327080 passed, 0 failed。
 
