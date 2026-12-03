@@ -5,7 +5,9 @@ NEXT_ACTION: 第 29 輪 B 組從 v90 0f65ad7d 啟動三線。查看 systemctl --
 VALIDATION: 第 28 輪 v90 五級 568 題，填句 40 篇 232 格、聽力 40 組 200 題均有詳解；寫作 20 題均有範文及檢核表、口說 116 題均有提示。填句以 showgap 重建全部 40 篇。306564 passed, 0 failed，browser-smoke 全部通過。CamReview 1f92a5d 同步 FCE 填句 8 篇與寫作 4 題，102 passed。
 BLOCKERS: v90 兩站正式發布待 Tony 確認；第 29 輪已繼續。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 20:03 台北
+UPDATED: 2026-12-03 20:13 台北
+
+第 29 輪第二批驗收：d7d52ed5、bd808133、5402f025 共 50 組 336 題。配對 KET 至 CAE 160 題，聽力 KET、PET 80 題，閱讀選擇 KET 至 FCE 96 題。KET 花童篇改剷雪車並釐清另一篇敘述者性別（6c05b372），修訂已納入。50 個標題互異，每題詳解至少 26 詞；隔離合載測試 308334 passed, 0 failed，三分支 diff --check 通過。三線執行中。
 
 第 29 輪首批：配對 dbfa5dc8（KET／PET 各 4 組 40 題），閱讀選擇 333796d4（KET 6 篇 30 題）。已提交快照 14 組 110 題，14 個標題互異，每題詳解至少 30 個英文詞。隔離合載 307120 passed, 0 failed，兩分支 diff --check 通過。KET 閱讀後續修訂待重新核對；聽力仍在執行、尚無提交。
 
