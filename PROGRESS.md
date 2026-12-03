@@ -5,7 +5,9 @@ NEXT_ACTION: 第 37 輪 chinese-r37-{match,listening,mc} 三線已啟動，只�
 VALIDATION: v98 第 36 輪 352 題（FCE 116、CAE 116、CPE 120），填句／聽力附詳解，寫作附範文及檢核表，口說附三個提示。LanExamMock 4f0d1ade，327872 passed，瀏覽器測試通過。CamReview dc37041 同步 FCE 52 題，102 passed，brain 瀏覽器測試通過。兩站 Pages 47152609197、47152598246 均成功，16 個異動網站檔案與正式站逐位元一致。維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 00:48 台北
+UPDATED: 2026-12-04 00:52 台北
+
+第 37 輪 CAE 多篇閱讀配對 7b0d66ae：4 組 40 題，逐題詳解至少 34 個英文詞，標題查重通過。累計 FCE 116、CAE 76，共 192 題；合載 328890 passed, 0 failed。待 CAE 聽力及 CPE 三線提交。
 
 第 37 輪 CAE 閱讀選擇 d64234ba：6 篇 36 題，逐題詳解至少 42 個英文詞，標題查重通過。與 FCE 116 題合載共 152 題，328700 passed, 0 failed；待其餘 CAE 與 CPE 提交。
 
