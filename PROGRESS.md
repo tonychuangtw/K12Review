@@ -4,7 +4,7 @@ NEXT_ACTION: 【12/03 09:35 Tony 指示切 codex，交接】v83（第 21 輪）1
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
-PATHS: ~/TelegramClaude/LanExamMock-wt-（無，worktree 已清）（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
+PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md
 UPDATED: 2026-12-03 09:32 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
