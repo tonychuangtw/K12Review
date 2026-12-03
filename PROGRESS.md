@@ -5,7 +5,9 @@ NEXT_ACTION: 第 22 輪 v84 與 CamReview 於 12/03 16:14 Tony 同意後均已�
 VALIDATION: v84 LanExamMock f1f9289d（287916 passed；browser-smoke 全過；Pages run 47064906641 success；線上 28 個檔案逐位元一致）。CamReview 91f29e0（102 passed；brain 隔離測試資料庫 browser-smoke 全過；Pages run 47065122422 success；正式題庫 SHA-256 與本機一致）。第 23 輪多篇配對／聽力／閱讀選擇各級 4／8／6 組，通過 node test/test.js、git diff --check、抽查與 browser-smoke。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 16:25 台北
+UPDATED: 2026-12-03 16:34 台北
+
+第 23 輪最新驗收：配對五級 20 組已推送，該線正常完成，勿重開。聽力與閱讀選擇仍在執行，KET／PET／FCE 已分別推送 24／18 組。三線快照 0a848d16、d9870377、213e0261 共 62 組 416 小題，每題 explanation 有文字，62 個標題互異。隔離合載測試 290102 passed, 0 failed，三分支 diff --check 通過。待其餘兩線完成後執行整輪驗收。
 
 第 23 輪階段驗收：三條出題線持續執行。已推送 KET／PET 配對各 4 組、KET 聽力 8 組、KET 閱讀選擇 6 組，共 22 組 150 小題。逐題確認 explanation 有文字，22 個標題互異。在 v84 隔離副本合載四檔，node test/test.js 結果 288698 passed, 0 failed，各分支 git diff --check 通過。其餘批次完成後仍需整輪驗收。
 
