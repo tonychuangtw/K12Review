@@ -5,7 +5,9 @@ NEXT_ACTION: 第 28 輪從 v89 a3d46361 啟動三線。查看 systemctl --user s
 VALIDATION: v89 第 27 輪五級 90 組 568 題：配對 200 題、聽力 200 題、閱讀選擇 168 題，90 個標題互異，每題詳解至少 26 個英文詞。整合 304462 passed、browser-smoke 全部通過。CamReview 177b4b7 已同步 FCE 配對 4 組與閱讀選擇 6 篇，102 passed。
 BLOCKERS: v88、v89 正式發布待 Tony 確認；第 28 輪已繼續。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 19:16 台北
+UPDATED: 2026-12-03 19:23 台北
+
+第 28 輪首批：KET 寫作／口說 f0568328 已推送，4 題寫作均有範文及檢核表，24 題口說均有提示。排除撞題後用獨立提交快照測試，304498 passed, 0 failed，diff --check 通過。活動工作目錄內尚未登記的 PET 草稿不納入驗收。填句、聽力的 KET 草稿亦未計入。三線執行中。
 
 第 27 輪第六批驗收：CAE 閱讀選擇 8f6ef520 新增六篇 36 題，與整合分支 06cca031 合載共 84 組 532 題，84 個標題互異，每題詳解至少 26 個英文詞。304256 passed, 0 failed。閱讀線持續撰寫最後六篇 CPE，完成後併至 chinese/r27-integrated 做整輪驗收。
 
