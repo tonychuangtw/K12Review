@@ -5,7 +5,9 @@ NEXT_ACTION: 第 27 輪 B 組由 v88 3cea32ae 開三線，查 systemctl --user s
 VALIDATION: 第 26 輪 v88 共 1004 題，英語運用 400 題、40 篇填句 232 格、標題配對 150 題、閱讀判斷 222 題，每題有詳解。100 個閱讀標題互異，showgap 重建 40 篇。整合 301412 passed, 0 failed，browser-smoke 全部通過。CamReview f061906 同步 FCE 新題 200 題，102 passed。
 BLOCKERS: v88 兩站正式發布待 Tony 確認；第 27 輪已繼續。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 18:45 台北
+UPDATED: 2026-12-03 18:58 台北
+
+第 27 輪首批驗收：7f3d735c、638a4bdc、79e92ea8 共 34 組 230 題。配對 KET 至 FCE 共 120 題，聽力 KET 與 PET 共 80 題，KET 閱讀選擇 30 題。34 個標題互異，逐題詳解最短 28 個英文詞。隔離合載 302610 passed, 0 failed；三分支 diff --check 通過，三線持續執行。
 
 第 26 輪第三批驗收：英語運用、段落填句五級完工，已整合至 chinese/r26-integrated（6f304e08，已推送）。兩線勿重開。標題／閱讀判斷線到 FCE（ae82b798），CAE 尚在撰寫。三線合載快照共 848 題：英語運用 400 題、段落填句 232 格、標題配對 90 題、閱讀判斷 126 題，均查有詳解。300624 passed, 0 failed。待 headings 五級完成，合併至既有整合分支並驗收。
 
