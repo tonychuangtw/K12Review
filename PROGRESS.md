@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 35 輪 chinese-r35-{match,listening,mc} 三線已啟動，僅寫 FCE、CAE、CPE。核對各分支提交，執行中勿重開；逐批驗收詳解、去重與資料檢查。三級完成後整合，驗證並發布兩站，再開下一輪。
+NEXT_ACTION: 第 35 輪配對線已完成，勿重開。核對 chinese-r35-listening、chinese-r35-mc 的 CPE 提交；逐批驗收後整合三分支，驗證並發布兩站，再開第 36 輪三級擴題。
 本輪三線： 閱讀多篇配對、聽力、閱讀選擇。
 VALIDATION: 第 34 輪 v96 已發布。LanExamMock 5b9a19f5 共 608 題（FCE 200、CAE 200、CPE 208），詳解至少 24 個英文詞。324720 passed，瀏覽器測試通過。CamReview 52c6c86 同步 FCE 200 題，102 passed，brain 瀏覽器測試通過。Pages 47142575913 首次找不到產物，重跑成功；47142563773 成功。兩站 19 個異動檔與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 00:05 台北
+UPDATED: 2026-12-04 00:07 台北
+
+第 35 輪 CPE 多篇配對 9559ae16：4 組 40 題，逐題詳解至少 30 個英文詞，標題查重通過。累計 FCE 116、CAE 116、CPE 40，共 272 題；合載 326154 passed, 0 failed。
 
 第 35 輪 CAE 多篇配對 1e40beed：4 組 40 題，每題詳解至少 33 個英文詞，標題查重通過。FCE、CAE 各 116 題，共 232 題；合載 325964 passed, 0 failed。待 CPE 三線提交。
 
