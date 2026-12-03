@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 檢查第 41 輪 chinese-r41-match、chinese-r41-listening、chinese-r41-mc 的提交，逐級驗收查重與詳解，三級完成後整合並發布。
+NEXT_ACTION: 整合分支 chinese/r41-integrate（LanExamMock，已含 FCE 配對 w36 修正與 FCE 閱讀選擇 w45）；等 runner 三線 chinese-r41-match／listening／mc 推 CAE、CPE 與 FCE 聽力，逐級驗收後 merge 進整合分支，三級齊了再併 main 發布 v103。
 本輪三線：閱讀多篇配對、聽力、閱讀選擇。
 VALIDATION: v102 第 40 輪 FCE 116、CAE 116、CPE 120，共 352 題。LanExamMock e67f627f，336056 passed，瀏覽器測試通過。CamReview 34ad6d3 同步 FCE 填句與寫作 52 題，102 passed，brain 瀏覽器測試通過。Pages 47173205097、47173215367 成功，16 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 02:29 台北
+UPDATED: 2026-12-04 03:40 台北
+
+12/04 Claude 接手（codex 額度用完切回）。第 41 輪 FCE 多篇配對 2420d31a 驗收：四組引句全在原文、詳解至少 37 詞，但水球（PET reading-gap-w29）與戴牙套（KET reading-mc-w32）撞題，自行改寫成賞機與攀冰兩組，f812ab0 在 chinese/r41-integrate，336452 passed, 0 failed。注意：octopus merge 兩條線會在 loader.js 衝突，要逐條 merge、把同一行尾端的新檔名接起來。
 
 第 41 輪 FCE 閱讀選擇 a8ad375b 已驗收，6 篇 36 題。篇名與文章開頭查重通過，3 題沿用通用問句，正解均與既有題庫不同。每題詳解至少 41 個英文詞。336262 passed, 0 failed。
 
