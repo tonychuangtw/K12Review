@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 29 輪 B 組從 v90 0f65ad7d 啟動三線。查看 systemctl --user status chinese-r29-{match,listening,mc} 與 ~/TelegramClaude/LanExamMock-wt-r29-<尾碼> 的提交及新檔，執行中勿重開。逐級驗收，三線完工後整合再開下一輪。Tony 明確同意 v90 後才發布 LanExamMock chinese/r28-integrated 與 CamReview chinese/cam-v90，驗 Pages 與正式檔，更新維護記錄。
+NEXT_ACTION: 第 29 輪五級配對及閱讀選擇已整合至 chinese/r29-integrated 52ca0a5e（308484 passed）；勿重開。檢查執行中的 chinese-r29-listening 與 ~/TelegramClaude/LanExamMock-wt-r29-listening；聽力五級完成後整合、驗收，依 Tony 12/03 20:13 常態授權，直接發布 LanExamMock 與 CamReview 的例行擴題版本，核對正式檔、補兩案維護記錄、回報並接續三線下一輪。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
-VALIDATION: 第 28 輪 v90 五級 568 題，填句 40 篇 232 格、聽力 40 組 200 題均有詳解；寫作 20 題均有範文及檢核表、口說 116 題均有提示。填句以 showgap 重建全部 40 篇。306564 passed, 0 failed，browser-smoke 全部通過。CamReview 1f92a5d 同步 FCE 填句 8 篇與寫作 4 題，102 passed。
-BLOCKERS: v90 兩站正式發布待 Tony 確認；第 29 輪已繼續。
+VALIDATION: 第 28 輪 v90 五級 568 題，填句 40 篇 232 格、聽力 40 組 200 題均有詳解；寫作 20 題均有範文及檢核表、口說 116 題均有提示。填句以 showgap 重建全部 40 篇。306564 passed, 0 failed，browser-smoke 全部通過。CamReview 1f92a5d 同步 FCE 填句 8 篇與寫作 4 題，102 passed。 v90 兩站已發布，Pages 47105059234、47105058629 成功；正式站 23 個英檢檔及課堂版題庫均與發布版本逐位元一致。brain 上 CamReview 隔離瀏覽器測試通過，兩案維護頁已更新。
+BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 20:13 台北
+UPDATED: 2026-12-03 20:24 台北
 
 第 29 輪第二批驗收：d7d52ed5、bd808133、5402f025 共 50 組 336 題。配對 KET 至 CAE 160 題，聽力 KET、PET 80 題，閱讀選擇 KET 至 FCE 96 題。KET 花童篇改剷雪車並釐清另一篇敘述者性別（6c05b372），修訂已納入。50 個標題互異，每題詳解至少 26 詞；隔離合載測試 308334 passed, 0 failed，三分支 diff --check 通過。三線執行中。
 
