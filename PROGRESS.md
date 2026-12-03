@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 38 輪填句線已完成，勿重開。檢查 chinese-r38-use 與 chinese-r38-headings 的 CPE 提交，逐批驗收去重與詳解；三級到齊後整合、驗收發布兩站，接續下一輪。
+NEXT_ACTION: 第 38 輪填句與標題／閱讀判斷已完成。檢查 chinese-r38-use 的 CPE 提交，驗收去重與詳解；三級到齊後整合、驗收發布兩站，接續下一輪。
 本輪三線： 英語運用 Part 1／2、段落填句、段落標題配對與閱讀判斷。
 VALIDATION: v99 第 37 輪三級各 116 題，共 348 題，逐題附詳解。LanExamMock 4fdb0282，329738 passed，瀏覽器測試通過。CamReview 6a55ff4 同步 FCE 76 題，102 passed，brain 瀏覽器測試通過。兩站 Pages 47157332978、47157318611 成功，13 個異動網站檔案與正式站逐位元一致。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 01:24 台北
+UPDATED: 2026-12-04 01:27 台北
+
+第 38 輪 CPE 閱讀 ffc0511a：標題配對 30 題、閱讀判斷 42 題，12 篇標題與判斷題幹查重通過，每題詳解至少 24 個英文詞。累計 FCE 200、CAE 200、CPE 128，共 528 題；合載 332380 passed, 0 failed。待 CPE 英語運用 80 題。
 
 第 38 輪 CPE 段落填句 2bd8f929：8 篇 56 格，showgap 已重建全文，標題查重通過，每格詳解至少 48 個英文詞。累計 FCE 200、CAE 200、CPE 56，共 456 題；合載 332016 passed, 0 failed。
 
