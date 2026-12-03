@@ -1,11 +1,11 @@
-STATUS: blocked
+STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 22 輪 A 組五級已完成，v84 工作分支 chinese/round22 已推送（f1f9289d，~/TelegramClaude/LanExamMock-wt-r22）。等 Tony 明確授權正式發布後才合併推 main；查 Pages 部署與線上版本，接著依授權同步 CamReview、更新案子頁並回報，再開第 23 輪 B 組 reading-match、listening、reading-mc。
+NEXT_ACTION: 第 22 輪 v84 與 CamReview 於 12/03 16:14 Tony 同意後均已發布驗證。第 23 輪 B 組已按 Tony 要求啟動三條同時寫的 Opus 出題線。runner systemctl --user status chinese-r23-{match,listening,mc}；工作目錄 ~/TelegramClaude/LanExamMock-wt-r23-{match,listening,mc}，同名尾碼分支 chinese/r23-{match,listening,mc}；執行輸出 /tmp/chinese-r23-<尾碼>.log。喚醒先查三線狀態、分支 commit 與未追蹤新檔，已在跑勿重開；中斷就接續該級。各線做完五級後在整合分支合併 loader、跨線查重、驗收、準備 v85。持續擴題，下一輪使用新分支，不將待授權發布當成停寫題庫的理由。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
-VALIDATION: 第 22 輪 25 個新增題庫、1004 題均附至少 20 個英文詞的詳解；node test/test.js 287916 passed, 0 failed；整輪 git diff --check 通過；runner CHROME_SHELL 指定 chromium_headless_shell-1254 後 node test/browser-smoke.mjs 全部通過。包含 400 克漏、232 段落填句、150 標題、222 判斷。
-BLOCKERS: 等 Tony 自 12/03 明確授權 v84 正式發布及 CamReview 同步上線。
-PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md
-UPDATED: 2026-12-03 11:19 台北
+VALIDATION: v84 LanExamMock f1f9289d（287916 passed；browser-smoke 全過；Pages run 47064906641 success；線上 28 個檔案逐位元一致）。CamReview 91f29e0（102 passed；brain 隔離測試資料庫 browser-smoke 全過；Pages run 47065122422 success；正式題庫 SHA-256 與本機一致）。第 23 輪多篇配對／聽力／閱讀選擇各級 4／8／6 組，通過 node test/test.js、git diff --check、抽查與 browser-smoke。
+BLOCKERS: 無
+PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
+UPDATED: 2026-12-03 16:20 台北
 
 第 22 輪各批紀錄：第 22 輪 A 組進行中；在 ~/TelegramClaude/LanExamMock-wt-r22（chinese/round22）接續。KET p1-w14、p2-w14 各 40 題已完成並登記 loader（607e0afd、5a0b2f3f；283146 passed, 0 failed）。PET p1/p2-w14 各 40 題已完成（717bda14；283670 passed, 0 failed）。FCE p1/p2-w14 各 40 題已完成（513cf2fa；284194 passed, 0 failed）。CAE p1/p2-w14 各 40 題已完成（e247034a；284718 passed, 0 failed）。CPE p1/p2-w14 各 40 題完成（235e00a6；285242 passed, 0 failed）。五級共 400 題已核對都有詳解。KET reading-gap-w30 已完成 8 篇 40 格，逐格附詳解，showgap 八篇核對完成，285388 passed, 0 failed（0808ed38）。PET reading-gap-w31 完成八篇 40 格，逐格附詳解，showgap 八篇核對完成，285534 passed, 0 failed（78700a30）。FCE reading-gap-w33 完成八篇 48 格，逐格附詳解，showgap 八篇核對完成，285696 passed, 0 failed（c28f46fe）。CAE reading-gap-w31 完成八篇 48 格，逐格附詳解，showgap 八篇核對完成，285858 passed, 0 failed（1b5cadb5）。CPE reading-gap-w31 完成八篇 56 格，showgap 全文核對，286036 passed, 0 failed（dcf7e2f3）。本輪五級 gap 共 40 篇 232 格，全部附逐格詳解。KET reading-head-w20、reading-tfng-w20 各六組完成（30+42 題，逐題附詳解，286400 passed, 0 failed；a6f20015）。PET reading-head-w20、reading-tfng-w20 各六組完成（30+42 題，逐題附詳解，286764 passed, 0 failed；adc82116）。FCE reading-head-w21、reading-tfng-w21 各六組完成（30+42 題，逐題附詳解，287128 passed, 0 failed；fee3b3c6）。CAE reading-head-w20、reading-tfng-w20 各六組完成（30+48 題，逐題附詳解，287522 passed, 0 failed；494ed2b5）。CPE reading-head-w21、reading-tfng-w20 共 30+48 題（002512da）。
 
