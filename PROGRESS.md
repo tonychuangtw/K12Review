@@ -5,7 +5,9 @@ NEXT_ACTION: 第 24 輪三線已從 v85 ffc3d340 啟動：systemctl --user statu
 VALIDATION: v85 第 23 輪五級 90 組 568 小題，所有詳解至少 25 詞。更換與閱讀撞題的 FCE 聽力、釐清 CAE 配對線索。隔離分支完整測試 290966 passed，browser-smoke 全過，git diff --check 通過。CamReview FCE 同步資料測試 102 passed。
 BLOCKERS: v85 兩站正式發布待 Tony 確認；第 24 輪繼續出題。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 16:54 台北
+UPDATED: 2026-12-03 17:04 台北
+
+第 24 輪第二批合載：d2b659c9、14a35f9c、ad83e921 共 432 題。填句 KET 至 CAE 共 32 組 176 格、聽力 KET 至 FCE 共 24 組 120 題，詳解欄齊全。寫作／口說線五級已完工，20 題寫作皆有範文與檢核表、116 題口說皆有提示。隔離合載測試 292438 passed, 0 failed，各分支 diff --check 通過。填句、聽力線持續執行，寫作／口說線勿重開。
 
 第 24 輪首批合載：快照 6e355b1d、6608c57b、751964a0。KET 填句八組 40 格、聽力八組 40 題，逐格逐題附詳解。KET 至 CAE 寫作 16 題都有範文和檢核表、口說 96 題都有作答提示。隔離合載 291482 passed, 0 failed，三分支 diff --check 通過。三線繼續執行。
 
