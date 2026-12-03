@@ -5,7 +5,9 @@ NEXT_ACTION: 第 34 輪 chinese-r34-{use,gap,headings} 三線執行中，僅寫 
 VALIDATION: 第 33 輪 v95 已發布。LanExamMock 6828d652 共 54 組 348 題，每級 116 題，詳解最短 31 詞。321554 passed，瀏覽器測試通過。CamReview b2c9521 同步 FCE 76 題，102 passed，brain 瀏覽器測試通過。Pages 47136231753、47136218154 成功，13 個異動檔與正式站逐位元一致，兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 23:31 台北
+UPDATED: 2026-12-03 23:36 台北
+
+第 34 輪 CAE 標題配對 30 題、閱讀判斷 42 題（84dd0096），逐題詳解最短 26 個英文詞，標題查重通過。與前批合載共 320 題（FCE 200、CAE 120），323130 passed, 0 failed。待 CAE 英語運用與 CPE 三線提交。
 
 第 34 輪 CAE 段落填句 b0adcd1a：8 篇 48 格，showgap 重建八篇，標題查重通過，詳解最短 54 個英文詞。與 FCE 200 題合載，累計 248 題，322766 passed, 0 failed。等待其他 CAE、CPE 提交。
 
