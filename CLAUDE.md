@@ -7,6 +7,7 @@
 - 劍橋英檢五級站 KET/PET/FCE/CAE/CPE：https://tonychuangtw.github.io/LanExamMock/（repo tonychuangtw/LanExamMock，本機 clone `~/TelegramClaude/LanExamMock`）
 - 後端在本機（500）systemd：`lanexammock-backend.service`（127.0.0.1:4100，Tailscale Funnel 對外）＝進度同步 + Kimi K3 作文/口說批改；chinese 站的登入同步也共用這個 API（app=chinese）
 - 改動守則：改完必跑 `node test/test.js`（85k+ checks）；內容 UI 一律不顯示中文翻譯（全英文沉浸）；題目原創不可抄劍橋官方題
+- Tony 於 2026-12-03 22:05 調整擴題級別：第 32 輪起只新增 FCE、CAE、CPE 題目，KET、PET 停止擴題。每輪派工依此指定三級；查重仍涵蓋五級。
 - Tony 於 2026-12-03 20:13 授權 LanExamMock 與 CamReview 的例行擴題版本：每輪完成檢查與驗收就直接發布，驗證兩站部署結果與正式題庫，更新維護記錄後回報，不必逐版詢問。
 - 部署：2026-12-03 起走 GitHub Actions（`.github/workflows/pages.yml`＋`.nojekyll`，比照 K12Review）。舊的 Jekyll builder 要從 ghcr.io 拉映像，ghcr.io 斷線時連續失敗（症狀：`pages-build-deployment` failure、log 有 `Docker pull failed`、線上 versions.js 停在舊版）。push 後若 `gh run list --workflow pages.yml` 沒有新的執行，就跑 `gh workflow run pages.yml --repo tonychuangtw/LanExamMock` 手動觸發。deploy 步驟失敗（`No artifacts named github-pages`／`Fetching artifact metadata failed`）也一律開新的 `gh workflow run`，⛔ 不要 `gh run rerun --failed`：只重跑 deploy 會讓同一次執行出現兩個 artifact，再失敗成 `Multiple artifacts named "github-pages"`（12/03 v77 實撞）
 - 協作歷史在 `claude-shared/projects/LanExamMock/discussion.md`；07-19 起穩定維運，五級站+AI 批改皆已上線
