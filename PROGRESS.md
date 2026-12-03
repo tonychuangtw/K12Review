@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 40 輪寫作口說三級均已完成；檢查 chinese-r40-gap 的 CAE、CPE 及 chinese-r40-listening 的 CPE 提交，逐批驗收，三級完成後整合並發布。
+NEXT_ACTION: 第 40 輪寫作口說三級均已完成；檢查 chinese-r40-gap 與 chinese-r40-listening 的 CPE 提交，逐批驗收，三級完成後整合並發布。
 本輪三線：段落填句、聽力、寫作與口說。
 VALIDATION: v101 第 39 輪 FCE、CAE、CPE 各 116 題，共 348 題。LanExamMock 4b5c396f，334770 passed，瀏覽器測試通過。CamReview e372274 同步 FCE 閱讀 76 題，102 passed，brain 瀏覽器測試通過。Pages 47168299866、47168311170 成功，13 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 02:13 台北
+UPDATED: 2026-12-04 02:16 台北
+
+第 40 輪 CAE 段落填句 7d9a98f5 已驗收，8 篇各 6 格，共 48 題。showgap 已按答案重建全文，篇名查重通過，每格詳解至少 58 個英文詞。累計 FCE 116、CAE 116、CPE 24，共 256 題；合載 335652 passed, 0 failed。
 
 第 40 輪 CPE 寫作與口說 7efcc1f9 已驗收。寫作 4 題，兩篇議論文 256、252 詞，文章 317 詞、評論 307 詞，均符合題目字數且附檢核表。口說 20 題各附三個提示。篇名與口說問句查重通過。累計 FCE 116、CAE 68、CPE 24，共 208 題；合載 335490 passed, 0 failed。
 
