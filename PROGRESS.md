@@ -5,7 +5,9 @@ NEXT_ACTION: 第 30 輪 A 組已自 v91 f005389f 開三線。查看 systemctl --
 VALIDATION: v91 第 29 輪五級 90 組 568 題（配對 200、聽力 200、閱讀選擇 168），逐題有詳解，309614 passed，browser-smoke 全過。CamReview 97b70c4 同步 FCE 76 題，102 passed，brain 隔離資料庫 browser-smoke 全過。兩站 Pages 47108567403、47108566087 均成功，18 個英檢異動檔及 CamReview 題庫均與正式站逐位元一致。兩案維護頁已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 20:45 台北
+UPDATED: 2026-12-03 20:53 台北
+
+第 30 輪首批驗收：KET 英語運用 65c24bd0（Part 1、Part 2 各 40 題）及段落填句 65ae0fca（8 篇 40 格），共 120 題，均有詳解。隔離合載 310284 passed, 0 failed，兩分支 diff --check 通過，showgap 已重建八篇。標題配對與閱讀判斷草稿未計入。三線仍在執行。
 
 第 29 輪階段驗收：聽力 b206110a 已完成 KET 至 CAE 共 32 組 160 題，含 KET／PET 修訂。與配對、閱讀選擇整合分支 52ca0a5e 合載，共 82 組 528 題，標題互異，每題詳解至少 28 詞。309388 passed, 0 failed。剩 CPE 聽力 8 組，原出題線仍在執行。
 
