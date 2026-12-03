@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 22 輪 v84 與 CamReview 於 12/03 16:14 Tony 同意後均已發布驗證。第 23 輪 B 組已按 Tony 要求啟動三條同時寫的 Opus 出題線。runner systemctl --user status chinese-r23-{match,listening,mc}；工作目錄 ~/TelegramClaude/LanExamMock-wt-r23-{match,listening,mc}，同名尾碼分支 chinese/r23-{match,listening,mc}；執行輸出 /tmp/chinese-r23-<尾碼>.log。喚醒先查三線狀態、分支 commit 與未追蹤新檔，已在跑勿重開；中斷就接續該級。各線做完五級後在整合分支合併 loader、跨線查重、驗收、準備 v85。持續擴題，下一輪使用新分支，不將待授權發布當成停寫題庫的理由。
+NEXT_ACTION: 第 24 輪三線已從 v85 ffc3d340 啟動：systemctl --user status chinese-r24-{gap,listening,productive}；工作目錄 ~/TelegramClaude/LanExamMock-wt-r24-<尾碼>，分支 chinese/r24-<尾碼>。先查各線提交與暫存新檔，執行中勿重開；完成後整合查重、驗詳解、資料測試與 browser-smoke。Tony 明確同意發布 v85 後方可把 LanExamMock chinese/r23-integrated、CamReview chinese/cam-v85 各推 main，驗 Pages 及正式題庫，再更新案子頁。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
-VALIDATION: v84 LanExamMock f1f9289d（287916 passed；browser-smoke 全過；Pages run 47064906641 success；線上 28 個檔案逐位元一致）。CamReview 91f29e0（102 passed；brain 隔離測試資料庫 browser-smoke 全過；Pages run 47065122422 success；正式題庫 SHA-256 與本機一致）。第 23 輪多篇配對／聽力／閱讀選擇各級 4／8／6 組，通過 node test/test.js、git diff --check、抽查與 browser-smoke。
-BLOCKERS: 無
+VALIDATION: v85 第 23 輪五級 90 組 568 小題，所有詳解至少 25 詞。更換與閱讀撞題的 FCE 聽力、釐清 CAE 配對線索。隔離分支完整測試 290966 passed，browser-smoke 全過，git diff --check 通過。CamReview FCE 同步資料測試 102 passed。
+BLOCKERS: v85 兩站正式發布待 Tony 確認；第 24 輪繼續出題。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 16:34 台北
+UPDATED: 2026-12-03 16:48 台北
 
 第 23 輪最新驗收：配對五級 20 組已推送，該線正常完成，勿重開。聽力與閱讀選擇仍在執行，KET／PET／FCE 已分別推送 24／18 組。三線快照 0a848d16、d9870377、213e0261 共 62 組 416 小題，每題 explanation 有文字，62 個標題互異。隔離合載測試 290102 passed, 0 failed，三分支 diff --check 通過。待其餘兩線完成後執行整輪驗收。
 
