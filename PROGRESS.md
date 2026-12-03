@@ -5,7 +5,9 @@ NEXT_ACTION: 第 31 輪 B 組從 v92 532cfef4 開三線。查 systemctl --user s
 VALIDATION: v92 第 30 輪五級共 1004 題（英語運用 400、填句 232、標題 150、判斷 222），逐題有詳解；修正三題可能產生多解的填空，showgap 重建 40 篇，314908 passed，browser-smoke 全部通過。CamReview e7dfa53 同步 FCE 200 題，102 passed、brain 隔離 browser-smoke 全過。Pages 47115614988、47115627891 成功，28 個英檢異動檔與 CamReview 題庫均與正式站逐位元一致，兩案維護頁已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 21:33 台北
+UPDATED: 2026-12-03 21:35 台北
+
+第 31 輪第二批驗收：PET 多篇配對 cb5ff2b1 新增 4 組 40 題，與已驗收 KET 聽力 0e35f8d4、閱讀選擇 f1af7249 及 KET 配對合載，累計 22 組 150 題，22 個標題互異，詳解最短 28 個英文詞。315690 passed, 0 failed，配對分支 diff --check 通過。三條出題線仍在執行。
 
 第 31 輪首批驗收：KET 配對 8e47e8e9（4 組 40 題）、聽力 0e35f8d4（8 組 40 題）、閱讀選擇 f1af7249（6 篇 30 題）。共 18 組 110 題，標題互異，各題詳解至少 28 個英文詞。隔離合載測試 315500 passed, 0 failed；三分支 diff --check 通過。三線仍在執行。
 
