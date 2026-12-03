@@ -5,7 +5,9 @@ NEXT_ACTION: 檢查 chinese-r39-match、chinese-r39-listening、chinese-r39-mc �
 VALIDATION: v100 第 38 輪新增 608 題（FCE 200、CAE 200、CPE 208）。LanExamMock 1f7bd9cd，332904 passed，瀏覽器測試通過。CamReview ffa08fe 同步 FCE 200 題，102 passed，brain 瀏覽器測試通過。Pages 47163373404、47163382903 成功，19 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 01:39 台北
+UPDATED: 2026-12-04 01:41 台北
+
+第 39 輪 FCE 聽力 adfba110 已驗收，獨白、對話各 4 組，共 40 題。標題與題幹查重通過，每題詳解至少 33 個英文詞。FCE 三線共 116 題，合載 333526 passed, 0 failed。接續驗收 CAE、CPE。
 
 第 39 輪 FCE 閱讀選擇 33e99853 已驗收，6 篇 36 題。標題與題幹查重通過，每題詳解至少 42 個英文詞。與多篇配對合計 76 題，合載 333300 passed, 0 failed。
 
