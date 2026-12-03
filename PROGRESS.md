@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: v83（第 21 輪：多篇配對 20、聽力 40、閱讀選擇 30）12/03 09:30 已上線並回報（LanExamMock 09e214f、CamReview 4fd9625、案子頁 3d3ab06）。第 22 輪進行中（三線 model opus）：worktree LanExamMock-wt-{p12,gap,headtf}（分支 chinese/exp-{p12,gap,headtf}-r22）＝p1/p2-w14 各級 40+40 題（p2 每格單一正解）／gap 各級 8 組（KET w30、PET/CAE/CPE w31、FCE w33）／head＋tfng 各級 6+6（KET/PET/CAE w20、FCE w21、CPE head-w21＋tfng-w20）。中斷時看各 worktree 的 git log 與 LANE-PROGRESS.md，沒做完的級別另開 agent（model opus）接。合併前抽查＋查主題撞題。三條齊了→合併 chinese/r22-merge（resolve.py）→versions.js v84→戳記 20261203v（日期已過就用當天日期＋a）→test.js＋browser-smoke→push main（deploy 失敗開新的 gh workflow run）→刪 worktree→CamReview sync-banks→確認線上 v84→案子頁（plans 用 pull --rebase --autostash）＋TG→第 23 輪：多篇配對、聽力、閱讀選擇。
+NEXT_ACTION: 【12/03 09:35 Tony 指示切 codex，交接】v83（第 21 輪）12/03 09:30 已上線並回報（LanExamMock 09e214f、CamReview 4fd9625、案子頁 3d3ab06）。第 22 輪尚未產出任何題（Claude 的三線剛開就停掉、worktree 與分支已刪，main 乾淨＝06ec7e8）。接手者從第 22 輪做起：A 組＝p1-w14／p2-w14 各級 40+40 題（Part 2 每格單一正解）、gap 各級 8 組（KET w30、PET/CAE/CPE w31、FCE w33）、head＋tfng 各級 6+6（KET/PET/CAE w20、FCE w21、CPE head-w21＋tfng-w20）。規則與每輪流程正本：LanExamMock/docs/expansion-brief.md＋docs/authoring-pitfalls.md。上版號 v84、index.html 戳記 v=20261203u 之後換新（例 20261203v）。Tony 12/02 TG 3132「繼續擴題，我沒說停之前不用停」仍有效，一輪做完上線回報就接下一輪（B 組：reading-match、listening、reading-mc）。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
-PATHS: ~/TelegramClaude/LanExamMock-wt-{p12,gap,headtf}（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
-UPDATED: 2026-12-03 09:31 台北
+PATHS: ~/TelegramClaude/LanExamMock-wt-（無，worktree 已清）（各線 LANE-PROGRESS.md）；出題規則 LanExamMock/docs/authoring-pitfalls.md；派工說明 /tmp/claude-1000/-home-tony-TelegramClaude-chinese/1f6dd7d9-aa83-4ee8-af9d-2ba5ca4ec9d9/scratchpad/brief-exp.md（消失就照 authoring-pitfalls.md 重寫）
+UPDATED: 2026-12-03 09:32 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
