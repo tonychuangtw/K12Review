@@ -5,7 +5,9 @@ NEXT_ACTION: 檢查第 41 輪 chinese-r41-match、chinese-r41-listening、chines
 VALIDATION: v102 第 40 輪 FCE 116、CAE 116、CPE 120，共 352 題。LanExamMock e67f627f，336056 passed，瀏覽器測試通過。CamReview 34ad6d3 同步 FCE 填句與寫作 52 題，102 passed，brain 瀏覽器測試通過。Pages 47173205097、47173215367 成功，16 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 02:24 台北
+UPDATED: 2026-12-04 02:29 台北
+
+第 41 輪 FCE 閱讀選擇 a8ad375b 已驗收，6 篇 36 題。篇名與文章開頭查重通過，3 題沿用通用問句，正解均與既有題庫不同。每題詳解至少 41 個英文詞。336262 passed, 0 failed。
 
 第 40 輪 CPE 填句 dfb245f0 已驗收，8 篇 56 格已還原全文，每格詳解至少 56 個英文詞。v102 已發布，第 41 輪三線已啟動。
 
