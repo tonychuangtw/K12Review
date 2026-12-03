@@ -5,7 +5,9 @@ NEXT_ACTION: 第 26 輪 A 組從 v87 af43e0e7 啟動。查看 systemctl --user s
 VALIDATION: v87 第 25 輪配對 20 組 200 題、聽力 40 組 200 題、閱讀選擇 30 篇 168 題。90 個標題互異，568 題都有至少 25 英文詞詳解；296118 passed, 0 failed，browser-smoke 全過，diff --check 通過。CamReview cec33ab 已同步 FCE 配對四組及閱讀選擇六篇，102 passed。 Tony 12/03 17:56 同意兩站發布 v87，兩個 Pages 流程 47082327179、47082324849 均 success；正式 LanExamMock 53 個異動檔及 CamReview 題庫逐位元一致。brain CamReview 使用隔離資料庫的 browser-smoke 通過，兩案維護頁已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 18:24 台北
+UPDATED: 2026-12-03 18:34 台北
+
+第 26 輪第三批驗收：英語運用、段落填句五級完工，已整合至 chinese/r26-integrated（6f304e08，已推送）。兩線勿重開。標題／閱讀判斷線到 FCE（ae82b798），CAE 尚在撰寫。三線合載快照共 848 題：英語運用 400 題、段落填句 232 格、標題配對 90 題、閱讀判斷 126 題，均查有詳解。300624 passed, 0 failed。待 headings 五級完成，合併至既有整合分支並驗收。
 
 第 26 輪第二批驗收：de3892fa、55ddccdf、502a174f 共 560 題，詳解欄逐題確認有文字。英語運用 KET 至 FCE 240 題、填句 KET 至 CAE 32 篇 176 格、KET 與 PET 標題配對 60 題與是非／未提及 84 題。隔離合載 299034 passed, 0 failed，三分支 diff --check 通過。三線仍在執行，未提交草稿未計入。
 
