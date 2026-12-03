@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續三線擴題（Tony 12/02 TG 3132「繼續擴題. 我沒說停之前不用停」）。一輪 3 線，完成就合併上線回報、立刻開下一輪。
-NEXT_ACTION: 第 22 輪 A 組進行中；在 ~/TelegramClaude/LanExamMock-wt-r22（chinese/round22）接續。KET p1-w14、p2-w14 各 40 題已完成並登記 loader（607e0afd、5a0b2f3f；283146 passed, 0 failed）。PET p1/p2-w14 各 40 題已完成（717bda14；283670 passed, 0 failed）。FCE p1/p2-w14 各 40 題已完成（513cf2fa；284194 passed, 0 failed）。CAE p1/p2-w14 各 40 題已完成（e247034a；284718 passed, 0 failed）。下一批 CPE p1/p2-w14 各 40 題，逐題附詳解。閱讀尚待五級 gap 各 8 組（KET w30、PET/CAE/CPE w31、FCE w33）、head＋tfng 各 6+6（KET/PET/CAE w20、FCE w21、CPE head-w21＋tfng-w20）。規則見 LanExamMock/docs/expansion-brief.md、docs/authoring-pitfalls.md。整輪驗收後準備 v84 與戳記 20261203v；正式發布須先取得 Tony 明確回覆。下一輪 B 組 reading-match、listening、reading-mc。
+NEXT_ACTION: 第 22 輪 A 組進行中；在 ~/TelegramClaude/LanExamMock-wt-r22（chinese/round22）接續。KET p1-w14、p2-w14 各 40 題已完成並登記 loader（607e0afd、5a0b2f3f；283146 passed, 0 failed）。PET p1/p2-w14 各 40 題已完成（717bda14；283670 passed, 0 failed）。FCE p1/p2-w14 各 40 題已完成（513cf2fa；284194 passed, 0 failed）。CAE p1/p2-w14 各 40 題已完成（e247034a；284718 passed, 0 failed）。CPE p1/p2-w14 各 40 題完成（235e00a6；285242 passed, 0 failed）。五級共 400 題已核對都有詳解。下一批先做 KET reading-gap-w30 的 8 組，逐組用 tools/showgap.js 核對插句前後文與多餘句，再依序完成其餘四級。閱讀尚待五級 gap 各 8 組（KET w30、PET/CAE/CPE w31、FCE w33）、head＋tfng 各 6+6（KET/PET/CAE w20、FCE w21、CPE head-w21＋tfng-w20）。規則見 LanExamMock/docs/expansion-brief.md、docs/authoring-pitfalls.md。整輪驗收後準備 v84 與戳記 20261203v；正式發布須先取得 Tony 明確回覆。下一輪 B 組 reading-match、listening、reading-mc。
 輪替表：第 4 輪 克漏句、聽力、寫作／口說題目（writing-x／speaking-x）；之後重複。
 VALIDATION: LanExamMock node test/test.js 0 failed；git diff --check；browser-smoke（brain 用 scratchpad chrome-hl wrapper，見 chinese CLAUDE.md）；抽查每線每級一組
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md
-UPDATED: 2026-12-03 09:58 台北
+UPDATED: 2026-12-03 10:05 台北
 
 舊交接（codex 12/02 06:56 暫停時）：
 PREV-STATUS: paused
