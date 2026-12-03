@@ -5,7 +5,9 @@ NEXT_ACTION: 檢查第 40 輪 chinese-r40-gap、chinese-r40-listening、chinese-
 VALIDATION: v101 第 39 輪 FCE、CAE、CPE 各 116 題，共 348 題。LanExamMock 4b5c396f，334770 passed，瀏覽器測試通過。CamReview e372274 同步 FCE 閱讀 76 題，102 passed，brain 瀏覽器測試通過。Pages 47168299866、47168311170 成功，13 個異動檔案與正式站逐位元一致。兩案維護記錄已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 02:06 台北
+UPDATED: 2026-12-04 02:08 台北
+
+第 40 輪 FCE 口說 165e6ae3 已複驗，將與 CAE 終身學習主題重疊的一題改為傳訊息與打電話的選擇。24 題各有三個提示，本輪仍為 68 題，合載 335032 passed, 0 failed。
 
 第 40 輪 FCE 聽力 8dd0af90 已驗收，獨白、對話各 4 組，共 40 題。篇名與題幹查重通過，每題詳解至少 33 個英文詞。加上寫作與口說共 68 題，合載 335032 passed, 0 failed。
 
