@@ -1,7 +1,7 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
 NEXT_ACTION: 第 42 輪 A 組三線已在 runner 跑（systemd unit chinese-r42-use／gap／headings，worktree ~/TelegramClaude/LanExamMock-wt-r42-*，log /tmp/chinese-r42-*.log，分支 chinese/r42-*，基底 22df85f v103）。各線推上來就逐級驗收（引句、詳解字數、五級內文撞題），逐條 merge 到 brain 新開的 chinese/r42-integrate（loader.js 衝突把同一行尾端新檔名接起來），三級齊了併 main 發布 v104、同步 CamReview、補兩案維護記錄、TG 回報，再開第 43 輪 B 組。
-本輪三線：閱讀多篇配對、聽力、閱讀選擇。
+本輪三線：英語運用、段落填句、標題配對與閱讀判斷。
 VALIDATION: v103 第 41 輪 FCE、CAE、CPE 多篇配對 120、聽力 120、閱讀選擇 108，共 348 題。LanExamMock 22df85f，337922 passed，瀏覽器測試通過。CamReview ca8878f 同步 FCE 76 題，102 passed，瀏覽器測試通過。Pages 47194546138、47194706716 成功，13 個異動檔案與正式站逐位元一致。兩案維護記錄 07b7c6a 已推送。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
