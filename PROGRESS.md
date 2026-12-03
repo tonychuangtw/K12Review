@@ -5,7 +5,9 @@ NEXT_ACTION: 第 33 輪 chinese-r33-{match,listening,mc} 已啟動，只寫 FCE�
 VALIDATION: 第 32 輪 v94 兩站已發布。LanExamMock 3cbcd6df 共 488 題（FCE 116、CAE 116、CPE 120、先前 KET／PET 136），319688 passed，瀏覽器測試通過。CamReview ac8b3bd 同步 FCE 52 題，102 passed，brain 瀏覽器測試通過。Pages 47128351125、47128347524 成功，22 個異動檔與正式站逐位元相符。兩案維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-03 22:53 台北
+UPDATED: 2026-12-03 23:03 台北
+
+第 33 輪聽力去重修訂：FCE 替換 2 組（1d9cd5a4），CAE 替換 5 組（a503c2b1）。與已驗收兩條閱讀分支重新合載，46 組 308 題，標題互異，詳解至少 31 個英文詞，321328 passed, 0 failed。等 CPE 聽力提交。
 
 第 33 輪第二批驗收：881570fa、b30ca8b7、5a248091 合載 321328 passed, 0 failed。累計 FCE 116、CAE 116、CPE 76，共 46 組 308 題，本輪標題互異，逐題詳解至少 31 個英文詞。多篇配對與閱讀選擇三級已提交，等最後 CPE 聽力提交即整輪驗收。
 
