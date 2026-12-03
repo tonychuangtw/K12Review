@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 37 輪閱讀選擇線已完成，勿重開。檢查 chinese-r37-match、chinese-r37-listening 的 CPE 提交，驗收去重與詳解。三級到齊後整合、驗收發布兩站，接續下一輪。
+NEXT_ACTION: 第 37 輪只剩 chinese-r37-listening 的 CPE 聽力。配對與閱讀選擇已完成，勿重開。最後一批提交後整合三分支、驗收並發布兩站，再開下一輪三級擴題。
 本輪三線： 多篇閱讀配對、聽力、閱讀選擇。
 VALIDATION: v98 第 36 輪 352 題（FCE 116、CAE 116、CPE 120），填句／聽力附詳解，寫作附範文及檢核表，口說附三個提示。LanExamMock 4f0d1ade，327872 passed，瀏覽器測試通過。CamReview dc37041 同步 FCE 52 題，102 passed，brain 瀏覽器測試通過。兩站 Pages 47152609197、47152598246 均成功，16 個異動網站檔案與正式站逐位元一致。維護記錄已更新。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 00:53 台北
+UPDATED: 2026-12-04 00:55 台北
+
+第 37 輪 CPE 多篇配對 8af2ed23：4 組 40 題，逐題詳解至少 32 個英文詞，標題查重通過。累計 FCE 116、CAE 116、CPE 76，共 308 題；合載 329512 passed, 0 failed。
 
 第 37 輪新增 CAE 聽力 a9d09c4f（8 組 40 題）與 CPE 閱讀選擇 af1b7024（6 篇 36 題），標題查重通過，詳解分別至少 32、41 個英文詞。累計 FCE 116、CAE 116、CPE 36，共 268 題；合載 329322 passed, 0 failed。
 
