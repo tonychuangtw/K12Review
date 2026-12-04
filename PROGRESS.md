@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: Tony 12/04 15:03 指示持續開發。第 46 輪 A 組 ~/TelegramClaude/LanExamMock-wt-r46-integrate（chinese/r46-integrate）：三級 Part 1／2 共 240 題、FCE 段落填句 8 篇 48 格完成。下一批 CAE reading-gap-w43.js（先核對該級最大號）8 篇，接 CPE 段落填句 8 篇，再寫三級標題配對、是非未提各 6 篇。查五級篇名與內文，逐篇 showgap 還原，依 docs/expansion-brief.md 驗收後自行發布並續下一輪。
-VALIDATION: FCE 段落填句 8 篇已各以 showgap 還原，第 8 篇原選鋼琴翻譜員因五級舊庫已出題，改為縫紉桌邊線頭袋。feb3edc6 已推送；node test/test.js 347840 passed, 0 failed；git diff --cached --check 通過。正式站 v107。
+NEXT_ACTION: 第 46 輪 A 組 ~/TelegramClaude/LanExamMock-wt-r46-integrate（chinese/r46-integrate）：三級 Part 1／2 共 240 題、FCE 與 CAE 段落填句各 8 篇完成。接續 CPE js/levels/cpe/banks/reading-gap-w43.js，依 w42 規格 8 篇、每篇 7 格；再寫 FCE／CAE／CPE 標題配對、是非未提各 6 篇。依 docs/expansion-brief.md 檢查、自行發布並續下一輪。
+VALIDATION: CAE reading-gap-w43 八篇逐篇 showgap 還原 48 格。舊 CPE 閱讀只在排版佔位文字史中帶到轉印字，本篇主題是電影道具玻璃門製作。合載 node test/test.js 348002 passed, 0 failed；git diff --cached --check 已過，d425d3c2 已推送。正式站 v107。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 15:19 台北
+UPDATED: 2026-12-04 15:26 台北
 
 v107（第 45 輪）已發布。LanExamMock 62910632，共 348 題；CamReview 499ec27，新增 FCE 配對與閱讀選擇 76 題。brain 兩站 main 已同步；兩案維護紀錄 b902033。
 
