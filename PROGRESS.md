@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
 NEXT_ACTION: 第 45 輪 B 組三線在 runner 跑最後一批（unit chinese-r45-match／listening／mc，worktree runner ~/TelegramClaude/LanExamMock-wt-r45-*，log runner /tmp/chinese-r45-*.log，分支 chinese/r45-*，基底 89386ba v106；runner 上 chinese-r45-guard 台北 21:30 會強制停掉沒跑完的）。新檔：FCE reading-match-w38、reading-mc-w47，CAE/CPE reading-match-w37、reading-mc-w51，三級 listening-w34。推齊後在 brain 驗收、merge 到 chinese/r45-integrate、發 v107、同步 CamReview、補兩案維護記錄、TG 回報。⛔ 第 46 輪起出題線改在 brain 跑（worktree brain ~/TelegramClaude/LanExamMock-wt-r46-*，env -u TMUX systemd-run --user，claude 走 ~/bin/claude shim）；不准在 runner 跑 claude（會把 brain 登出，見 CLAUDE.md）。r46 是 A 組 use／gap／headings。
-本輪三線：段落填句、聽力、寫作與口說。
-VALIDATION: v105 第 43 輪多篇配對 120、聽力 120、閱讀選擇 108，共 348 題。LanExamMock 139f325，342954 passed，瀏覽器測試通過，Pages 47276563623 成功，12 個異動檔與正式站一致。CamReview 4728d26 同步 FCE 76 題，102 passed，瀏覽器測試通過，正式站題庫檔一致。兩案維護記錄 e508902。
+本輪三線：多篇配對、聽力、閱讀選擇（第 45 輪 B 組，runner 上）。查完工：ssh tonychuangtw@192.168.1.173 "systemctl --user is-active chinese-r45-{match,listening,mc}"，三支都不是 active 就驗收。
+VALIDATION: v106 第 44 輪段落填句 152 格、聽力 120、寫作 12、口說 68。LanExamMock 89386ba，344240 passed，瀏覽器測試通過，Pages 47279946543 成功，異動檔與正式站一致。CamReview eb22efe 同步 FCE 段落填句 8 篇、寫作 4 題，102 passed，瀏覽器測試通過，正式站一致。plans 53581fb。TG 已回報 v106（msg 3455）；主線派工 1204-1432-vc 已回覆。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 14:40 台北
+UPDATED: 2026-12-04 14:50 台北
+
+v106 已發布（12/04 14:15 台北）。第 44 輪驗收時把 FCE 聽力乳酪滾坡賽（撞 KET 閱讀）改成澡盆划船賽（fe5d01e）。runner 跑 claude 害 brain 登出，已寫進 CLAUDE.md，第 46 輪起改在 brain 跑。
 
 v105 已發布（12/04 台北）。第 43 輪三線全數驗收，五級內文撞題搜尋無重複（代理自己已換掉 FCE 踩高蹺）。第 44 輪 C 組隨即啟動。
 
