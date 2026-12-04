@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 47 輪 B 組工作區 ~/TelegramClaude/LanExamMock-wt-r47-integrate（chinese/r47-integrate），FCE、CAE 各 4 組多篇配對已完成。接 CPE reading-match-w38.js（依最大編號）：4 組，每組 4 篇觀點 10 題；再做三級聽力各 8 組，閱讀選擇各 6 篇。先查跨五級篇名、內文與同義寫法再提交，核對引句與誘答，驗收後發布兩站。
-VALIDATION: CAE reading-match-w38（4fc7977d）共 16 段、40 題；聚餐分帳與 PET listening-w23 同題，整組換為摺頁速寫本，40 題引句均已對回正解段落。node test/test.js 349652 passed, 0 failed，git diff --cached --check 通過。正式站 v108。
+NEXT_ACTION: 第 47 輪 B 組工作區 ~/TelegramClaude/LanExamMock-wt-r47-integrate（chinese/r47-integrate），三級多篇配對 12 組 120 題完成。接續 FCE listening-w35.js 8 組（4 獨白、4 對話，每組 5 題），再 CAE、CPE 同規格各 8 組；再做三級閱讀選擇各 6 篇。五級主題與同義細節先查重，核對原文引句與誘答，整輪驗收後自行發布。
+VALIDATION: CPE reading-match-w38 最終 74bf527a，4 組 40 題逐題核對正解段落，所有詳解引句在各組只對應一段。兩個與舊作相近的初稿已整組改寫成謝幕安排與流動獎盃。node test/test.js 349842 passed, 0 failed，git diff --cached --check 通過。正式站 v108。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 16:11 台北
+UPDATED: 2026-12-04 16:19 台北
 
 v108 第 46 輪已發布：語用填空 240 題、段落填句 152 格、標題配對 90 題、是非未提 126 題；第 47 輪續做 B 組。
 
