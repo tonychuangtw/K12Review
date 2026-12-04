@@ -1,11 +1,11 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 44 輪 C 組三線已在 runner 跑（systemd unit chinese-r44-gap／listening／productive，worktree ~/TelegramClaude/LanExamMock-wt-r44-*，log /tmp/chinese-r44-*.log，分支 chinese/r44-*，基底 139f325 v105）。新檔：FCE reading-gap-w44，CAE、CPE reading-gap-w42；三級 listening-w33；三級 writing-x-w9、speaking-x-w8。推齊後逐級驗收，merge 到 chinese/r44-integrate（loader 衝突用 scratchpad fixloader.py：兩邊新檔名接在行尾），發 v106、同步 CamReview、補兩案維護記錄、TG 回報，再開第 45 輪 B 組（輪替 A→B→C→B）。
+NEXT_ACTION: 第 45 輪 B 組三線在 runner 跑最後一批（unit chinese-r45-match／listening／mc，worktree runner ~/TelegramClaude/LanExamMock-wt-r45-*，log runner /tmp/chinese-r45-*.log，分支 chinese/r45-*，基底 89386ba v106；runner 上 chinese-r45-guard 台北 21:30 會強制停掉沒跑完的）。新檔：FCE reading-match-w38、reading-mc-w47，CAE/CPE reading-match-w37、reading-mc-w51，三級 listening-w34。推齊後在 brain 驗收、merge 到 chinese/r45-integrate、發 v107、同步 CamReview、補兩案維護記錄、TG 回報。⛔ 第 46 輪起出題線改在 brain 跑（worktree brain ~/TelegramClaude/LanExamMock-wt-r46-*，env -u TMUX systemd-run --user，claude 走 ~/bin/claude shim）；不准在 runner 跑 claude（會把 brain 登出，見 CLAUDE.md）。r46 是 A 組 use／gap／headings。
 本輪三線：段落填句、聽力、寫作與口說。
 VALIDATION: v105 第 43 輪多篇配對 120、聽力 120、閱讀選擇 108，共 348 題。LanExamMock 139f325，342954 passed，瀏覽器測試通過，Pages 47276563623 成功，12 個異動檔與正式站一致。CamReview 4728d26 同步 FCE 76 題，102 passed，瀏覽器測試通過，正式站題庫檔一致。兩案維護記錄 e508902。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 13:49 台北
+UPDATED: 2026-12-04 14:40 台北
 
 v105 已發布（12/04 台北）。第 43 輪三線全數驗收，五級內文撞題搜尋無重複（代理自己已換掉 FCE 踩高蹺）。第 44 輪 C 組隨即啟動。
 
