@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 46 輪 A 組 ~/TelegramClaude/LanExamMock-wt-r46-integrate（chinese/r46-integrate）。三級 Part 1／2、段落填句與 FCE 兩種閱讀已完成。接續 CAE 標題配對、是非未提各 6 篇，再 CPE 各 6 篇（依各級最近一檔的篇幅、選項與題數）。查五級選材，逐題比對引句；完成後整合、測試、發布至兩站、核對正式檔與補維護記錄，續下一輪。
-VALIDATION: FCE reading-head-w27 6 篇 30 題、reading-tfng-w27 6 篇 42 題均完成；72 題詳解引句皆能在各自原文找到，標題排列已打散，判斷題文章每篇 294–314 詞。node test/test.js 348544 passed, 0 failed，git diff --cached --check 通過。d4dc1347 已推送，正式站 v107。
+NEXT_ACTION: 第 46 輪 A 組 ~/TelegramClaude/LanExamMock-wt-r46-integrate（chinese/r46-integrate），僅剩 CPE 標題配對與是非未提各 6 篇（從 reading-head／reading-tfng-w25 接 w26），完成後驗收全輪、更新 v108 與快取戳，發布兩站、核對正式檔與維護記錄，續下一輪。三級 Part 1／2、段落填句與 FCE、CAE 兩種閱讀已完成。
+VALIDATION: CAE reading-head-w26 6 篇 30 題、reading-tfng-w26 6 篇 42 題完成；72 題詳解引句皆在各自段落或原文中。node test/test.js 348908 passed, 0 failed，git diff --cached --check 通過；d5d72738 已推送。正式站 v107。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 15:42 台北
+UPDATED: 2026-12-04 15:50 台北
 
 v107（第 45 輪）已發布。LanExamMock 62910632，共 348 題；CamReview 499ec27，新增 FCE 配對與閱讀選擇 76 題。brain 兩站 main 已同步；兩案維護紀錄 b902033。
 
