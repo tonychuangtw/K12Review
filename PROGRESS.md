@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 43 輪 B 組三線已在 runner 跑（systemd unit chinese-r43-match／listening／mc，worktree ~/TelegramClaude/LanExamMock-wt-r43-*，log /tmp/chinese-r43-*.log，分支 chinese/r43-*，基底 c764ce2 v104）。新檔：FCE reading-match-w37／listening-w32／reading-mc-w46，CAE、CPE reading-match-w36／listening-w32／reading-mc-w50。推齊後逐級驗收（引句、詳解字數、五級內文撞題），merge 到 chinese/r43-integrate（loader 衝突用 scratchpad fixloader.py 的做法：兩邊新檔名接在行尾），發 v105、同步 CamReview、補兩案維護記錄、TG 回報，再開第 44 輪 C 組。
-本輪三線：多篇配對、聽力、閱讀選擇。
-VALIDATION: v104 第 42 輪英語運用 240、段落填句 152、標題配對 90、是非題 126，共 608 題。LanExamMock c764ce2，341088 passed，瀏覽器測試通過，Pages 47272818684 成功，18 個異動檔與正式站一致。CamReview ba2fe62 同步 FCE 200 題，102 passed，瀏覽器測試通過，正式站題庫檔一致。兩案維護記錄 2ed2b8c。
+NEXT_ACTION: 第 44 輪 C 組三線已在 runner 跑（systemd unit chinese-r44-gap／listening／productive，worktree ~/TelegramClaude/LanExamMock-wt-r44-*，log /tmp/chinese-r44-*.log，分支 chinese/r44-*，基底 139f325 v105）。新檔：FCE reading-gap-w44，CAE、CPE reading-gap-w42；三級 listening-w33；三級 writing-x-w9、speaking-x-w8。推齊後逐級驗收，merge 到 chinese/r44-integrate（loader 衝突用 scratchpad fixloader.py：兩邊新檔名接在行尾），發 v106、同步 CamReview、補兩案維護記錄、TG 回報，再開第 45 輪 B 組（輪替 A→B→C→B）。
+本輪三線：段落填句、聽力、寫作與口說。
+VALIDATION: v105 第 43 輪多篇配對 120、聽力 120、閱讀選擇 108，共 348 題。LanExamMock 139f325，342954 passed，瀏覽器測試通過，Pages 47276563623 成功，12 個異動檔與正式站一致。CamReview 4728d26 同步 FCE 76 題，102 passed，瀏覽器測試通過，正式站題庫檔一致。兩案維護記錄 e508902。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 13:22 台北
+UPDATED: 2026-12-04 13:49 台北
+
+v105 已發布（12/04 台北）。第 43 輪三線全數驗收，五級內文撞題搜尋無重複（代理自己已換掉 FCE 踩高蹺）。第 44 輪 C 組隨即啟動。
 
 v104 已發布（12/04 13:18 台北）。第 42 輪三線全數驗收，五級內文撞題搜尋無重複。舊版 pages-build-deployment 卡住的兩筆已取消並刪除（回收單 1204-0820-ge）。第 43 輪 B 組 13:20 啟動。
 
