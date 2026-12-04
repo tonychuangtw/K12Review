@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 47 輪 B 組 ~/TelegramClaude/LanExamMock-wt-r47-integrate（chinese/r47-integrate），三級多篇配對 12 組 120 題、聽力 24 組 120 題已完成。FCE 閱讀選擇 6 篇 36 題完成。接 CAE、CPE 閱讀選擇各 6 篇，每篇 6 題。查五級相似題材、核對正解與誘答，整輪驗收後發布兩站。
-VALIDATION: FCE reading-mc-w48（55014a50）6 篇 36 題，詳解引句逐題核對原文，五級題材關鍵字查重，node test/test.js 350726 passed, 0 failed，git diff --cached --check 通過。正式站 v108。
+NEXT_ACTION: 第 47 輪 B 組 ~/TelegramClaude/LanExamMock-wt-r47-integrate（chinese/r47-integrate），三級多篇配對 12 組 120 題、聽力 24 組 120 題已完成。FCE、CAE 閱讀選擇已完成 12 篇 72 題。接 CPE 閱讀選擇 6 篇，每篇 6 題。查五級相似題材、核對正解與誘答，整輪驗收後發布兩站。
+VALIDATION: CAE reading-mc-w52（7581a465）6 篇 36 題，詳解引句逐題核對原文，五級與其他工作樹題材關鍵字查重，node test/test.js 350932 passed, 0 failed，git diff --cached --check 通過。正式站 v108。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 16:45 台北
+UPDATED: 2026-12-04 16:52 台北
 
 v108 第 46 輪已發布：語用填空 240 題、段落填句 152 格、標題配對 90 題、是非未提 126 題；第 47 輪續做 B 組。
 
