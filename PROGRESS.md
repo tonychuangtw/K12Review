@@ -1,10 +1,12 @@
-STATUS: blocked
-OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE。
-NEXT_ACTION: Tony 確認兩站發布後，將 LanExamMock chinese/r45-integrate（62910632）與 CamReview chinese/r45-sync（499ec27）分別快轉到 main，驗證兩站部署與正式檔案，補兩案維護記錄並回報，接第 46 輪 A 組 use／gap／headings。
-VALIDATION: 第 45 輪 12 組配對、24 組聽力、18 篇閱讀選擇，共 348 題。全部解析引句可在原文找到，解析至少 30 詞。54 組篇名與開頭已對五級舊庫查重。LanExamMock 346106 passed，CamReview 102 passed，兩站 brain 瀏覽器測試通過。兩個候選分支均已推送。
-BLOCKERS: 等 Tony 自 12/04 確認 v107 與 CamReview 同步版可對外發布（本次喚醒明示發布前須等明確回覆）。
+STATUS: in-progress
+OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
+NEXT_ACTION: 第 46 輪 A 組工作分支 chinese/r46-integrate 已從 v107 建立（~/TelegramClaude/LanExamMock-wt-r46-integrate），尚未加題。先讀 docs/authoring-pitfalls.md，在該工作區從 FCE Part 1／2 開始；續做 CAE、CPE、段落填句、標題配對與判斷題，依 docs/expansion-brief.md 驗收發布。
+VALIDATION: v107 兩站資料及瀏覽器測試通過；正式站 12 個 LanExamMock 異動檔及 CamReview 題庫逐位元比對相符。
+BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 14:54 台北
+UPDATED: 2026-12-04 14:56 台北
+
+v107（第 45 輪）已發布。LanExamMock 62910632，共 348 題；CamReview 499ec27，新增 FCE 配對與閱讀選擇 76 題。brain 兩站 main 已同步；兩案維護紀錄 b902033。
 
 v106 已發布（12/04 14:15 台北）。第 44 輪驗收時把 FCE 聽力乳酪滾坡賽（撞 KET 閱讀）改成澡盆划船賽（fe5d01e）。runner 跑 claude 害 brain 登出，已寫進 CLAUDE.md，第 46 輪起改在 brain 跑。
 
