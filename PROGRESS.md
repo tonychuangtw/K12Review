@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 48 輪 C 組工作樹 ~/TelegramClaude/LanExamMock-wt-r48-integrate（chinese/r48-integrate）。三級寫作與口說、FCE 聽力已完成。接 CAE listening-w36.js（4 獨白、4 對話，各 5 題），再 CPE 聽力與三級段落填句各 8 組；五級查重與逐批驗收。
-VALIDATION: FCE listening-w36（e636f482）8 組 40 題，腳本 218–244 詞（含說話者標記），對話各兩位具名說話者，40 題詳解引句逐字核對。351470 passed, 0 failed。正式站 v109。
+NEXT_ACTION: 第 48 輪 C 組工作樹 ~/TelegramClaude/LanExamMock-wt-r48-integrate（chinese/r48-integrate）。三級寫作與口說、FCE 與 CAE 聽力已完成。接 CPE listening-w36.js（4 獨白、4 對話，各 5 題），再三級段落填句各 8 組；五級查重與逐批驗收。
+VALIDATION: CAE listening-w36（2710e93e）8 組 40 題，腳本 300–322 詞（含說話者標記），對話各兩位具名說話者，40 題詳解引句逐字核對。351696 passed, 0 failed。正式站 v109。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 17:21 台北
+UPDATED: 2026-12-04 17:28 台北
 
 v109 第 47 輪已發布：多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步 FCE 閱讀 76 題。
 
