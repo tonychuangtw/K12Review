@@ -1204,7 +1204,8 @@
     function pump() {
       if (done) return;
       while (running < LIMIT && i < list.length) { running++; loadScript(list[i++], finish); }
-      if (running === 0 && i >= list.length) { done = true; if (cb) cb(failed); }
+      // 快取命中會同步回呼；內層 pump 可能已通知完成。
+      if (!done && running === 0 && i >= list.length) { done = true; if (cb) cb(failed); }
     }
     pump();
   }

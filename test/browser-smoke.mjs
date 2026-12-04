@@ -1416,7 +1416,7 @@ async (js) => {
   check('日曆上有補習的那一天會亮起來',
     await js(`document.querySelectorAll('#tutorCalGrid .cal-day.has').length >= 1`));
   await js(`Array.from(document.querySelectorAll('#tutorCalList .card')).find(
-    b => b.textContent.includes('2026-11-27')).click()`);
+    b => b.textContent.includes('2026-12-04')).click()`);
   // 日曆預設停在本月，點到的不一定是 APP_TUTOR[0]；照標題找出畫面上那一堂（2026-10-04：本月只有新加的那堂時測試會對錯堂）
   await js(`window.__TT = window.APP_TUTOR.filter(function(t){
     return document.getElementById('tutorTitle').textContent.indexOf(t.title) >= 0; })[0] || window.APP_TUTOR[0]; true`);
