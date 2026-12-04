@@ -1,11 +1,13 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢三線持續擴題；依 Tony 12/03 22:05 指示，現在及後續只新增 FCE、CAE、CPE。
-NEXT_ACTION: 第 42 輪 A 組三線已在 runner 跑（systemd unit chinese-r42-use／gap／headings，worktree ~/TelegramClaude/LanExamMock-wt-r42-*，log /tmp/chinese-r42-*.log，分支 chinese/r42-*，基底 22df85f v103）。各線推上來就逐級驗收（引句、詳解字數、五級內文撞題），逐條 merge 到 brain 新開的 chinese/r42-integrate（loader.js 衝突把同一行尾端新檔名接起來），三級齊了併 main 發布 v104、同步 CamReview、補兩案維護記錄、TG 回報，再開第 43 輪 B 組。
-本輪三線：英語運用、段落填句、標題配對與閱讀判斷。
-VALIDATION: v103 第 41 輪 FCE、CAE、CPE 多篇配對 120、聽力 120、閱讀選擇 108，共 348 題。LanExamMock 22df85f，337922 passed，瀏覽器測試通過。CamReview ca8878f 同步 FCE 76 題，102 passed，瀏覽器測試通過。Pages 47194546138、47194706716 成功，13 個異動檔案與正式站逐位元一致。兩案維護記錄 07b7c6a 已推送。
+NEXT_ACTION: 第 43 輪 B 組三線已在 runner 跑（systemd unit chinese-r43-match／listening／mc，worktree ~/TelegramClaude/LanExamMock-wt-r43-*，log /tmp/chinese-r43-*.log，分支 chinese/r43-*，基底 c764ce2 v104）。新檔：FCE reading-match-w37／listening-w32／reading-mc-w46，CAE、CPE reading-match-w36／listening-w32／reading-mc-w50。推齊後逐級驗收（引句、詳解字數、五級內文撞題），merge 到 chinese/r43-integrate（loader 衝突用 scratchpad fixloader.py 的做法：兩邊新檔名接在行尾），發 v105、同步 CamReview、補兩案維護記錄、TG 回報，再開第 44 輪 C 組。
+本輪三線：多篇配對、聽力、閱讀選擇。
+VALIDATION: v104 第 42 輪英語運用 240、段落填句 152、標題配對 90、是非題 126，共 608 題。LanExamMock c764ce2，341088 passed，瀏覽器測試通過，Pages 47272818684 成功，18 個異動檔與正式站一致。CamReview ba2fe62 同步 FCE 200 題，102 passed，瀏覽器測試通過，正式站題庫檔一致。兩案維護記錄 2ed2b8c。
 BLOCKERS: 無
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 04:27 台北
+UPDATED: 2026-12-04 13:22 台北
+
+v104 已發布（12/04 13:18 台北）。第 42 輪三線全數驗收，五級內文撞題搜尋無重複。舊版 pages-build-deployment 卡住的兩筆已取消並刪除（回收單 1204-0820-ge）。第 43 輪 B 組 13:20 啟動。
 
 v103 已發布（12/04 04:20 台北）。第 41 輪 CAE 聽力、CPE 聽力、FCE 聽力、CAE／CPE 多篇配對、CAE／CPE 閱讀選擇全數驗收：引句全在原文，詳解至少 32 詞。CAE 閱讀選擇 cae-rmc49-02 二戰充氣假坦克部隊與 CPE reading-head-w24 同一史事，自行改寫成「敲窗叫醒人」（knocker-up）一篇，8b6e850。避坑文件補一條 b349f56。第 42 輪 A 組三線 04:25 啟動。
 
