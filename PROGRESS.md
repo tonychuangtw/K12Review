@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 50 輪 A 組 ~/TelegramClaude/LanExamMock-wt-r50-integrate。三級克漏字共 240 題完成。接 FCE reading-gap-w47.js 段落填句 8 組，逐組跑 tools/showgap.js 核對銜接與多餘句；再接 CAE、CPE 段落填句各 8 組及三級段落標題與 T/F/NG 各 6 組。整輪驗收發布兩站。
-VALIDATION: CPE p1-w21、p2-w21 各 40 題，aeb6c195 已推送；選擇題四個正解位置各 10 題。五級及工作樹題幹查重、解析引句核對、git diff --check 通過。355862 passed, 0 failed。正式站 v111。
-BLOCKERS: 無
+NEXT_ACTION: 台北 12/11 08:26 系統喚醒後，在 ~/TelegramClaude/LanExamMock-wt-r50-integrate 接續。FCE reading-gap-w47 前 4 組草稿在 chinese/handoff/r50-fce-gap-draft.txt，從第 5 組續寫至 8 組；五級及工作樹查重、登記 loader、逐組跑 tools/showgap.js 核對銜接與多餘句，再跑全庫測試與 git diff --check。其後接 CAE、CPE 段落填句各 8 組及三級段落標題、T/F/NG 各 6 組，整輪驗收後發布。
+VALIDATION: CPE p1-w21、p2-w21 各 40 題，aeb6c195 已推送；選擇題四個正解位置各 10 題。五級及工作樹題幹查重、解析引句核對、git diff --check 通過。355862 passed, 0 failed。正式站 v111。 FCE 段落填句 4 組草稿尚未匯入或驗收。
+BLOCKERS: 系統要求暫停例行開發，等 12/11 08:26 自動喚醒；Tony 直接交辦照常。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-04 19:07 台北
+UPDATED: 2026-12-04 19:11 台北
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
