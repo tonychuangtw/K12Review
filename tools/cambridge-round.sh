@@ -37,7 +37,7 @@ for L in fce cae cpe; do
 
 本線只做 $UL 這一級：
 $TASK
-格式、長度、解析寫法照同題型最新的既有檔。一個題型一個 commit，全部題型連續做完，不要做完一個就收工。不要動 js/versions.js、index.html，不要 merge main、不要部署、不要發 Telegram、不要開子代理。
+格式、長度、解析寫法照同題型最新的既有檔。一個題型一個 commit，全部題型連續做完，不要做完一個就收工。不要動 js/versions.js、index.html，不要 merge main、不要部署、不要發 Telegram、不要開子代理。暫存檔與小腳本檔名一律帶 r$N-$L（例 /tmp/r$N-$L-xxx），三線同時跑，共用檔名會互相蓋掉。
 最後回報：每題型幾組幾題、commit 清單、可疑或沒做完的地方，照實講。
 EOF
   env -u TMUX systemd-run --user --unit="r$N-$L" --collect -p WorkingDirectory="$WT" \
