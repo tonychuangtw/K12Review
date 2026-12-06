@@ -1540,6 +1540,33 @@ async (js) => {
   await sleep(600);
   check('補習複習返回會回到日曆',
     await js(`!document.getElementById('view-tutorcal').classList.contains('hidden')`));
+  check('中文課的頁面維持中文介面', await js(`!window.UIEn.on()`));
+  /* 學校英文課（subject:'english'）整頁英文介面（2026-12-06 Tony：「國外課本，不要有中文」）。
+     失敗時印出還看得到的中文：照抄進 js/ui-en.js 的 DICT／RULES */
+  const enMiss = [];
+  const enLog = async () => { for (const x of JSON.parse(await js(`JSON.stringify(window.UIEn.missing())`))) if (!enMiss.includes(x)) enMiss.push(x); };
+  await js(`(Array.from(document.querySelectorAll('#tutorCalList .card')).find(b => b.textContent.includes('2026-12-06')) || {click(){}}).click()`);
+  await sleep(700);
+  check('英文課的複習頁換成英文介面', await js(`window.UIEn.on() && document.documentElement.lang === 'en'`));
+  await enLog();
+  await js(`document.getElementById('tutorRead').click()`);
+  await sleep(700);
+  await enLog();
+  await js(`(function(){ var b=document.querySelector('#readViz button'); if (b) b.click(); var t=document.querySelector('#readTerms .read-term'); if (t) t.click();
+    var T=window.APP_TUTOR.filter(function(t){return t.id==='school-en-20261206'})[0]; var o=document.querySelectorAll('#readCheck .ck-opt');
+    var q=T.segs[0].q; if (o[(q.answer+1)%4]) o[(q.answer+1)%4].click(); })()`);
+  await sleep(300);
+  await enLog();
+  check('英文課的複習與帶讀畫面沒有中文介面字', enMiss.length === 0, enMiss.slice(0, 5).join(' ｜ '));
+  await js(`document.getElementById('readExit').click()`);
+  await sleep(600);
+  await js(`(function(){ var o=document.querySelector('.dlg-overlay .dlg-primary'); if (o) o.click(); })()`);
+  await sleep(600);
+  if (await js(`!document.getElementById('view-tutor').classList.contains('hidden')`)) {
+    await js(`document.getElementById('tutorExit').click()`); await sleep(600);
+  }
+  check('離開英文課回到日曆就換回中文介面',
+    await js(`!window.UIEn.on() && !document.getElementById('view-tutorcal').classList.contains('hidden') && /補習/.test(document.getElementById('view-tutorcal').textContent)`));
   await js(`document.getElementById('tutorCalExit').click()`);
   await sleep(600);
   check('日曆返回會回到匯入題庫大選單',

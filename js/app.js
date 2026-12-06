@@ -1069,6 +1069,8 @@
     $('gradePanel').classList.add('hidden');
     // 還沒選年級前，右上角那排（科目／注音／年級）先不要出現，畫面只有一件事要做
     document.querySelector('.topbar-controls').classList.toggle('hidden', name === 'welcome');
+    // 英文課（學校課本）整頁換成英文介面（2026-12-06 Tony：「國外課本，不要有中文」）
+    if (W.UIEn) W.UIEn.set(tutorEnView(name));
     if (name === 'quiz') { /* 測驗的計時由 paintSnap 依當題起算 */ }
     else if (VIEW_ACT[name]) clkStart(curSubj(), VIEW_ACT[name]);
     else clkStop();
@@ -5880,11 +5882,21 @@
     startTutorQuiz(tutorSess);
   });
 
+  // 這一頁是不是英文課（複習頁、課文帶讀、總測驗三種）——是的話介面整頁換英文（js/ui-en.js）
+  var tutorQuizPending = null;
+  function tutorIsEn(id) { var t = id && tutorOf(id); return !!(t && t.subject === 'english'); }
+  function tutorEnView(name) {
+    if (name === 'tutor') return tutorIsEn(tutorSess);
+    if (name === 'read') return !!(readState && tutorIsEn(readState.tutor));
+    if (name === 'quiz') return tutorIsEn(tutorQuizPending || (quiz && quiz.tutorSess));
+    return false;
+  }
   function startTutorQuiz(id) {
     var qs = tutorQs(id);
     if (!qs.length) { UIDialog.alert('這一堂還沒有測驗題。'); return; }
     var entries = shuffle(qs).map(function (q) { return { t: 'tutorCustom', id: q.id }; });
-    beginQuiz(entries, 'normal', 'tutorCustom');
+    tutorQuizPending = id;
+    try { beginQuiz(entries, 'normal', 'tutorCustom'); } finally { tutorQuizPending = null; }
     quiz.tutorSess = id;
   }
 
@@ -6470,9 +6482,10 @@
   }
   function speak(text, cb) {
     if (!W.speechSynthesis || !W.SpeechSynthesisUtterance) { if (cb) cb(); return false; }
-    var u = new SpeechSynthesisUtterance(text);
     // 整句沒有中文（英文課本的例句、短文）就用英文語音，中文語音唸英文很難聽懂（2026-12-06）
     var en = !/[\u3400-\u9fff]/.test(text);
+    if (en) text = text.replace(/[，、]/g, ', ').replace(/：/g, ': ');
+    var u = new SpeechSynthesisUtterance(text);
     var v = en ? pickEnVoice() : pickVoice();
     if (v) u.voice = v;
     u.lang = (v && v.lang) || (en ? 'en-US' : 'zh-TW');
