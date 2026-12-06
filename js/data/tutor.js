@@ -6887,19 +6887,20 @@ window.APP_TUTOR.push({
 });
 
 /* 學校英文課本 Unit 3「How can we deal with natural disasters?」（2026-12-06 Tony 拍照傳來）
-   內容與題目自撰，短文與新聞稿皆非課本原文；文法點對應課本 p.23–32。 */
+   內容與題目自撰，短文與新聞稿皆非課本原文；文法點對應課本 p.23–32。
+   2026-12-06 Tony：「這是國外課本，不要有中文，都用英文」→ 內容、詞彙、題目、解析全英文。 */
 window.APP_TUTOR.push({
   id: "school-en-20261206",
   date: "2026-12-06",
-  title: "學校英文20261206（Unit 3 天災）",
-  teacher: "學校課本",
+  title: "School English 2026-12-06 (Unit 3 Natural Disasters)",
+  teacher: "School English",
   kind: "school",
   unit: "Unit 3",
   subject: "english",
   segs: [
     {
-      h: "📖 閱讀｜夏威夷的活火山",
-      sub: "先讀短文，再看重點",
+      h: "📖 Reading｜Hawaii's Busy Volcano",
+      sub: "Read the story first, then the key points",
       passage: [
         "Hawaii is a group of islands in the middle of the Pacific Ocean. People from all over the world visit it for its warm weather, sandy beaches and big waves.",
         "But the islands were made by volcanoes, and one of them is still very busy. Its name is Kīlauea. It is found on Hawaii Island, which people there call “the Big Island.”",
@@ -6907,112 +6908,112 @@ window.APP_TUTOR.push({
         "Nobody can stop a volcano. But the ground is watched by scientists with special machines, so families are warned early and can leave before the lava arrives."
       ],
       s: [
-        { k: "在哪裡", t: "Kīlauea 在夏威夷的【Hawaii Island】，當地人叫它 the Big Island。" },
-        { k: "多活躍", t: "它是世界上最活躍的火山之一，近一百年噴發過很多次。" },
-        { k: "會怎樣", t: "大噴發時，房子被毀，道路被熱熔岩和火山灰蓋住。" },
-        { k: "怎麼辦", t: "火山擋不住，但科學家用儀器監測，居民能【提早撤離】。" }
+        { k: "Where", t: "Kīlauea is on 【Hawaii Island】, called the Big Island." },
+        { k: "Busy", t: "It is one of the most active volcanoes in the world." },
+        { k: "Danger", t: "Eruptions destroy houses and cover roads with lava." },
+        { k: "Safety", t: "Scientists watch it, so people can 【leave early】." }
       ],
       terms: [
-        { w: "volcano", d: "火山（複數 volcanoes）" },
-        { w: "erupt / eruption", d: "噴發（動詞／名詞）" },
-        { w: "lava", d: "熔岩，從火山流出來的高溫岩漿" },
-        { w: "ash", d: "火山灰" },
-        { w: "active", d: "活躍的；active volcano＝還會噴發的火山" },
-        { w: "technology", d: "科技、技術" }
+        { w: "volcano", d: "a mountain that can send out hot rock and gas (plural: volcanoes)" },
+        { w: "erupt / eruption", d: "to burst out with lava and ash (verb / noun)" },
+        { w: "lava", d: "very hot liquid rock that comes out of a volcano" },
+        { w: "ash", d: "soft grey powder that falls after an eruption" },
+        { w: "active", d: "still able to erupt; an active volcano can erupt again" },
+        { w: "destroy", d: "to damage something so badly that it is gone" }
       ],
-      viz: { type: "matchpair", title: "火山單字", left: "English", right: "中文",
+      viz: { type: "matchpair", title: "Volcano words", left: "Word", right: "Meaning",
         pairs: [
-          { a: "volcano", b: "火山", d: "Kīlauea is a volcano." },
-          { a: "erupt", b: "噴發", d: "The volcano erupts again." },
-          { a: "lava", b: "熔岩", d: "Hot lava covers the road." },
-          { a: "ash", b: "火山灰", d: "Cars are covered with ash." },
-          { a: "destroy", b: "摧毀", d: "Houses are destroyed." }
+          { a: "volcano", b: "a fire mountain", d: "Kīlauea is a volcano." },
+          { a: "erupt", b: "to burst out", d: "The volcano erupts again." },
+          { a: "lava", b: "hot liquid rock", d: "Hot lava covers the road." },
+          { a: "ash", b: "grey dust", d: "Cars are covered with ash." },
+          { a: "destroy", b: "to break completely", d: "Houses are destroyed." }
         ] },
       q: {
-        q: "根據短文，夏威夷的居民為什麼能平安離開家？",
-        options: ["科學家用儀器監測，提早通知他們", "他們可以讓火山停止噴發", "熔岩流得很慢，完全不必擔心", "房子都蓋在海上，熔岩到不了"],
+        q: "Why can families on Hawaii Island leave their homes safely?",
+        options: ["Scientists watch the volcano and warn them early.", "They can stop the volcano from erupting.", "The lava is too slow to be dangerous.", "Their houses are built on the sea."],
         answer: 0,
-        why: ["✔ 短文最後一段：the ground is watched by scientists… families are warned early。", "短文第一句就說 Nobody can stop a volcano，沒有人擋得住火山。", "短文說房子會被毀、道路被熔岩蓋住，不是不用擔心。", "短文沒有提到房子蓋在海上。"]
+        why: ["✔ The last paragraph says the ground is watched by scientists, so families are warned early.", "The story says “Nobody can stop a volcano.”", "The story says houses are destroyed and roads are covered with lava, so it is dangerous.", "The story never says the houses are built on the sea."]
       }
     },
     {
-      h: "🧩 被動語態｜be 動詞＋過去分詞",
-      sub: "現在簡單式的被動語態",
+      h: "🧩 Passive Voice｜be + Past Participle",
+      sub: "The present simple passive",
       s: [
-        { k: "公式", t: "現在簡單式被動＝【am / is / are＋過去分詞】。" },
-        { k: "何時用", t: "想強調「發生了什麼事」，不在乎「誰做的」，就用被動。" },
-        { k: "例句", t: "Rice is grown in Taiwan. 稻米在臺灣種植。" },
-        { k: "看主詞", t: "單數配 is，複數配 are：Many photos 【are taken】 every day." }
+        { k: "Form", t: "Passive = 【am / is / are + past participle】." },
+        { k: "Use", t: "Use it when the action matters more than who did it." },
+        { k: "e.g.", t: "Rice is grown in Taiwan." },
+        { k: "Plural", t: "Plural subjects take are: Photos 【are taken】 daily." }
       ],
       terms: [
-        { w: "passive voice", d: "被動語態：主詞是「被做」動作的那一方" },
-        { w: "past participle", d: "過去分詞，例如 used、spoken、made" }
+        { w: "passive voice", d: "a sentence where the subject receives the action" },
+        { w: "past participle", d: "the verb form after be in the passive, like used, spoken, made" }
       ],
-      viz: { type: "sentence", label: "單數主詞", items: [
-        { t: "Rice", r: "主詞" }, { t: "is", r: "be動詞" }, { t: "grown", r: "過去分詞" }, { t: "in Taiwan", r: "地點" }],
-        note: "Rice is grown in Taiwan. 稻米是被種出來的，所以用被動。",
+      viz: { type: "sentence", label: "Singular", items: [
+        { t: "Rice", r: "subject" }, { t: "is", r: "be verb" }, { t: "grown", r: "past participle" }, { t: "in Taiwan", r: "place" }],
+        note: "Rice is grown in Taiwan. Rice doesn't grow itself, so we use the passive.",
         alt: [
-          { label: "複數主詞", items: [{ t: "Photos", r: "主詞" }, { t: "are", r: "be動詞" }, { t: "taken", r: "過去分詞" }, { t: "every day", r: "時間" }],
-            note: "Photos are taken every day. Photos 是複數，用 are。" },
-          { label: "加 by", items: [{ t: "The room", r: "主詞" }, { t: "is", r: "be動詞" }, { t: "cleaned", r: "過去分詞" }, { t: "by Amy", r: "誰做的" }],
-            note: "The room is cleaned by Amy. 想說是誰做的，用 by 帶出來。" }
+          { label: "Plural", items: [{ t: "Photos", r: "subject" }, { t: "are", r: "be verb" }, { t: "taken", r: "past participle" }, { t: "every day", r: "time" }],
+            note: "Photos are taken every day. Photos is plural, so we use are." },
+          { label: "With by", items: [{ t: "The room", r: "subject" }, { t: "is", r: "be verb" }, { t: "cleaned", r: "past participle" }, { t: "by Amy", r: "who does it" }],
+            note: "The room is cleaned by Amy. Use by to say who does the action." }
         ] },
       q: {
         q: "Fire drills ___ in our school every month.",
         options: ["is held", "are held", "are hold", "holds"],
         answer: 1,
-        why: ["主詞 drills 是複數，不能用 is。", "✔ 複數主詞配 are，hold 的過去分詞是 held。", "be 動詞後面要接過去分詞 held，不能接原形 hold。", "演習是「被舉辦」的，要用被動；而且 drills 是複數，也不會加 s。"]
+        why: ["Drills is plural, so it can't take is.", "✔ A plural subject takes are, and the past participle of hold is held.", "After be we need the past participle held, not hold.", "Drills are held by people, so we need the passive. Also, drills is plural."]
       }
     },
     {
-      h: "🔁 主動句改被動句",
-      sub: "三個步驟＋什麼時候留 by",
+      h: "🔁 Active to Passive",
+      sub: "Three steps, and when to keep by",
       s: [
-        { k: "步驟一", t: "把原句的【受詞】搬到句首，當新的主詞。" },
-        { k: "步驟二", t: "動詞改成 is / are＋過去分詞，時態跟原句一樣。" },
-        { k: "步驟三", t: "做動作的人很重要才留下，用【by】帶出來。" },
-        { k: "可省略", t: "people、they、someone 這種泛指「大家」的，通常直接省掉。" },
-        { k: "例子", t: "Kids love this game. → This game is loved by kids." }
+        { k: "Step 1", t: "Move the 【object】 to the front as the new subject." },
+        { k: "Step 2", t: "Change the verb to is / are + past participle." },
+        { k: "Step 3", t: "Keep the doer with 【by】 only if it is important." },
+        { k: "Drop", t: "Leave out people, they or someone. No by is needed." },
+        { k: "e.g.", t: "Kids love this game. → This game is loved by kids." }
       ],
-      viz: { type: "matchpair", title: "主動句 → 被動句", left: "主動", right: "被動",
+      viz: { type: "matchpair", title: "Active → Passive", left: "Active", right: "Passive",
         pairs: [
-          { a: "They sell fruit.", b: "Fruit is sold.", d: "they 是泛指，省掉 by them。" },
-          { a: "We speak Chinese.", b: "Chinese is spoken.", d: "speak 的過去分詞是 spoken。" },
-          { a: "Kids love it.", b: "It is loved by kids.", d: "想強調是小孩喜歡，留下 by kids。" },
-          { a: "They clean rooms.", b: "Rooms are cleaned.", d: "rooms 複數，配 are。" },
-          { a: "Rain floods roads.", b: "Roads are flooded.", d: "roads 複數，配 are。" }
+          { a: "They sell fruit.", b: "Fruit is sold.", d: "They means anyone, so drop by them." },
+          { a: "We speak Chinese.", b: "Chinese is spoken.", d: "speak → spoken" },
+          { a: "Kids love it.", b: "It is loved by kids.", d: "Who loves it matters, so keep by kids." },
+          { a: "They clean rooms.", b: "Rooms are cleaned.", d: "Rooms is plural, so use are." },
+          { a: "Rain floods roads.", b: "Roads are flooded.", d: "Roads is plural, so use are." }
         ] },
       q: {
-        q: "把 Students use tablets in class. 改成被動，哪一句正確？",
+        q: "Change “Students use tablets in class.” to the passive. Which is correct?",
         options: ["Tablets is used in class.", "Tablets are use in class.", "Tablets are used in class.", "Students are used tablets in class."],
         answer: 2,
-        why: ["主詞 Tablets 是複數，不能配 is。", "are 後面要接過去分詞 used，不能接原形 use。", "✔ 受詞 tablets 變主詞、複數配 are、use 變 used；students 是泛指，可省略 by students。", "被使用的是平板，不是學生，主詞放錯了。"]
+        why: ["Tablets is plural, so it can't take is.", "After are we need the past participle used, not use.", "✔ The object tablets becomes the subject, plural takes are, and use becomes used.", "The tablets are used, not the students. The subject is wrong."]
       }
     },
     {
-      h: "🔤 過去分詞要背熟",
-      sub: "規則、不規則、三態同形",
+      h: "🔤 Learn Your Past Participles",
+      sub: "Regular, irregular, and no change",
       s: [
-        { k: "規則", t: "大部分動詞加 -ed：clean → cleaned，study → 【studied】。" },
-        { k: "不規則", t: "很多常用動詞不規則：speak → spoken，sell → 【sold】。" },
-        { k: "三態同形", t: "有的三態都一樣：hit → hit，put → put，cut → cut。" },
-        { k: "小心", t: "are pull ✘、are pulled ✔：be 後面一定接過去分詞。" }
+        { k: "Rule", t: "Most verbs add -ed: clean → cleaned, study → 【studied】." },
+        { k: "Irreg.", t: "Many verbs are irregular: speak → spoken, sell → 【sold】." },
+        { k: "Same", t: "Some never change: hit → hit, put → put, cut → cut." },
+        { k: "Watch", t: "are pull ✘ are pulled ✔ — be needs a past participle." }
       ],
       viz: { type: "classify", groups: [
-        { label: "加 -ed", items: ["used", "covered", "changed", "pulled", "studied"], note: "子音＋y 結尾要改 y 為 i 再加 -ed：study → studied" },
-        { label: "不規則", items: ["spoken", "sold", "made", "taught", "held", "found", "built"], note: "沒有規則可循，要一個一個背" },
-        { label: "三態同形", items: ["hit", "put", "cut", "set"], note: "原形、過去式、過去分詞都長一樣" }
+        { label: "Add -ed", items: ["used", "covered", "changed", "pulled", "studied"], note: "Consonant + y: change y to i, then add -ed (study → studied)." },
+        { label: "Irregular", items: ["spoken", "sold", "made", "taught", "held", "found", "built"], note: "No rule. Learn them one by one." },
+        { label: "No change", items: ["hit", "put", "cut", "set"], note: "Base form, past and past participle are the same." }
       ] },
       q: {
         q: "Every year, many trees ___ by strong winds.",
         options: ["are hit", "are hitted", "is hit", "hits"],
         answer: 0,
-        why: ["✔ trees 複數配 are；hit 三態同形，過去分詞還是 hit。", "hit 是不規則動詞，沒有 hitted 這個字。", "trees 是複數，要用 are 不是 is。", "樹是「被」風吹打，要用被動，不能用主動的 hits。"]
+        why: ["✔ Trees is plural, so use are. Hit never changes, so the past participle is hit.", "Hit is irregular. There is no word “hitted.”", "Trees is plural, so use are, not is.", "The trees are hit by the wind, so we need the passive, not hits."]
       }
     },
     {
-      h: "📖 閱讀｜鞋子太多的女孩",
-      sub: "故事裡藏著 too 和 enough",
+      h: "📖 Reading｜The Girl with Too Many Shoes",
+      sub: "Find too and enough in the story",
       passage: [
         "Mia had a closet full of shoes, but every time she passed the shoe store, she wanted one more pair. “These are too pretty to leave here,” she always said.",
         "One rainy afternoon, Mia saw a boy at the bus stop. He was wearing old sandals with holes in them, and his feet were wet and cold.",
@@ -7020,101 +7021,101 @@ window.APP_TUTOR.push({
         "The next weekend, Mia sold half of her shoes at a yard sale. She gave the money to a group that helps families after floods. “Two pairs are enough for me,” she told her surprised dad."
       ],
       s: [
-        { k: "開頭", t: "Mia 的鞋子已經很多，看到新鞋還是想再買一雙。" },
-        { k: "轉折", t: "下雨天，她看到一個男孩穿著破涼鞋，腳又濕又冷。" },
-        { k: "想通了", t: "她想：我的鞋【too many】，那個男孩卻不夠。" },
-        { k: "結局", t: "她辦二手拍賣，把錢捐給幫助水災家庭的團體。" }
+        { k: "Start", t: "Mia had lots of shoes, but she always wanted more." },
+        { k: "Change", t: "On a rainy day, she saw a boy in broken sandals." },
+        { k: "Idea", t: "She thought: I have 【too many】 shoes, and he has too few." },
+        { k: "End", t: "She sold her shoes and gave the money to flood victims." }
       ],
       terms: [
-        { w: "closet", d: "衣櫥" },
-        { w: "a pair of", d: "一雙（鞋子、襪子）" },
-        { w: "yard sale", d: "在自家院子辦的二手拍賣" },
-        { w: "surprised", d: "驚訝的" }
+        { w: "closet", d: "a small room or cupboard for clothes and shoes" },
+        { w: "a pair of", d: "two things used together, like shoes or socks" },
+        { w: "yard sale", d: "a sale of old things in front of your house" },
+        { w: "surprised", d: "feeling that something is unexpected" }
       ],
       viz: { type: "timeline", events: [
-        { y: "平常", t: "想買更多", d: "These are too pretty to leave here." },
-        { y: "雨天", t: "看到男孩", d: "男孩的涼鞋破洞，腳又濕又冷。" },
-        { y: "晚上", t: "想通了", d: "I have too many shoes; he doesn’t have enough." },
-        { y: "週末", t: "二手拍賣", d: "把錢捐出去：Two pairs are enough for me." }
+        { y: "Usually", t: "Wants more", d: "These are too pretty to leave here." },
+        { y: "Rainy day", t: "Sees the boy", d: "His sandals have holes. His feet are wet and cold." },
+        { y: "That night", t: "Thinks again", d: "I have too many shoes; he doesn’t have enough." },
+        { y: "Weekend", t: "Yard sale", d: "She gives the money away: Two pairs are enough for me." }
       ] },
       q: {
         q: "Why did Mia sell her shoes?",
         options: ["She wanted to help people who didn’t have enough.", "Her shoes were too old to wear.", "Her dad told her to clean her closet.", "She needed money to buy new shoes."],
         answer: 0,
-        why: ["✔ 她看到男孩鞋子不夠，覺得自己的太多，賣掉後把錢捐出去。", "故事沒說她的鞋太舊，反而說她一直買新的。", "爸爸是 surprised（驚訝），不是他叫她整理的。", "她把錢捐給幫助水災家庭的團體，沒有拿去買新鞋。"]
+        why: ["✔ She saw the boy didn’t have enough, felt she had too many, and gave the money away.", "The story never says her shoes were old. She kept buying new ones.", "Her dad was surprised, so it wasn’t his idea.", "She gave the money to a group that helps flood families, not to buy shoes."]
       }
     },
     {
-      h: "📏 too 和 enough 放哪裡",
-      sub: "too＋形容詞；形容詞＋enough",
+      h: "📏 Where Do too and enough Go?",
+      sub: "too + adjective, adjective + enough",
       s: [
-        { k: "too", t: "too＋形容詞＝【太…】，超過需要，常帶負面意思。" },
-        { k: "例", t: "It’s too hot to play outside. 太熱了，不能在外面玩。" },
-        { k: "enough", t: "形容詞＋enough＝【夠…】，enough 要放在形容詞後面。" },
-        { k: "例", t: "He is tall enough to reach the shelf. 他夠高，拿得到。" },
-        { k: "句型", t: "後面常接 to＋原形動詞，說「太…不能／夠…可以」做什麼。" }
+        { k: "too", t: "too + adjective = 【more than you want】." },
+        { k: "Ex.", t: "It’s too hot to play outside." },
+        { k: "enough", t: "adjective + enough = 【as much as you need】." },
+        { k: "Ex.", t: "He is tall enough to reach the shelf." },
+        { k: "+ to", t: "Both often take to + verb: too heavy to carry." }
       ],
-      viz: { type: "sentence", label: "too＋形容詞", items: [
-        { t: "The box", r: "主詞" }, { t: "is", r: "be動詞" }, { t: "too heavy", r: "太＋形容詞" }, { t: "to carry", r: "to＋原形" }],
-        note: "The box is too heavy to carry. 箱子太重，搬不動。",
+      viz: { type: "sentence", label: "too + adj.", items: [
+        { t: "The box", r: "subject" }, { t: "is", r: "be verb" }, { t: "too heavy", r: "too + adjective" }, { t: "to carry", r: "to + verb" }],
+        note: "The box is too heavy to carry. It is so heavy that we can’t carry it.",
         alt: [
-          { label: "形容詞＋enough", items: [{ t: "She", r: "主詞" }, { t: "is", r: "be動詞" }, { t: "old enough", r: "形容詞＋夠" }, { t: "to drive", r: "to＋原形" }],
-            note: "She is old enough to drive. 她年紀夠大，可以開車。" },
-          { label: "enough＋名詞", items: [{ t: "We", r: "主詞" }, { t: "have", r: "動詞" }, { t: "enough time", r: "夠＋名詞" }, { t: "to rest", r: "to＋原形" }],
-            note: "We have enough time to rest. 我們有足夠的時間休息。" }
+          { label: "adj. + enough", items: [{ t: "She", r: "subject" }, { t: "is", r: "be verb" }, { t: "old enough", r: "adjective + enough" }, { t: "to drive", r: "to + verb" }],
+            note: "She is old enough to drive. Her age is OK for driving." },
+          { label: "enough + noun", items: [{ t: "We", r: "subject" }, { t: "have", r: "verb" }, { t: "enough time", r: "enough + noun" }, { t: "to rest", r: "to + verb" }],
+            note: "We have enough time to rest. With nouns, enough goes first." }
         ] },
       q: {
-        q: "My little brother is ___ to ride this roller coaster.（他身高不夠，不能玩）",
+        q: "My little brother can’t ride this roller coaster. He is ___ to ride it.",
         options: ["tall enough", "enough tall", "too short", "short enough"],
         answer: 2,
-        why: ["tall enough 是「夠高、可以玩」，跟句意相反。", "enough 要放在形容詞後面，enough tall 順序錯了。", "✔ too short to ride＝太矮了，不能坐，符合句意。", "short enough to ride＝夠矮所以可以坐，意思不通。"]
+        why: ["Tall enough means he CAN ride it. That’s the opposite.", "Enough goes after the adjective, so “enough tall” is wrong.", "✔ Too short to ride = so short that he can’t ride it.", "Short enough to ride means being short lets him ride. That doesn’t make sense."]
       }
     },
     {
-      h: "🔢 too much／too many／enough＋名詞",
-      sub: "先分可數、不可數",
+      h: "🔢 too much / too many / enough + Noun",
+      sub: "First ask: can you count it?",
       s: [
-        { k: "可數", t: "可以一個一個數的（books、apps）用【too many】。" },
-        { k: "不可數", t: "不能一個一個數的（money、water）用【too much】。" },
-        { k: "enough", t: "enough 放在名詞前面：enough chairs、enough money。" },
-        { k: "不夠", t: "not enough＝不夠：We don’t have enough time." }
+        { k: "Count", t: "Things you can count (books, apps) take 【too many】." },
+        { k: "No -s", t: "Things you can’t count (money, water) take 【too much】." },
+        { k: "enough", t: "enough goes before nouns: enough chairs, enough money." },
+        { k: "Not", t: "not enough = too little: We don’t have enough time." }
       ],
       viz: { type: "classify", groups: [
-        { label: "too many（可數）", items: ["books", "toys", "apps", "TVs", "people"], note: "可數名詞通常加 -s（people 本身就是複數）" },
-        { label: "too much（不可數）", items: ["money", "water", "time", "homework", "space"], note: "不能加 -s，前面也不能放 a" },
-        { label: "兩邊都行", items: ["enough books", "enough money"], note: "enough 可數、不可數都能用，放在名詞前面" }
+        { label: "too many (count)", items: ["books", "toys", "apps", "TVs", "people"], note: "Countable nouns usually add -s. People is already plural." },
+        { label: "too much (uncount)", items: ["money", "water", "time", "homework", "space"], note: "No -s, and no a in front." },
+        { label: "Both", items: ["enough books", "enough money"], note: "Enough works with both kinds. Put it before the noun." }
       ] },
       q: {
         q: "There are ___ cars on the road. It’s hard to cross the street.",
         options: ["too much", "too many", "enough", "too"],
         answer: 1,
-        why: ["cars 是可數名詞，不能用 too much。", "✔ cars 可數、而且多到過不了馬路，用 too many。", "enough cars＝車子夠多，跟「過不了馬路」的抱怨不搭。", "too 後面接形容詞，不能直接接名詞 cars。"]
+        why: ["Cars can be counted, so we can’t use too much.", "✔ Cars are countable, and there are so many that crossing is hard: too many.", "Enough cars means the number is OK. That doesn’t match the complaint.", "Too goes before adjectives, not straight before the noun cars."]
       }
     },
     {
-      h: "❝ 引號怎麼寫",
-      sub: "Improve Your Writing：Quotation Marks",
+      h: "❝ Using Quotation Marks",
+      sub: "Improve Your Writing: Quotation Marks",
       s: [
-        { k: "用途", t: "引號 “ ” 把【人說出口的話】框起來，前後各一個。" },
-        { k: "大寫", t: "引號裡第一個字要大寫：Ben said, “Let’s go!”" },
-        { k: "標點", t: "說的話結尾的 . ? ! 要放在【引號裡面】。" },
-        { k: "說話者前", t: "說話者在前：said 後面加逗號，再開引號。" },
-        { k: "說話者後", t: "說話者在後：“Let’s go,” said Ben. 句號改成逗號。" }
+        { k: "Use", t: "Quotation marks “ ” go around 【the exact words】 said." },
+        { k: "Caps", t: "Start the quote with a capital: Ben said, “Let’s go!”" },
+        { k: "Inside", t: "End marks . ? ! go 【inside】 the quotation marks." },
+        { k: "Before", t: "Speaker first: put a comma after said." },
+        { k: "After", t: "Speaker last: “Let’s go,” said Ben. Use a comma." }
       ],
       viz: { type: "classify", groups: [
-        { label: "✔ 正確", items: ["Amy said, “Hi!”", "“Wait,” said Tom.", "Mom asked, “Are you OK?”"], note: "大寫、逗號、標點都在對的位置" },
-        { label: "✘ 錯誤", items: ["Amy said “hi!”", "“Wait”, said Tom.", "Mom asked, “Are you OK”?"], note: "少逗號、沒大寫、標點跑到引號外面" }
+        { label: "✔ Correct", items: ["Amy said, “Hi!”", "“Wait,” said Tom.", "Mom asked, “Are you OK?”"], note: "Capitals, commas and end marks are in the right places." },
+        { label: "✘ Wrong", items: ["Amy said “hi!”", "“Wait”, said Tom.", "Mom asked, “Are you OK”?"], note: "Missing comma, no capital, end mark outside the quote." }
       ] },
       q: {
-        q: "下列哪一句的引號、大小寫和標點都正確？",
+        q: "Which sentence has correct quotation marks, capitals and punctuation?",
         options: ["Dad said, “dinner is ready.”", "Dad said, “Dinner is ready”.", "Dad said, “Dinner is ready.”", "Dad said “Dinner is ready."],
         answer: 2,
-        why: ["引號裡的第一個字 dinner 要大寫。", "句號要放在引號裡面，不是外面。", "✔ said 後有逗號、Dinner 大寫、句號在引號內。", "said 後面少逗號，而且引號沒有關起來。"]
+        why: ["The first word in the quote, dinner, needs a capital.", "The period must go inside the quotation marks.", "✔ Comma after said, capital D, and the period inside the quote.", "There is no comma after said, and the quote is not closed."]
       }
     },
     {
-      h: "📰 閱讀｜新聞報導怎麼寫",
-      sub: "Writing：News Story",
+      h: "📰 Reading｜How to Write a News Story",
+      sub: "Writing: News Story",
       passage: [
         "RIVERTON SCHOOL DAMAGED BY EARTHQUAKE",
         "A strong earthquake shook the small town of Riverton at 7:30 yesterday morning and badly damaged the town’s only elementary school.",
@@ -7122,109 +7123,109 @@ window.APP_TUTOR.push({
         "“We practice earthquake drills every month, so our teachers knew exactly what to do,” said Principal Ann Lee. Classes will be held in the town library until the school is repaired."
       ],
       s: [
-        { k: "標題", t: "headline 要短又吸睛，讓人【想讀下去】。" },
-        { k: "第一句", t: "開頭一句就 summarize：發生什麼事、在哪裡、什麼時候。" },
-        { k: "內文", t: "寫 facts：確定是真的事，像時間、地點、損失。" },
-        { k: "引述", t: "加入 interviews 的內容，用【引號】寫出誰說了什麼。" }
+        { k: "Title", t: "A headline is short and makes people 【want to read】." },
+        { k: "First", t: "The first sentence sums up what, where and when." },
+        { k: "Body", t: "Give facts: true things like the time and the damage." },
+        { k: "Quotes", t: "Put words from interviews in 【quotation marks】." }
       ],
       terms: [
-        { w: "headline", d: "新聞標題" },
-        { w: "summarize", d: "摘要、概括重點" },
-        { w: "fact", d: "事實（確定是真的事）" },
-        { w: "interview", d: "訪問" },
-        { w: "damage", d: "損壞；be damaged＝被損壞" }
+        { w: "headline", d: "the title of a news story" },
+        { w: "summarize", d: "to give only the most important points" },
+        { w: "fact", d: "something that is true and can be checked" },
+        { w: "interview", d: "a meeting where you ask someone questions" },
+        { w: "damage", d: "to break or hurt something; be damaged = get broken" }
       ],
-      viz: { type: "matchpair", title: "新聞四要素", left: "要素", right: "在這篇新聞裡",
+      viz: { type: "matchpair", title: "Parts of a news story", left: "Part", right: "In this story",
         pairs: [
-          { a: "headline", b: "全大寫的標題", d: "RIVERTON SCHOOL DAMAGED BY EARTHQUAKE" },
-          { a: "summary", b: "第一句講重點", d: "地震、Riverton、昨天早上 7:30、學校受損" },
-          { a: "facts", b: "確定是真的事", d: "搖了約 40 秒、窗戶破了、沒有人受傷" },
-          { a: "interview", b: "訪問說的話", d: "校長 Ann Lee 說每個月都有演練" }
+          { a: "headline", b: "the big title", d: "RIVERTON SCHOOL DAMAGED BY EARTHQUAKE" },
+          { a: "summary", b: "the first sentence", d: "earthquake, Riverton, 7:30 yesterday, school damaged" },
+          { a: "facts", b: "true details", d: "about 40 seconds, broken windows, no one hurt" },
+          { a: "interview", b: "what she said", d: "Principal Ann Lee talks about monthly drills." }
         ] },
       q: {
         q: "Which sentence in the news story comes from an interview?",
         options: ["A strong earthquake shook the small town of Riverton.", "Windows were broken.", "“We practice earthquake drills every month,” said Principal Ann Lee.", "Classes will be held in the town library."],
         answer: 2,
-        why: ["這是開頭的摘要句，不是訪問。", "這是記者寫的事實。", "✔ 有引號、有說話的人（校長），是訪問得到的話。", "這是報導裡的消息，沒有引號，也沒有說是誰講的。"]
+        why: ["This is the summary sentence, not an interview.", "This is a fact written by the reporter.", "✔ It has quotation marks and a speaker (the principal), so it comes from an interview.", "This is news written by the reporter. There are no quotation marks and no speaker."]
       }
     },
     {
-      h: "✉️ 考試練習｜一格填一個字",
-      sub: "Practice Your Exam Skills：Email 填空",
+      h: "✉️ Exam Practice｜One Word in Each Gap",
+      sub: "Practice Your Exam Skills: Email Gap Fill",
       s: [
-        { k: "先讀完", t: "先把整封信讀一遍，弄懂是在【安慰朋友】還是報告消息。" },
-        { k: "看前後", t: "看空格前後的字：Thanks ___ 後面固定接 for。" },
-        { k: "常考", t: "worried about、damaged by、strong enough to＋原形動詞。" },
-        { k: "檢查", t: "填完再讀一次，句子要通順，單複數也要對。" }
+        { k: "Read", t: "Read the whole email first to get the 【main idea】." },
+        { k: "Look", t: "Check the words around the gap: Thanks ___ → for." },
+        { k: "Common", t: "Learn: worried about, damaged by, strong enough to." },
+        { k: "Check", t: "Read it again. Does it make sense? Singular or plural?" }
       ],
-      viz: { type: "matchpair", title: "空格裡填什麼", left: "句子", right: "填這個字",
+      viz: { type: "matchpair", title: "Fill the gap", left: "Sentence", right: "Word",
         pairs: [
-          { a: "Thanks ___ your note.", b: "for", d: "Thanks for… 謝謝你的…" },
-          { a: "worried ___ you", b: "about", d: "be worried about… 擔心…" },
-          { a: "damaged ___ a storm", b: "by", d: "被動語態用 by 帶出原因或做的人" },
-          { a: "not big ___ to", b: "enough", d: "形容詞＋enough＋to 原形" },
-          { a: "___ by a flood", b: "affected", d: "be affected by… 受…影響" }
+          { a: "Thanks ___ your note.", b: "for", d: "Thanks for + noun" },
+          { a: "worried ___ you", b: "about", d: "be worried about someone" },
+          { a: "damaged ___ a storm", b: "by", d: "Passive: by tells what or who did it." },
+          { a: "not big ___ to", b: "enough", d: "adjective + enough + to + verb" },
+          { a: "___ by a flood", b: "affected", d: "be affected by = be changed or hurt by" }
         ] },
       q: {
         q: "I was so worried ___ you when I heard about the storm.",
         options: ["at", "about", "in", "to"],
         answer: 1,
-        why: ["worried 不接 at。", "✔ be worried about someone＝擔心某人。", "worried in 不是正確的搭配。", "worried to 後面要接動詞，例如 worried to go，不能接 you。"]
+        why: ["We don’t say worried at.", "✔ Be worried about someone = feel bad because they may be in trouble.", "Worried in is not a correct phrase.", "Worried to needs a verb after it, like worried to go, not you."]
       }
     }
   ],
   qs: [
     { id: "en120601", q: "Where is Kīlauea?", options: ["On Hawaii Island, in the Pacific Ocean", "In the north of Japan", "On the coast of California", "In the middle of the Atlantic Ocean"], answer: 0,
-      exp: "✅ 短文說 Kīlauea is found on Hawaii Island，夏威夷在太平洋中間。\n❌ 日本、加州、大西洋短文都沒提到。" },
-    { id: "en120602", q: "根據短文，Kīlauea 大噴發時「不會」發生哪件事？", options: ["房子被摧毀", "道路被熔岩蓋住", "科學家讓火山停止噴發", "居民提早離開家"], answer: 2,
-      exp: "✅ 短文說 Nobody can stop a volcano，沒有人能讓火山停下來。\n❌ 房子被毀、道路被蓋住、居民提早撤離，短文都有寫。" },
-    { id: "en120603", q: "“an active volcano” 是什麼意思？", options: ["已經睡著不動的火山", "很小的火山", "海底的山", "還會噴發的火山"], answer: 3,
-      exp: "✅ active＝活躍的，active volcano 是還會噴發的活火山。\n❌ 不會再噴發的叫 dormant／extinct volcano；大小和海底都跟 active 無關。" },
+      exp: "✅ The story says Kīlauea is found on Hawaii Island, and Hawaii is in the middle of the Pacific Ocean.\n❌ Japan, California and the Atlantic Ocean are not in the story." },
+    { id: "en120602", q: "Which thing does NOT happen when Kīlauea erupts?", options: ["Houses are destroyed.", "Roads are covered with lava.", "Scientists stop the volcano.", "Families leave their homes early."], answer: 2,
+      exp: "✅ The story says “Nobody can stop a volcano.”\n❌ Destroyed houses, covered roads and families leaving early are all in the story." },
+    { id: "en120603", q: "What is “an active volcano”?", options: ["A volcano that is sleeping forever", "A very small volcano", "A mountain under the sea", "A volcano that can still erupt"], answer: 3,
+      exp: "✅ Active means busy. An active volcano can still erupt.\n❌ A volcano that will never erupt again is extinct. Size and the sea have nothing to do with active." },
     { id: "en120604", q: "English ___ in many countries.", options: ["speak", "is spoken", "are spoken", "is speak"], answer: 1,
-      exp: "✅ 英文是「被說」的，用被動；English 單數配 is，speak 的過去分詞是 spoken。\n❌ speak 是主動；are 配複數主詞；is 後面不能接原形 speak。" },
+      exp: "✅ English is spoken by people, so use the passive. English is singular → is, and speak → spoken.\n❌ Speak is active. Are is for plural subjects. After is we need spoken, not speak." },
     { id: "en120605", q: "These cakes ___ by my grandma every Sunday.", options: ["is made", "make", "are make", "are made"], answer: 3,
-      exp: "✅ cakes 複數配 are，make 的過去分詞是 made。\n❌ is 配單數；make 是主動（蛋糕不會自己做）；are 後面要接過去分詞。" },
+      exp: "✅ Cakes is plural → are, and make → made.\n❌ Is is for singular subjects. Cakes can’t make anything, so make is wrong. After are we need the past participle." },
     { id: "en120606", q: "Which is the passive form of “They sell hot dogs at the park.”?", options: ["Hot dogs is sold at the park.", "Hot dogs are sell at the park.", "Hot dogs are sold at the park.", "They are sold hot dogs at the park."], answer: 2,
-      exp: "✅ 受詞 hot dogs 搬到句首，複數配 are，sell → sold；they 是泛指，省略。\n❌ 複數不能配 is；are 後面不能接原形 sell；被賣的是熱狗不是 they。" },
+      exp: "✅ Move hot dogs to the front, plural → are, sell → sold. They means anyone, so drop it.\n❌ Plural can’t take is. After are we need sold, not sell. The hot dogs are sold, not they." },
     { id: "en120607", q: "Which is the passive form of “Scientists watch the volcano.”?", options: ["The volcano watches scientists.", "The volcano is watched by scientists.", "Scientists are watched by the volcano.", "The volcano are watched by scientists."], answer: 1,
-      exp: "✅ 被監測的是火山：The volcano 單數配 is＋watched，再用 by 帶出科學家。\n❌ 第一個意思變成火山在看科學家；第三個主客顛倒；volcano 是單數，不能配 are。" },
-    { id: "en120608", q: "下列哪一組動詞和過去分詞是「錯的」？", options: ["speak → spoken", "teach → taught", "hit → hitted", "build → built"], answer: 2,
-      exp: "✅ hit 三態同形，過去分詞還是 hit，沒有 hitted。\n❌ spoken、taught、built 都是正確的不規則過去分詞。" },
+      exp: "✅ The volcano is watched: singular → is + watched, then by scientists.\n❌ The first one means the volcano is watching. The third one swaps who watches whom. Volcano is singular, so not are." },
+    { id: "en120608", q: "Which verb and past participle pair is WRONG?", options: ["speak → spoken", "teach → taught", "hit → hitted", "build → built"], answer: 2,
+      exp: "✅ Hit never changes. Its past participle is hit. There is no word “hitted.”\n❌ Spoken, taught and built are all correct irregular past participles." },
     { id: "en120609", q: "The Lantern Festival ___ every year in our town.", options: ["holds", "is held", "are held", "is hold"], answer: 1,
-      exp: "✅ 節日是「被舉辦」的，festival 單數配 is，hold → held。\n❌ holds 是主動；are 配複數；is 後面要接過去分詞 held。" },
+      exp: "✅ A festival is held by people. Festival is singular → is, and hold → held.\n❌ Holds is active. Are is for plural subjects. After is we need held, not hold." },
     { id: "en120610", q: "Most of the Earth’s surface ___ by water.", options: ["is cover", "covers", "are covered", "is covered"], answer: 3,
-      exp: "✅ 地表「被」水覆蓋，surface 單數配 is，cover → covered。\n❌ is 後面不能接原形；covers 是主動；surface 是單數，不能配 are。" },
+      exp: "✅ The surface is covered by water. Surface is singular → is, and cover → covered.\n❌ After is we can’t use cover. Covers is active. Surface is singular, so not are." },
     { id: "en120611", q: "What did Mia do with the money from the yard sale?", options: ["She bought new shoes.", "She gave it to a group that helps families after floods.", "She gave it to the boy at the bus stop.", "She kept it for a trip."], answer: 1,
-      exp: "✅ 故事說 She gave the money to a group that helps families after floods.\n❌ 她沒有再買鞋、沒有直接給那個男孩，也沒有存起來旅行。" },
-    { id: "en120612", q: "“Two pairs are enough for me.” 意思最接近哪一句？", options: ["兩雙對我來說就夠了", "我需要再買兩雙", "兩雙太少了", "我只喜歡其中兩雙"], answer: 0,
-      exp: "✅ enough for me＝對我來說足夠了。\n❌ 句子沒有說要再買，也不是說太少；喜不喜歡跟 enough 無關。" },
+      exp: "✅ The story says: She gave the money to a group that helps families after floods.\n❌ She didn’t buy more shoes, didn’t give it to the boy, and didn’t save it for a trip." },
+    { id: "en120612", q: "What does Mia mean by “Two pairs are enough for me”?", options: ["Two pairs are all I need.", "I need to buy two more pairs.", "Two pairs are too few.", "I only like two pairs."], answer: 0,
+      exp: "✅ Enough for me = as many as I need.\n❌ She isn’t buying more, and she isn’t saying it’s too few. Enough is about need, not liking." },
     { id: "en120613", q: "This soup is ___ to eat. Let’s wait a few minutes.", options: ["hot enough", "enough hot", "too hot", "too cold"], answer: 2,
-      exp: "✅ 要等幾分鐘才能喝，表示現在太燙：too hot to eat。\n❌ hot enough 是「夠熱可以喝」；enough 要放在形容詞後面；太冷的話不會等它涼。" },
+      exp: "✅ We have to wait, so it is too hot to eat now.\n❌ Hot enough means it’s OK to eat. Enough goes after the adjective. If it were too cold, waiting wouldn’t help." },
     { id: "en120614", q: "Is the room ___ for twenty people?", options: ["enough big", "too big enough", "big too", "big enough"], answer: 3,
-      exp: "✅ 形容詞＋enough：big enough＝夠大。\n❌ enough 不能放在形容詞前；too 和 enough 不能一起用；too 要放在形容詞前面。" },
+      exp: "✅ Adjective + enough: big enough.\n❌ Enough can’t go before the adjective. Too and enough don’t go together. Too goes before the adjective." },
     { id: "en120615", q: "I can’t buy the bike because I don’t have ___.", options: ["enough money", "money too", "too money", "too many money"], answer: 0,
-      exp: "✅ enough 放在名詞前面：enough money＝足夠的錢。\n❌ too 不能直接放在名詞前；money 是不可數名詞，不能用 too many。" },
+      exp: "✅ Enough goes before the noun: enough money.\n❌ Too can’t go straight before a noun. Money can’t be counted, so too many is wrong." },
     { id: "en120616", q: "There are ___ people in the elevator. Let’s wait for the next one.", options: ["too much", "too many", "enough", "too"], answer: 1,
-      exp: "✅ people 是可數（複數），人太多所以等下一班：too many people。\n❌ too much 配不可數；enough people 是「人夠了」，跟要等下一班不搭；too 後面不能直接接名詞。" },
+      exp: "✅ People is countable and plural. The elevator is too full: too many people.\n❌ Too much is for things you can’t count. Enough people means the number is OK. Too can’t go straight before a noun." },
     { id: "en120617", q: "I drank ___ cola. Now I can’t sleep.", options: ["too many", "enough of", "too", "too much"], answer: 3,
-      exp: "✅ cola（可樂）是不可數名詞，喝太多：too much cola。\n❌ too many 配可數；enough of 後面要接 the／my 等限定詞；too 不能直接接名詞。" },
+      exp: "✅ Cola can’t be counted, so we say too much cola.\n❌ Too many is for countable nouns. Enough of needs the or my after it. Too can’t go straight before a noun." },
     { id: "en120618", q: "Which noun goes with “too many”?", options: ["money", "water", "homework", "apps"], answer: 3,
-      exp: "✅ apps 可以一個一個數，是可數名詞，用 too many。\n❌ money、water、homework 都是不可數名詞，要用 too much。" },
+      exp: "✅ You can count apps one by one, so use too many.\n❌ Money, water and homework can’t be counted. They take too much." },
     { id: "en120619", q: "Which sentence uses quotation marks correctly?", options: ["Kim said, “where is my bag?”", "Kim said, “Where is my bag”?", "Kim said, “Where is my bag?”", "Kim said “Where is my bag?"], answer: 2,
-      exp: "✅ said 後面有逗號、Where 大寫、問號在引號裡面。\n❌ where 沒大寫；問號跑到引號外面；少了逗號，引號也沒關起來。" },
-    { id: "en120620", q: "下列哪一句是正確的？", options: ["“I’m home.” said Dad.", "“I’m home,” said Dad.", "“I’m home”, said Dad.", "“i’m home,” said Dad."], answer: 1,
-      exp: "✅ 說話者在後面時，說的話結尾改成逗號，而且逗號放在引號裡面。\n❌ 句號應該改成逗號；逗號要放在引號裡面；I’m 要大寫。" },
+      exp: "✅ Comma after said, capital W, and the question mark inside the quote.\n❌ Where needs a capital. The question mark is outside the quote. The last one has no comma and the quote isn’t closed." },
+    { id: "en120620", q: "Which sentence is correct?", options: ["“I’m home.” said Dad.", "“I’m home,” said Dad.", "“I’m home”, said Dad.", "“i’m home,” said Dad."], answer: 1,
+      exp: "✅ When the speaker comes last, the quote ends with a comma inside the quotation marks.\n❌ The period should be a comma. The comma must be inside the quote. I’m needs a capital I." },
     { id: "en120621", q: "A good news headline should ___.", options: ["be short and make people want to read the story", "tell every detail of the story", "come at the end of the story", "always be a question"], answer: 0,
-      exp: "✅ 標題要短、清楚、吸引人讀下去。\n❌ 細節寫在內文；標題放最上面；標題不一定是問句。" },
+      exp: "✅ A headline is short, clear and makes people want to read on.\n❌ Details go in the body. The headline goes at the top. It doesn’t have to be a question." },
     { id: "en120622", q: "The first sentence of a news story should ___.", options: ["tell a joke", "list the names of everyone in town", "summarize what happened, where and when", "ask the reader a question"], answer: 2,
-      exp: "✅ 第一句要 summarize：什麼事、在哪裡、什麼時候。\n❌ 新聞開頭不講笑話、不列一長串人名，也不是問讀者問題。" },
+      exp: "✅ The first sentence sums up what happened, where and when.\n❌ News stories don’t start with a joke, a long list of names, or a question for the reader." },
     { id: "en120623", q: "Which sentence about the Riverton earthquake is a fact?", options: ["The quake lasted about forty seconds.", "It was the scariest day ever.", "The school gym was ugly anyway.", "Earthquakes are the worst thing in the world."], answer: 0,
-      exp: "✅ 搖了大約四十秒是可以查證的事實（fact）。\n❌ 「最可怕的一天」「體育館本來就醜」「地震是世界上最糟的事」都是個人看法（opinion）。" },
+      exp: "✅ How long the quake lasted can be checked, so it is a fact.\n❌ “Scariest day ever,” “ugly anyway” and “the worst thing in the world” are opinions." },
     { id: "en120624", q: "Thanks ___ your message! I was happy to hear from you.", options: ["to", "with", "of", "for"], answer: 3,
-      exp: "✅ Thanks for＋名詞＝謝謝你的…，是固定搭配。\n❌ Thanks to 是「多虧了…」，意思不對；with、of 不跟 Thanks 搭配。" },
+      exp: "✅ Thanks for + noun is a fixed phrase.\n❌ Thanks to means “because of,” which doesn’t fit here. We don’t say thanks with or thanks of." },
     { id: "en120625", q: "Many houses were badly damaged ___ the typhoon.", options: ["from", "at", "by", "to"], answer: 2,
-      exp: "✅ 被動語態用 by 帶出造成損壞的原因：damaged by the typhoon。\n❌ from、at、to 都不跟 damaged 這樣搭配。" },
+      exp: "✅ In the passive, by tells what caused the damage: damaged by the typhoon.\n❌ We don’t say damaged from, damaged at or damaged to here." },
     { id: "en120626", q: "The little boat is not strong ___ to sail in a storm.", options: ["too", "much", "many", "enough"], answer: 3,
-      exp: "✅ 形容詞＋enough＋to：not strong enough to sail＝不夠堅固，不能出航。\n❌ too 要放在形容詞前面；much、many 不放在形容詞後面表示「夠」。" }
+      exp: "✅ Adjective + enough + to: not strong enough to sail = it can’t sail safely.\n❌ Too goes before the adjective. Much and many don’t go after an adjective to mean “enough.”" }
   ]
 });
