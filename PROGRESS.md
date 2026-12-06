@@ -2,7 +2,7 @@ STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
 NEXT_ACTION: 第 50 輪 A 組剩下三題型，三線（brain systemd r50-fce／r50-cae／r50-cpe，claude -p opus 訂閱）在 ~/TelegramClaude/LanExamMock-wt-r50-<級>（分支 chinese/r50-<級>，基於 origin/chinese/r50-integrate）各做該級 reading-gap 8 組＋reading-head 6 組＋reading-tfng 6 組；輸出在 scratchpad lanes/<級>.out。三線完工 → 逐條 merge 進 r50-integrate（loader.js 衝突手接）→ 抽查引句／showgap／查重 → 全庫測試 → 合併 main 發 v112 → CamReview sync → 維護記錄 → TG 回報 → 開第 51 輪 B 組。
 VALIDATION: CPE p1-w21、p2-w21 各 40 題，aeb6c195 已推送；選擇題四個正解位置各 10 題。五級及工作樹題幹查重、解析引句核對、git diff --check 通過。355862 passed, 0 failed。正式站 v111。 FCE 段落填句 4 組草稿尚未匯入或驗收。
-BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）
+BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
 UPDATED: 2026-12-06 22:20 台北
 
