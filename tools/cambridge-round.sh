@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 劍橋英檢擴題：開一輪三線（FCE／CAE／CPE 各一條），在 brain 用 claude -p opus（訂閱）跑。
 # 用法：tools/cambridge-round.sh <輪次> <A|B>
-#   A 組：段落填句 8 組＋標題配對 6 組＋True/False/Not Given 6 組（Part 1／Part 2 克漏字另派）
+#   A 組：段落填句 8 組＋標題配對 6 組＋True/False/Not Given 6 組＋Part 1／Part 2 克漏字各 40 題
 #   B 組：多篇配對 4 組＋聽力 8 組＋閱讀選擇 6 篇
 # 每線 worktree ~/TelegramClaude/LanExamMock-wt-r<N>-<級>，分支 chinese/r<N>-<級>（從 origin/main 開）。
 # 輸出 ~/TelegramClaude/chinese/handoff/lanes/r<N>-<級>.out；unit 名 r<N>-<級>。
@@ -33,7 +33,7 @@ for L in fce cae cpe; do
   cat > "$OUT/r$N-$L.txt" <<EOF
 你是劍橋英檢擴題第 $N 輪的 $UL 線（程度 $LV）。工作目錄：$WT（分支 chinese/r$N-$L）。
 
-先完整讀 docs/expansion-brief.md 與 docs/authoring-pitfalls.md，照裡面所有規則做（逐題手寫原創、查重五級全部 bank 的標題與內文關鍵字、也查同輪其他線 /home/tony/TelegramClaude/LanExamMock-wt-r$N-* 的新檔、解析引句從原文複製、答案位置打散、登記 js/loader.js、每檔跑 node test/test.js 0 failed 與 git diff --check、commit 後 git push -u origin chinese/r$N-$L、LANE-PROGRESS.md）。
+先完整讀 docs/expansion-brief.md 與 docs/authoring-pitfalls.md，照裡面所有規則做（逐題手寫原創、每個主題動筆前先跑 node tools/topic-check.js "主題詞" "同義詞" 查重（含同輪其他線），有 CLASH 就換、解析引句從原文複製、答案位置打散、登記 js/loader.js、每檔跑 node test/test.js 0 failed 與 git diff --check、commit 後 git push -u origin chinese/r$N-$L、LANE-PROGRESS.md）。
 
 本線只做 $UL 這一級：
 $TASK

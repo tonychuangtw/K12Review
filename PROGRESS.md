@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 51 輪 B 組三線跑中（brain systemd r51-fce／r51-cae／r51-cpe，`tools/cambridge-round.sh 51 B` 開的；輸出 handoff/lanes/r51-<級>.out）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r51-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題／引句 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v113、index.html ?v= 換 20261207-r51 → push main 確認 Pages → CamReview tools/sync-banks.js commit push → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 52 A` 開下一輪。
-VALIDATION: v112（第 50 輪 608 題）已上線：357456 passed, 0 failed、browser-smoke 全過、線上 versions.js 有 v112；CamReview d1ae43d 同步 FCE。
+NEXT_ACTION: 第 52 輪 A 組三線跑中（brain systemd r52-fce／r52-cae／r52-cpe，`tools/cambridge-round.sh 52 A` 開的；輸出 handoff/lanes/r52-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r52-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/topic-check.js）／引句／p2 填回整句讀／showgap → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v114、index.html 的 ?v=20261206-r51 換成當天日期-r52 → push main 確認 Pages → CamReview tools/sync-banks.js commit push → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 53 B` 開下一輪。
+VALIDATION: v113（第 51 輪 348 題）已上線：359322 passed, 0 failed、browser-smoke 全過、線上 12 檔比對一致；CamReview abb30d7 同步 FCE。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-06 22:45 台北
+UPDATED: 2026-12-06 23:10 台北
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
