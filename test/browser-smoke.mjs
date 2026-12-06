@@ -68,8 +68,14 @@ async function session(port, cdpPort, { blockWriter, seed }, run) {
   const server = spawn('python3', ['-m', 'http.server', String(port)], { cwd: ROOT, stdio: 'ignore' });
   const chrome = spawn(SHELL, [`--remote-debugging-port=${cdpPort}`, '--no-sandbox', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
   try {
-    await sleep(1500);
-    const list = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
+    // 完整版 chromium（--headless=new）冷啟動常超過 1.5 秒，等到除錯埠開了再連（最多 15 秒）
+    let list = null;
+    for (let t = 0; t < 30 && !list; t++) {
+      await sleep(500);
+      try { list = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json(); } catch (e) { list = null; }
+      if (list && !list.find((x) => x.type === 'page')) list = null;
+    }
+    if (!list) throw new Error('chrome 除錯埠 ' + cdpPort + ' 15 秒內沒有開');
     const ws = new WebSocket(list.find((t) => t.type === 'page').webSocketDebuggerUrl);
     await new Promise((r) => ws.addEventListener('open', r));
     let id = 0;
@@ -1407,7 +1413,7 @@ async (js) => {
   /* 補習複習：日曆 → 一段一段複習（每段一題，答對才能往下）→ 解鎖總測驗 → 精熟度
      （2026-09-04 Tony：「有點像單元學習的模式才對」） */
   await js(`(function(){ var b=[].slice.call(document.querySelectorAll('#imphomeCards .card'))
-    .filter(function(x){ return /補習複習/.test(x.textContent); })[0]; if (b) b.click(); })()`);
+    .filter(function(x){ return /補習及學校複習/.test(x.textContent); })[0]; if (b) b.click(); })()`);
   await sleep(700);
   check('補習複習進得去，而且是日曆',
     await js(`!document.getElementById('view-tutorcal').classList.contains('hidden')

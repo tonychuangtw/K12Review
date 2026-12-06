@@ -2165,7 +2165,7 @@
     physicsCustom: '物理匯入題庫', chemistryCustom: '化學匯入題庫',
     biologyCustom: '生物匯入題庫', earthCustom: '地球科學匯入題庫',
     historyCustom: '歷史匯入題庫', geographyCustom: '地理匯入題庫', civicsCustom: '公民與社會匯入題庫',
-    tutorCustom: '補習複習'
+    tutorCustom: '補習及學校複習'
   };
   // 高中的自然／社會依 108 課綱分科（Tony 2026-08-20 定案「高中要拆」）：
   // 自然 → 物理/化學/生物/地球科學；社會 → 歷史/地理/公民與社會。國中維持領域合科。
@@ -5332,7 +5332,7 @@
     }
     // 補習複習：每一堂上過什麼、測了幾次、精熟到哪裡（2026-09-04 Tony 要求家長看得到）
     if (TUTOR.length) {
-      h3('📅 補習複習（每堂的複習與精熟度）');
+      h3('📅 補習及學校複習（每堂的複習與精熟度）');
       var tDone = 0;
       TUTOR.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; }).forEach(function (t) {
         var rec = (st.tutorLog || {})[t.id];
@@ -5341,14 +5341,14 @@
         if (rec) tDone++;
         var row3 = document.createElement('div');
         row3.className = 'prog-row';
-        row3.innerHTML = '<b>' + escHtml(t.title) + '</b><span>' + t.date + ' · ' +
+        row3.innerHTML = '<b>' + tutorTag(t).icon + ' ' + escHtml(t.title) + '</b><span>' + tutorTag(t).label + ' · ' + t.date + ' · ' +
           (t.qs || []).length + ' 題 · ' + lv.icon + ' ' + lv.text +
           (rec ? ' · 測過 ' + rec.runs + ' 次（最近 ' + rec.last + '/' + rec.total + '，' + rec.ts + '）' : ' · 還沒測驗') +
           '</span>';
         body.appendChild(row3);
       });
-      hintEl('共 ' + TUTOR.length + ' 堂補習內容，已測驗 ' + tDone + ' 堂。' +
-        '孩子從「📦 匯入題庫 →📅 補習複習」點日曆選日期，先看當天的複習內容再做測驗；' +
+      hintEl('共 ' + TUTOR.length + ' 堂補習／學校內容，已測驗 ' + tDone + ' 堂。' +
+        '孩子從「📦 匯入題庫 →📅 補習及學校複習」點日曆選日期，先看當天的複習內容再做測驗；' +
         '精熟度取歷次最好的一次（🟢90% 以上精熟／🟡70% 以上基礎／🔴 待加強）。');
     }
 
@@ -5660,7 +5660,7 @@
       { icon: '📝', title: '做題', sub: total ? total.toLocaleString() + ' 題 · ' + got + ' 科 · 依冊、依課練習' : '還沒有題本，傳給我轉檔', go: function () { showImport(); } },
       { icon: '📕', title: '錯題本', sub: wrongN ? wrongN + ' 題待複習' : '目前沒有錯題', go: function () { wb.scope = 'import'; showWrongbook(); } },
       { icon: '📊', title: '進度分析', sub: done ? '做過 ' + done.toLocaleString() + ' 題' : '還沒有作答紀錄', go: function () { showImportProgress(); } },
-      { icon: '📅', title: '補習複習', sub: TUTOR.length ? TUTOR.length + ' 堂 · 點日曆選那天上的內容' : '還沒有補習內容', go: function () { showTutorCal(); } }
+      { icon: '📅', title: '補習及學校複習', sub: TUTOR.length ? tutorCountText() + ' · 點日曆選那天上的內容' : '還沒有補習或學校內容', go: function () { showTutorCal(); } }
     ].forEach(function (c) {
       var b = document.createElement('button');
       b.className = 'card card-wide';
@@ -5698,9 +5698,33 @@
     save();
   }
 
+  // 來源分類（2026-12-06 Tony）：kind:'school' 是學校課本，其餘是補習（吳敏男）
+  function tutorTag(t) {
+    var subj = (SUBJ_NAME_SHORT[t.subject] || '');
+    if (t.kind === 'school') return { icon: '🏫', cls: 'school', short: '校' + subj.charAt(0),
+      label: '學校 · ' + subj + (t.unit ? ' ' + t.unit : '') };
+    return { icon: '📚', cls: 'cram', short: '補' + subj.charAt(0),
+      label: '補習 · ' + (t.teacher || '') + subj };
+  }
+  var SUBJ_NAME_SHORT = { chinese: '國文', english: '英文', math: '數學', science: '自然', social: '社會' };
+  function tutorCountText() {
+    var sc = TUTOR.filter(function (t) { return t.kind === 'school'; }).length;
+    return '補習 ' + (TUTOR.length - sc) + ' 堂' + (sc ? '、學校 ' + sc + ' 堂' : '');
+  }
+  function tutorPickDay(list) {
+    if (list.length === 1) { showTutor(list[0].id); return; }
+    // 同一天有兩堂以上：捲到下面清單，並把那天的卡片亮起來
+    var box = $('tutorCalList');
+    var ids = list.map(function (t) { return t.id; });
+    box.querySelectorAll('.card').forEach(function (c) {
+      c.classList.toggle('cal-pick', ids.indexOf(c.dataset.tid) >= 0);
+    });
+    var first = box.querySelector('.cal-pick');
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   function showTutorCal(ym) {
     importMode = true;
-    if (!TUTOR.length) { UIDialog.alert('還沒有補習內容。把當天的講義拍照傳給我，我整理好就會出現在這裡。'); return; }
+    if (!TUTOR.length) { UIDialog.alert('還沒有補習或學校內容。把當天的講義或課本拍照傳給我，我整理好就會出現在這裡。'); return; }
     if (ym) tutorMonth = ym;
     if (!tutorMonth) {
       var latest = TUTOR.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; })[0];
@@ -5731,12 +5755,14 @@
       var list = byDate[key] || [];
       var cell = document.createElement(list.length ? 'button' : 'div');
       cell.className = 'cal-day' + (list.length ? ' has' : '') + (key === today() ? ' today' : '');
-      var lv = list.length ? tutorLevel(tutorRate(list[0].id)) : null;
-      cell.innerHTML = '<span class="cal-n">' + d + '</span>' +
-        (list.length ? '<span class="cal-dot">' + lv.icon + '</span>' : '');
+      // 2026-12-06 Tony：「選日曆時可知道是吳敏男還是學校的哪個部份」→ 每堂一個來源小標
+      cell.innerHTML = '<span class="cal-n">' + d + '</span>' + list.map(function (t) {
+        var tg = tutorTag(t);
+        return '<span class="cal-tag ' + tg.cls + '">' + tg.short + tutorLevel(tutorRate(t.id)).icon + '</span>';
+      }).join('');
       if (list.length) {
-        (function (one) { cell.addEventListener('click', function () { showTutor(one.id); }); })(list[0]);
-        cell.title = list[0].title;
+        (function (L) { cell.addEventListener('click', function () { tutorPickDay(L); }); })(list);
+        cell.title = list.map(function (t) { return t.title; }).join('／');
       }
       grid.appendChild(cell);
     }
@@ -5747,8 +5773,10 @@
       var lv = tutorLevel(tutorRate(t.id));
       var b = document.createElement('button');
       b.className = 'card card-wide';
-      b.innerHTML = '<span class="card-icon">📘</span><span class="card-title">' + escHtml(t.title) +
-        '</span><span class="card-sub">' + t.date + ' · ' + (t.qs || []).length + ' 題 · ' + lv.icon + ' ' + lv.text + '</span>';
+      var tg = tutorTag(t);
+      b.innerHTML = '<span class="card-icon">' + tg.icon + '</span><span class="card-title">' + escHtml(t.title) +
+        '</span><span class="card-sub">' + escHtml(tg.label) + ' · ' + t.date + ' · ' + (t.qs || []).length + ' 題 · ' + lv.icon + ' ' + lv.text + '</span>';
+      b.dataset.tid = t.id;
       b.addEventListener('click', function () { showTutor(t.id); });
       box.appendChild(b);
     });
@@ -6432,12 +6460,22 @@
       vs.filter(function (v) { return /^zh/i.test(v.lang || ''); })[0] || null;
     return readVoice;
   }
+  var readVoiceEn = null;
+  function pickEnVoice() {
+    if (readVoiceEn || !W.speechSynthesis || !speechSynthesis.getVoices) return readVoiceEn;
+    var vs = speechSynthesis.getVoices() || [];
+    readVoiceEn = vs.filter(function (v) { return /^en[-_]US/i.test(v.lang || ''); })[0] ||
+      vs.filter(function (v) { return /^en/i.test(v.lang || ''); })[0] || null;
+    return readVoiceEn;
+  }
   function speak(text, cb) {
     if (!W.speechSynthesis || !W.SpeechSynthesisUtterance) { if (cb) cb(); return false; }
     var u = new SpeechSynthesisUtterance(text);
-    var v = pickVoice();
+    // 整句沒有中文（英文課本的例句、短文）就用英文語音，中文語音唸英文很難聽懂（2026-12-06）
+    var en = !/[\u3400-\u9fff]/.test(text);
+    var v = en ? pickEnVoice() : pickVoice();
     if (v) u.voice = v;
-    u.lang = (v && v.lang) || 'zh-TW';
+    u.lang = (v && v.lang) || (en ? 'en-US' : 'zh-TW');
     u.rate = Number($('readRate').value) || 0.9;
     u.onend = function () { if (cb) cb(); };
     u.onerror = function () { if (cb) cb(); };
@@ -6471,7 +6509,7 @@
     if (!R) return;
     readStopSpeak();
     var seg = R.text.segs[R.i], last = R.i === R.text.segs.length - 1;
-    $('readInfo').textContent = R.tutor ? ('📅 ' + (R.items.name || '補習複習'))
+    $('readInfo').textContent = R.tutor ? ('📅 ' + (R.items.name || '補習及學校複習'))
       : ((state.unitBook || '') + ' · ' + (R.items.name || '課文帶讀'));
     $('readStep').textContent = (R.tutor ? '📚 複習 ' : '📖 課文 ') + (R.i + 1) + '/' + R.text.segs.length;
     $('readTitle').textContent = seg.h || '';

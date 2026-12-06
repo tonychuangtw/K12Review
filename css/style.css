@@ -1045,6 +1045,10 @@ body.anim-lock { overflow: hidden; }
 .cal-day.has:active { transform: scale(.96); }
 .cal-n { font-size: .9rem; }
 .cal-dot { font-size: .8rem; line-height: 1; }
+.cal-tag { font-size: .68rem; line-height: 1.15; white-space: nowrap; padding: 0 3px; border-radius: 4px; }
+.cal-tag.cram { background: rgba(230, 140, 40, .22); }
+.cal-tag.school { background: rgba(60, 170, 90, .22); }
+.card.cal-pick { outline: 2px solid var(--accent, #4a90d9); }
 .tutor-sec { margin: .8rem 0; }
 .tutor-sec h3 { margin: .2rem 0 .3rem; font-size: 1rem; }
 .tutor-txt { white-space: pre-wrap; line-height: 1.75; font-size: .96rem; }
