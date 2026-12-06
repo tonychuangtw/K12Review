@@ -6,6 +6,8 @@ BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做�
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
 UPDATED: 2026-12-07 03:13 台北
 
+> 第 61 輪整合中（12/07 03:40）：三線已完成並併進本機 `~/TelegramClaude/LanExamMock-wt-r61-integrate`（未推），九檔讀完。要換掉的重複題：`cpe-lis43-05`（同 cae-lis42-05 超速課）、`cae-lis43-01`（同 cpe-rhead33-06 掘墓人）；`cae-rmatch45-02`（人體模特兒）要跟既有 CAE 填句比對。換完再發 v123（348 題）、開 62 A。
+
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
 v110 第 48 輪已發布：三級聽力 120 題、段落填句 152 格、寫作 12 題與口說 68 題。CamReview 同步 FCE 填句 48 格與寫作 4 題。
