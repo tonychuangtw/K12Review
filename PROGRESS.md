@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 53 輪 B 組三線跑中（brain systemd r53-fce／r53-cae／r53-cpe，`tools/cambridge-round.sh 53 B` 開的；輸出 handoff/lanes/r53-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r53-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/topic-check.js）／引句／⚠️ 真人真事與年份上網查證（第 53 輪的指示還沒有這條，發布前一定要查）→ node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v115、index.html 的 ?v=…-r52b 換成當天日期-r53 → push main 確認 Pages → CamReview tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 54 A` 開下一輪。
-VALIDATION: v114（第 52 輪 608 題）已上線：362488 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；上線後修史實 d1d4559c；CamReview 已同步。
+NEXT_ACTION: 第 54 輪 A 組三線跑中（brain systemd r54-fce／r54-cae／r54-cpe，`tools/cambridge-round.sh 54 A` 開的；輸出 handoff/lanes/r54-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r54-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/topic-check.js）／引句／p2 填回整句／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v116、index.html 的 ?v=20261207-r53 換成當天日期-r54 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 55 B` 開下一輪。
+VALIDATION: v115（第 53 輪 348 題，b2a92203）已上線：364354 passed, 0 failed、browser-smoke 全過、線上 12 個異動檔比對一致；CamReview 已同步上線。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-06 23:35 台北
+UPDATED: 2026-12-06 23:55 台北
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
