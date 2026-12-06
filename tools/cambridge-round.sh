@@ -33,7 +33,7 @@ for L in fce cae cpe; do
   cat > "$OUT/r$N-$L.txt" <<EOF
 你是劍橋英檢擴題第 $N 輪的 $UL 線（程度 $LV）。工作目錄：$WT（分支 chinese/r$N-$L）。
 
-先完整讀 docs/expansion-brief.md 與 docs/authoring-pitfalls.md，照裡面所有規則做（逐題手寫原創、每個主題動筆前先跑 node tools/topic-check.js "主題詞" "同義詞" 查重（含同輪其他線），有 CLASH 就換、每個閱讀／聽力檔寫完 commit 前跑 node tools/similar-check.js <檔>，CHECK 逐筆看、同一個點子就整組換、真人真事與年份逐項上網查證（查不到就刪掉該細節，最後回報列出查了哪些）、解析引句從原文複製、答案位置打散、登記 js/loader.js、每檔跑 node test/test.js 0 failed 與 git diff --check、commit 後 git push -u origin chinese/r$N-$L、LANE-PROGRESS.md）。
+先完整讀 docs/expansion-brief.md 與 docs/authoring-pitfalls.md，照裡面所有規則做（逐題手寫原創、每個主題動筆前先跑 node tools/topic-check.js "主題詞" "同義詞" 查重（含同輪其他線），有 CLASH 就換、每個閱讀／聽力檔寫完 commit 前跑 node tools/similar-check.js <檔>，CHECK 逐筆看、同一個點子就整組換、真人真事與年份逐項上網查證（查不到就刪掉該細節，最後回報列出查了哪些）、解析引句從原文複製、答案位置打散（草稿把正解寫在選項第一個，由腳本搬位置並寫 answer，不手打索引）、聽力與閱讀選擇 commit 前跑 node tools/showkey.js <檔> 逐題確認 KEY 就是解析支持的選項、登記 js/loader.js、每檔跑 node test/test.js 0 failed 與 git diff --check、commit 後 git push -u origin chinese/r$N-$L、LANE-PROGRESS.md）。
 
 本線只做 $UL 這一級：
 $TASK
