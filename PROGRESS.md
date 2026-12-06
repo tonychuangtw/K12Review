@@ -4,7 +4,7 @@ NEXT_ACTION: 第 62 輪 A 組三線跑中（brain systemd r62-fce／r62-cae／r6
 VALIDATION: v123（第 61 輪 348 題，3656bd48）已上線：384482 passed, 0 failed、browser-smoke 全過、線上 12 個異動檔比對一致；CamReview 20a1dd1 已同步上線。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-07 03:46 台北
+UPDATED: 2026-12-07 04:01 台北（重啟前存檔：v123 全部收尾完、TG 已回報 3664；只剩第 62 輪三線在背景跑。重啟後先看 `systemctl --user list-units 'r62-*'`，還在跑就開背景等待，跑完照 NEXT_ACTION 驗收）
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
