@@ -1,12 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 61 輪 B 組三線跑中（brain systemd r61-fce／r61-cae／r61-cpe，`tools/cambridge-round.sh 61 B` 開的；輸出 handoff/lanes/r61-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r61-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/topic-check.js）／引句／p2 填回整句／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v123、index.html 的 ?v=20261207-r60 換成當天日期-r61 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 62 A` 開下一輪。
-VALIDATION: v122（第 60 輪 608 題，0e35fc54）已上線：382616 passed, 0 failed、browser-smoke 全過、線上 18 個異動檔比對一致；CamReview 9b14d5a 已同步上線。
+NEXT_ACTION: 第 62 輪 A 組三線跑中（brain systemd r62-fce／r62-cae／r62-cpe，`tools/cambridge-round.sh 62 A` 開的；輸出 handoff/lanes/r62-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r62-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/similar-check.js 列清單、tools/topic-check.js）／引句／p2 填回整句／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v124、index.html 的 ?v=20261207-r61 換成當天日期-r62 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 63 B` 開下一輪。
+VALIDATION: v123（第 61 輪 348 題，3656bd48）已上線：384482 passed, 0 failed、browser-smoke 全過、線上 12 個異動檔比對一致；CamReview 20a1dd1 已同步上線。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-07 03:13 台北
-
-> 第 61 輪整合中（12/07 03:40）：三線已完成並併進本機 `~/TelegramClaude/LanExamMock-wt-r61-integrate`（未推），九檔讀完。要換掉的重複題：`cpe-lis43-05`（同 cae-lis42-05 超速課）、`cae-lis43-01`（同 cpe-rhead33-06 掘墓人）；`cae-rmatch45-02`（人體模特兒）要跟既有 CAE 填句比對。換完再發 v123（348 題）、開 62 A。
+UPDATED: 2026-12-07 03:46 台北
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
