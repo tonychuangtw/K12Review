@@ -4,7 +4,7 @@ NEXT_ACTION: 第 81 輪 B 組三線跑中（brain systemd r81-fce／r81-cae／r8
 VALIDATION: v142（第 80 輪 608 題，9f556146）已上線，線上異動檔比對一致：432946 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v142（cec91ee）；plans 兩頁已補。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-07 14:50 台北（第 81 輪三線在背景跑；重啟後先看 `systemctl --user list-units 'r81-*'`，還在跑就開背景等待，跑完照 NEXT_ACTION 驗收）
+UPDATED: 2026-12-07 15:30 台北（第 81 輪 FCE 已做完；CAE、CPE 15:21 撞 529 停住，已補跑，只剩閱讀選擇 w69。重跑 `tools/cambridge-round.sh 81 B` 會跳過有 .done 或還在跑的線；529／5xx 由 tools/cambridge-lane.sh 自動等候重試，紀錄 handoff/lanes/r81-<級>.retry.log。兩線做完要回主線回收單 1207-1527-rw）
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 

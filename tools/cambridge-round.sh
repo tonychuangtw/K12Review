@@ -5,6 +5,7 @@
 #   B 組：多篇配對 4 組＋聽力 8 組＋閱讀選擇 6 篇
 # 每線 worktree ~/TelegramClaude/LanExamMock-wt-r<N>-<級>，分支 chinese/r<N>-<級>（從 origin/main 開）。
 # 輸出 ~/TelegramClaude/chinese/handoff/lanes/r<N>-<級>.out；unit 名 r<N>-<級>。
+# 重跑同一行：有 .done 或還在跑的線跳過，worktree 已在的線接著做；API 過載由 cambridge-lane.sh 自己等候重試（紀錄 r<N>-<級>.retry.log）。
 # ⛔ 不在 runner 跑（會把 brain 的 Claude 登入擠掉，見 chinese CLAUDE.md）。
 set -euo pipefail
 N=${1:?輪次}; G=${2:?A 或 B}
@@ -19,6 +20,9 @@ next() { # 該級該題型最新號碼 +1
 for L in fce cae cpe; do
   UL=${L^^}; case $L in fce) LV=B2;; cae) LV=C1;; cpe) LV=C2;; esac
   WT=$HOME/TelegramClaude/LanExamMock-wt-r$N-$L
+  [[ -e $OUT/r$N-$L.done ]] && { echo "r$N-$L 已做完，跳過"; continue; }
+  systemctl --user is-active -q "r$N-$L" && { echo "r$N-$L 還在跑，跳過"; continue; }
+  MODE=fresh; [[ -d $WT ]] && MODE=resume
   [[ -d $WT ]] || git -C "$REPO" worktree add -q -b "chinese/r$N-$L" "$WT" origin/main
   if [[ $G == A ]]; then
     TASK="1. 段落填句 js/levels/$L/banks/reading-gap-w$(next $L reading-gap).js：8 組（格數照該級既有檔），每組用 tools/showgap.js 還原全文讀一遍。
@@ -43,6 +47,6 @@ EOF
   env -u TMUX systemd-run --user --unit="r$N-$L" --collect -p WorkingDirectory="$WT" \
     --setenv=HOME="$HOME" --setenv=PATH="$PATH" --setenv=CLAUDE_CREDIT=off \
     --setenv=TELEGRAM_STATE_DIR="$HOME/.claude/telegram-nobot" \
-    bash -c "claude -p --model opus --dangerously-skip-permissions < '$OUT/r$N-$L.txt' > '$OUT/r$N-$L.out' 2> '$OUT/r$N-$L.err'"
+    "$HOME/TelegramClaude/chinese/tools/cambridge-lane.sh" "$OUT/r$N-$L" "$MODE"
 done
-echo "第 $N 輪 $G 組三線已啟動：systemctl --user status r$N-fce r$N-cae r$N-cpe"
+echo "第 $N 輪 $G 組已啟動：systemctl --user status r$N-fce r$N-cae r$N-cpe"
