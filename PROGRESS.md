@@ -1,10 +1,10 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 第 81 輪 B 組三線跑中（brain systemd r81-fce／r81-cae／r81-cpe，`tools/cambridge-round.sh 81 B` 開的；輸出 handoff/lanes/r81-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r81-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/similar-check.js 列清單、tools/topic-check.js）／引句／聽力與閱讀選擇用 tools/showkey.js 逐題對正解與解析／A 組的 p1／p2 把三級新檔一起給 tools/showuoe.js（換題後再跑一次）／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v143、index.html 的 ?v=20261207-r80 換成當天日期-r81 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 82 A` 開下一輪。
-VALIDATION: v142（第 80 輪 608 題，9f556146）已上線，線上異動檔比對一致：432946 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v142（cec91ee）；plans 兩頁已補。
+NEXT_ACTION: 第 82 輪 A 組三線跑中（brain systemd r82-fce／r82-cae／r82-cpe，`tools/cambridge-round.sh 82 A` 開的；輸出 handoff/lanes/r82-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r82-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/similar-check.js 列清單、tools/topic-check.js）／引句／聽力與閱讀選擇用 tools/showkey.js 逐題對正解與解析／A 組的 p1／p2 把三級新檔一起給 tools/showuoe.js（換題後再跑一次）／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v144、index.html 的 ?v=20261207-r81 換成當天日期-r82 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 83 B` 開下一輪。
+VALIDATION: v143（第 81 輪 348 題，73d3b6cb）已上線，線上異動檔比對一致：434812 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v143（65d1226）；plans 兩頁已補。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-07 15:30 台北（第 81 輪 FCE 已做完；CAE、CPE 15:21 撞 529 停住，已補跑，只剩閱讀選擇 w69。重跑 `tools/cambridge-round.sh 81 B` 會跳過有 .done 或還在跑的線；529／5xx 由 tools/cambridge-lane.sh 自動等候重試，紀錄 handoff/lanes/r81-<級>.retry.log。兩線做完要回主線回收單 1207-1527-rw）
+UPDATED: 2026-12-07 16:08 台北（第 81 輪收尾完成，回收單 1207-1527-rw 已回；第 82 輪 A 組三線已開。重跑同一行會跳過有 .done 或還在跑的線；529／5xx 由 tools/cambridge-lane.sh 自動等候重試，紀錄 handoff/lanes/r82-<級>.retry.log。週額度到 98% 照系統通知存檔停下）
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
