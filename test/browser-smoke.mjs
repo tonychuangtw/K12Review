@@ -106,7 +106,12 @@ async function session(port, cdpPort, { blockWriter, seed }, run) {
       addEventListener('unhandledrejection', function (e) { window.__errs.push('promise: ' + e.reason); });`;
     await send('Page.addScriptToEvaluateOnNewDocument', { source: ERR_HOOK + (blockWriter ? FAKE_WRITER : '') + seed });
     await send('Page.navigate', { url: `http://127.0.0.1:${port}/index.html` });
-    await sleep(2500);
+    // 題庫檔很大，機器忙的時候 2.5 秒載不完（症狀：Cannot read properties of undefined (reading 'render')）
+    for (let t = 0; t < 60; t++) {
+      await sleep(500);
+      if (await js(`document.readyState === 'complete' && location.port === '${port}'`)) break;
+    }
+    await sleep(1000);
     await run(js);
     const errs = await js(`JSON.stringify(window.__errs || [])`);
     check('這一段流程沒有未捕捉的 JS 錯誤', errs === '[]', String(errs).slice(0, 300));
@@ -1557,14 +1562,89 @@ async (js) => {
     var q=T.segs[0].q; if (o[(q.answer+1)%4]) o[(q.answer+1)%4].click(); })()`);
   await sleep(300);
   await enLog();
-  check('英文課的複習與帶讀畫面沒有中文介面字', enMiss.length === 0, enMiss.slice(0, 5).join(' ｜ '));
-  await js(`document.getElementById('readExit').click()`);
-  await sleep(600);
-  await js(`(function(){ var o=document.querySelector('.dlg-overlay .dlg-primary'); if (o) o.click(); })()`);
-  await sleep(600);
-  if (await js(`!document.getElementById('view-tutor').classList.contains('hidden')`)) {
-    await js(`document.getElementById('tutorExit').click()`); await sleep(600);
+  // 走完全部段落 → 總測驗（每 4 題故意答錯一題、答錯後再錯一次、開完整解析、往回看一題）→ 結果頁
+  const ST = `JSON.parse(localStorage.getItem('chinese-review-v1') || '{}')`;
+  const EN = `window.APP_TUTOR.filter(function(t){return t.id==='school-en-20261206'})[0]`;
+  const closeDlg = async () => { await js(`(function(){ var o=document.querySelector('.dlg-overlay .dlg-primary') || document.querySelector('.dlg-overlay button'); if (o) o.click(); })()`); await sleep(60); };
+  const enSegs = await js(`${EN}.segs.length`);
+  for (let i = 0; i < enSegs; i++) {
+    await js(`(function(){ var q=${EN}.segs[${i}].q; var o=document.querySelectorAll('#readCheck .ck-opt'); if (o[q.answer]) o[q.answer].click(); })()`);
+    await sleep(120); await enLog();
+    await js(`document.querySelectorAll('#readViz button').forEach(function(b){ b.click(); })`);
+    await sleep(80); await enLog();
+    await js(`document.getElementById('readNext').click()`);
+    await sleep(200); await enLog();
   }
+  await sleep(400); await enLog();
+  check('英文課十段走完，回到這一堂且測驗解鎖',
+    await js(`!document.getElementById('view-tutor').classList.contains('hidden') && !document.getElementById('tutorStart').disabled`));
+  const enTotal = await js(`${EN}.qs.length`);
+  const enAnswer = async (i) => {
+    const wrong = i % 4 === 0;
+    const pick = (off) => js(`(function(){ var id=window.QuizDebug.id(); var it=window.APP_DATA.tutorCustom.filter(function(x){return x.id===id})[0];
+      var o=document.querySelectorAll('#quizOptions .q-opt'); o[(it.answer+${off})%o.length].click(); return id; })()`);
+    const id = await pick(wrong ? 1 : 0);
+    await sleep(50); await enLog();
+    if (wrong) { await pick(i % 8 === 0 ? 2 : 0); await sleep(50); await enLog(); }
+    if (await js(`!document.getElementById('quizChk').classList.contains('hidden')`)) {
+      await js(`document.querySelectorAll('#quizChkOpts .q-opt')[${i % 2}].click()`); await sleep(50); await enLog();
+    } else if (i < 2) {
+      await js(`document.getElementById('quizNext').click()`); await sleep(100); await enLog(); await closeDlg();
+    }
+    if (i === 1) { await js(`document.getElementById('quizGuess').click()`); await sleep(50); await enLog(); }
+    return id;
+  };
+  const enNext = async () => { await js(`window.QuizDebug.unlock(); document.getElementById('quizNext').click()`); await sleep(80); await enLog(); };
+  await js(`document.getElementById('tutorStart').click()`);
+  await sleep(500); await enLog();
+  const doneIds = [];
+  for (let i = 0; i < 5; i++) { doneIds.push(await enAnswer(i)); if (i < 4) await enNext(); }
+  await js(`document.getElementById('quizPrev').click()`); await sleep(80); await enLog();
+  await js(`window.QuizDebug.unlock(); document.getElementById('quizNext').click()`); await sleep(80); await enLog();
+  await js(`document.getElementById('quizExit').click()`);
+  await sleep(500); await enLog();
+  check('測驗做到一半退出：已答的存起來，按鈕變成接著做',
+    await js(`Object.keys(${ST}.tutorLog['school-en-20261206'].cur.a).length === 5 && /5\\/${enTotal}/.test(document.getElementById('tutorStart').textContent)`),
+    String(await js(`document.getElementById('tutorStart').textContent`)));
+  await js(`document.getElementById('tutorStart').click()`);
+  await sleep(500); await enLog();
+  check('再進來從第 6 題接著做，答過的不重考',
+    new RegExp('^6 / ' + enTotal).test(await js(`document.getElementById('quizProgress').textContent`)) && !doneIds.includes(await js(`window.QuizDebug.id()`)),
+    String(await js(`document.getElementById('quizProgress').textContent`)));
+  for (let i = 5; i < enTotal; i++) { await enAnswer(i); await enNext(); }
+  await sleep(400); await enLog();
+  const enRight = Array.from({ length: enTotal }, (_, i) => i).filter((i) => i % 4).length;
+  const enRec = JSON.parse(await js(`JSON.stringify(${ST}.tutorLog['school-en-20261206'])`));
+  check('首次成績照每題第一次作答算（中途退出沒有灌高）',
+    enRec.first && enRec.first.ok === enRight && enRec.first.total === enTotal && enRec.runs === 1 && !enRec.cur, JSON.stringify(enRec));
+  await js(`document.getElementById('quizAgain').click()`);
+  await sleep(500); await enLog();
+  check('英文課從帶讀、26 題測驗到結果頁都沒有中文介面字', enMiss.length === 0, enMiss.slice(0, 12).join(' ｜ '));
+  check('英文課的作答記在英文',
+    await js(`(function(){ var t=${ST}.tlog, d=t[Object.keys(t).sort().pop()]; return d.english && d.english.import && d.english.import.n === ${enTotal}; })()`));
+  // 剛開過英文課，再做國文課：科目要算國文、介面要回中文、手寫題要進逐題紀錄
+  await js(`document.getElementById('tutorExit').click()`); await sleep(500);
+  const before = JSON.parse(await js(`(function(){ var s=${ST}, t=s.tlog, d=Object.keys(t).sort().pop(); return JSON.stringify({ cn: ((t[d].chinese||{}).import||{}).n||0, en: t[d].english.import.n, w: s.wlog[d].length }); })()`));
+  await js(`Array.from(document.querySelectorAll('#tutorCalList .card')).find(b => b.textContent.includes('2026-12-04')).click()`); await sleep(500);
+  await js(`document.getElementById('tutorStart').click()`); await sleep(600);
+  const cnBtns = await js(`['quizExit','quizPrev'].map(function(i){ return document.getElementById(i).textContent.trim(); }).join('|')`);
+  check('英文課之後開國文課，固定按鈕還原成中文', !(await js(`window.UIEn.on()`)) && /離開/.test(cnBtns) && /上一題/.test(cnBtns), cnBtns);
+  let cnN = 0, hwN = 0;
+  for (let i = 0; i < 14; i++) {
+    const hw = await js(`(function(){ var id=window.QuizDebug.id(); var it=window.APP_DATA.tutorCustom.filter(function(x){return x.id===id})[0];
+      if (it.t==='write') { window.__hw.onComplete({ totalMistakes: 0 }); return 1; }
+      document.querySelectorAll('#quizOptions .q-opt')[it.answer].click(); return 0; })()`);
+    cnN++; hwN += hw;
+    await sleep(150);
+    if (hwN && cnN > 2) break;
+    await js(`(function(){ var c=document.getElementById('quizChk'); if (c && !c.classList.contains('hidden')) document.querySelector('#quizChkOpts .q-opt').click(); window.QuizDebug.unlock(); document.getElementById('quizNext').click(); })()`);
+    await sleep(250);
+  }
+  const after = JSON.parse(await js(`(function(){ var s=${ST}, t=s.tlog, d=Object.keys(t).sort().pop(); return JSON.stringify({ cn: t[d].chinese.import.n, en: t[d].english.import.n, w: s.wlog[d].length, hw: s.wlog[d].filter(function(x){return x.e.hw}).length, id: s.answers.slice(-${cnN}).every(function(a){return !!a.id}) }); })()`));
+  check('先開英文課，國文作答仍算國文', after.cn === before.cn + cnN && after.en === before.en, JSON.stringify({ before, after, cnN }));
+  check('手寫題也進逐題紀錄，答對的紀錄也有題目 id', hwN >= 1 && after.w === before.w + cnN && after.hw >= 1 && after.id, JSON.stringify(after));
+  await js(`document.getElementById('quizExit').click()`); await sleep(500);
+  await js(`document.getElementById('tutorExit').click()`); await sleep(500);
   check('離開英文課回到日曆就換回中文介面',
     await js(`!window.UIEn.on() && !document.getElementById('view-tutorcal').classList.contains('hidden') && /補習/.test(document.getElementById('view-tutorcal').textContent)`));
   await js(`document.getElementById('tutorCalExit').click()`);

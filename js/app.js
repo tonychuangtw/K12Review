@@ -24,6 +24,10 @@
     });
   });
   function tutorOf(id) { return TUTOR.find(function (s) { return s.id === id; }) || null; }
+  // 題目 id → 那一堂的科目；2026-12-07 以前答對的紀錄沒存 id，當時只有國文課，歸國文
+  var TUTOR_SUBJ = {};
+  DATA.tutorCustom.forEach(function (q) { TUTOR_SUBJ[q.id] = (tutorOf(q._sess) || {}).subject || 'chinese'; });
+  function tutorSubjOfQ(qid) { return TUTOR_SUBJ[qid] || 'chinese'; }
   function tutorQs(id) { return DATA.tutorCustom.filter(function (q) { return q._sess === id; }); }
   var SUBJECTS = W.APP_SUBJECTS || [{ key: 'chinese', name: '國語', icon: '📖', ready: true, desc: '' }];
   var CHECKS = W.APP_CHECKS || {};   // 解析確認題（js/data/checks-*.js）
@@ -779,9 +783,11 @@
     'write', 'search', 'concept', 'lesson', 'flash', 'writing'];
   // 題庫類別 → 科目：成語／字音／手寫這些都算國語，xxxCustom 算該科（匯入題庫）
   var CN_CATS = ['idioms', 'slang', 'phonics', 'chars', 'reading', 'write', 'custom', 'mixed'];
-  function subjOfCat(cat) {
+  // 補習題要用題目 id 查它屬於哪一堂，不能看「最後打開的是哪一堂」
+  // （先開英文課再做國文錯題，會被記成英文；2026-12-07 每晚檢視）
+  function subjOfCat(cat, id) {
     if (!cat) return curSubj();
-    if (cat === 'tutorCustom') return (tutorOf(tutorSess) || {}).subject || 'chinese';
+    if (cat === 'tutorCustom') return tutorSubjOfQ(id);
     if (CN_CATS.indexOf(cat) >= 0) return 'chinese';
     if (SUBJECT_CATS.indexOf(cat) >= 0) return cat;
     var m = /^(.+)Custom$/.exec(cat);
@@ -876,9 +882,8 @@
   // 只留近 30 天、上限 800 筆；不自行 save()，由呼叫端接續的 bumpStat 一併存檔。
   function logAnswer(q, idx, ok) {
     state.answers = state.answers || [];
-    var rec = { ts: Date.now(), t: q.type, ok: ok ? 1 : 0 };
+    var rec = { ts: Date.now(), t: q.type, ok: ok ? 1 : 0, id: q.item.id };
     if (!ok) {
-      rec.id = q.item.id;
       rec.q = String(q.question || '').slice(0, 90);
       rec.chosen = q.hw ? '（手寫的筆順／字形寫錯）'
         : String(q.options[idx] == null ? '' : q.options[idx]).slice(0, 60);
@@ -2051,10 +2056,10 @@
     return (m === 'chinese' || m === 'off') ? m : 'all';
   }
   // 這一題現在要不要出確認題
-  function chkOn(cat) {
+  function chkOn(cat, id) {
     var m = chkMode();
     if (m === 'off') return false;
-    if (m === 'chinese') return subjOfCat(cat) === 'chinese';
+    if (m === 'chinese') return subjOfCat(cat, id) === 'chinese';
     return true;
   }
   /* 手寫辨識的寬鬆度（2026-09-13 Tony：「手寫現在的辨識度是中對嗎？改成易就好。
@@ -2326,7 +2331,8 @@
   // 測試用：直接打開某一種範圍的錯題本（'all'／'import'／'edu'）
   W.WbDebug = { open: function (scope) { wb.scope = scope || 'all'; showWrongbook(); } };
 
-  function beginQuiz(entries, mode, cat) {
+  // init：接續上次沒做完的（補習總測驗）{ i 從第幾題開始, score 已得分, sess 哪一堂 }
+  function beginQuiz(entries, mode, cat, init) {
     // 出過就記下來，之後的練習盡量不重複（2026-08-28 Tony 要求）。
     // 'retry'（錯題重做）本來就是要再考一次，不記。
     if (mode !== 'retry') markSeen(entries);
@@ -2335,6 +2341,7 @@
       round: 1, firstTry: {}, wrongNow: [], startedAt: Date.now(), combo: 0, best: 0,
       snaps: [], view: null // 已出過的題目快照（供「上一題」回顧）
     };
+    if (init) { quiz.i = init.i || 0; quiz.score = init.score || 0; quiz.tutorSess = init.sess; }
     $('quizResult').classList.add('hidden');
     document.querySelector('#view-quiz .quiz-card').classList.remove('hidden');
     show('quiz');
@@ -2374,7 +2381,7 @@
       (e.rev ? (quiz.mode === 'review' ? '📕 來自錯題本 · ' : '🔁 錯題複習 · ') : '') +
       CAT_NAME[q.type] + (q.item.grade ? ' · ' + gradeLabel(q.item.grade) : '');
     hideChk();
-    clkStart(subjOfCat(q.type), quizAct());   // 分項計時：時間掛在這一題的科目與練習項目上
+    clkStart(subjOfCat(q.type, q.item.id), quizAct());   // 分項計時：時間掛在這一題的科目與練習項目上
     var pas = $('quizPassage');
     if (q.passage) {
       pas.textContent = q.passage;
@@ -2698,14 +2705,16 @@
       quiz.firstTry[k] = ok;
       logAnswer(q, null, ok);
       logGen(q, e, ok);
+      wlogAdd(quizAct(), e, ok, q);
+      tutorMark(q.item.id, ok);
     }
     if (ok) touchWrongOnCorrect(e.t, q.item.id);
     else {
       quiz.wrongNow.push(e);
       if (quiz.round === 1) addWrong(e.t, q.item.id, true);
     }
-    bumpStat(e.t, ok);
-    logAct('chinese', quizAct(), ok);
+    logAct(subjOfCat(q.type, q.item.id), quizAct(), ok);
+    bumpStat(e.t, ok);   // 這裡會存檔，logAct 要在前面
     if (quiz.mode !== 'daily') $('quizScore').textContent = '得分 ' + quiz.score;
     if (quiz.mode === 'daily') saveDailyRun(quiz.i + 1);
   }
@@ -2929,7 +2938,7 @@
 
   function chkOf(q) {
     if (!q || !q.item || q.item._noChk) return null;
-    if (!chkOn(q.type)) return null;           // 設定關掉的科目：退回解析鎖倒數
+    if (!chkOn(q.type, q.item.id)) return null;           // 設定關掉的科目：退回解析鎖倒數
     // 手寫的優先（品質最好），沒有才從解析現場生成；
     // 閱讀題的解析在子題身上（item 只有文章），所以把畫面上顯示的解析一起傳進去
     return CHECKS[q.item.id] || autoChkOf(q.type, q.item, q.explain, q.qi);
@@ -3017,6 +3026,7 @@
       if (firstEncounter) logAnswer(q, idx, ok);
       if (firstEncounter) logGen(q, e, ok);   // 每日練習與總結測驗不算自主練習
       if (firstEncounter) wlogAdd(quizAct(), e, ok, q);   // 逐題紀錄：那天做過的都能回頭再看
+      if (firstEncounter) tutorMark(q.item.id, ok);       // 補習總測驗：每題第一次作答當下就存
       if (firstEncounter && quiz.mode === 'drill') {
         state.drillPos = state.drillPos || {};
         state.drillPos[quiz.drillKey] = quiz.drillBase + quiz.i + 1;
@@ -3025,7 +3035,7 @@
       if (ok && q.type !== 'reading') touchWrongOnCorrect(q.type, q.item.id);
       if (!ok) quiz.wrongNow.push(e);
       bumpStat(q.type, ok);
-      logAct(subjOfCat(q.type), quizAct(), ok);
+      logAct(subjOfCat(q.type, q.item.id), quizAct(), ok);
       if (!ok && q.type !== 'reading' && quiz.round === 1) addWrong(q.type, q.item.id);
     }
     // 二次作答：第一次答錯先不公布答案，讓學生再想一次（選項剩 2 個以下就直接公布）
@@ -3121,7 +3131,13 @@
     }
     var tsess = quiz.tutorSess || null;
     if (tsess) {
-      tutorSaveRun(tsess, quiz.score, quiz.entries.length);
+      // 成績在答完最後一題的當下就存了（tutorMark），這裡只顯示
+      var tfirst = (tutorStat(tsess) || {}).first;
+      if (tfirst) {
+        var fline = document.createElement('div');
+        fline.textContent = '第一次測驗：' + tfirst.pct + '%';
+        $('quizResult').insertBefore(fline, $('quizAgain'));
+      }
       var lvNow = tutorLevel(tutorRate(tsess));
       var tline = document.createElement('div');
       tline.textContent = '精熟度：' + lvNow.icon + ' ' + lvNow.text + '（取歷次最好的一次）';
@@ -5276,7 +5292,7 @@
     var ans = st.answers || [];
     var bySubj = {};
     ans.forEach(function (a) {
-      var sj = subjOfCat(a.t);
+      var sj = subjOfCat(a.t, a.id);
       var g = bySubj[sj] || (bySubj[sj] = { n: 0, ok: 0, cats: {} });
       var c = g.cats[a.t] || (g.cats[a.t] = { n: 0, ok: 0 });
       g.n++; c.n++;
@@ -5340,17 +5356,19 @@
         var rec = (st.tutorLog || {})[t.id];
         var rate = (rec && rec.total) ? Math.round(100 * rec.best / rec.total) : null;
         var lv = tutorLevel(rate);
-        if (rec) tDone++;
+        if (rec && rec.runs) tDone++;
         var row3 = document.createElement('div');
         row3.className = 'prog-row';
         row3.innerHTML = '<b>' + tutorTag(t).icon + ' ' + escHtml(t.title) + '</b><span>' + tutorTag(t).label + ' · ' + t.date + ' · ' +
           (t.qs || []).length + ' 題 · ' + lv.icon + ' ' + lv.text +
-          (rec ? ' · 測過 ' + rec.runs + ' 次（最近 ' + rec.last + '/' + rec.total + '，' + rec.ts + '）' : ' · 還沒測驗') +
+          (rec && rec.runs ? ' · ' + tutorFirstText(rec) + '／最佳 ' + rate + '% · 測過 ' + rec.runs + ' 次（最近 ' + rec.last + '/' + rec.total + '，' + rec.ts + '）' : '') +
+          (rec && rec.cur ? ' · 測驗做到一半（' + Object.keys(rec.cur.a || {}).length + '/' + (t.qs || []).length + ' 題）' : '') +
           '</span>';
         body.appendChild(row3);
       });
       hintEl('共 ' + TUTOR.length + ' 堂補習／學校內容，已測驗 ' + tDone + ' 堂。' +
         '孩子從「📦 匯入題庫 →📅 補習及學校複習」點日曆選日期，先看當天的複習內容再做測驗；' +
+        '「首次」是第一次測驗時每題第一次作答的正確率，重測不會改；' +
         '精熟度取歷次最好的一次（🟢90% 以上精熟／🟡70% 以上基礎／🔴 待加強）。');
     }
 
@@ -5680,6 +5698,8 @@
   var tutorSess = null;                       // 目前打開的是哪一堂
   var tutorMonth = null;                      // 日曆顯示的月份（該月 1 號）
   function tutorLog() { return (state.tutorLog = state.tutorLog || {}); }
+  // 雲端同步以本機為準時，別台的首次成績由 sync.js 併好交進來，免得記憶體裡的舊 state 又蓋回去
+  W.APP_ABSORB_TUTOR = function (merged) { if (merged) state.tutorLog = merged; };
   function tutorStat(id) { return tutorLog()[id] || null; }
   // 精熟度＝歷次測驗中最高的正確率（Tony：「出題測驗看精熟度如何」）
   function tutorRate(id) {
@@ -5692,12 +5712,42 @@
     if (rate >= 70) return { icon: '🟡', text: '基礎 ' + rate + '%' };
     return { icon: '🔴', text: '待加強 ' + rate + '%' };
   }
-  function tutorSaveRun(id, score, total) {
+  function tutorRec(id) {
     var L = tutorLog();
-    var r = L[id] || (L[id] = { runs: 0, best: 0, last: 0, total: total, ts: '' });
-    r.runs++; r.last = score; r.total = total; r.ts = today();
+    return L[id] || (L[id] = { runs: 0, best: 0, last: 0, total: 0, ts: '' });
+  }
+  function tutorSaveRun(id, score, total) {
+    var r = tutorRec(id);
+    // 首次成績只寫一次，之後重測不改；2026-12-07 以前測過的沒有這筆，畫面標「無首次資料」
+    if (!r.runs && !r.first) {
+      r.first = { ok: score, total: total, pct: Math.round(100 * score / total), ts: today(), at: Date.now() };
+    }
+    r.runs++; r.last = score; r.total = total; r.ts = today(); r.at = Date.now();
     if (score > r.best) r.best = score;
     save();
+  }
+  /* 做到一半的總測驗（2026-12-07 每晚檢視）：以前整份做完才記成績，先做錯再退出重考就能拿 100%。
+     r.cur = { o: 題目順序, a: { 題目 id: 第一次對錯 }, at: 開始時間 }，每答一題就存，
+     退出再進來從沒答的那題接著做，答過的不重考；最後一題答完立刻結算。 */
+  function tutorMark(qid, ok) {
+    if (!quiz || !quiz.tutorSess) return;
+    var id = quiz.tutorSess, r = tutorRec(id), c = r.cur;
+    if (!c || c.o.indexOf(qid) < 0 || c.a[qid] !== undefined) return;
+    c.a[qid] = ok ? 1 : 0;
+    if (c.o.every(function (x) { return c.a[x] !== undefined; })) {
+      var score = c.o.filter(function (x) { return c.a[x]; }).length;
+      delete r.cur;
+      tutorSaveRun(id, score, c.o.length);
+    } else save();
+  }
+  // 還沒做完的那一份：已答幾題（沒有就 0）
+  function tutorCurN(id) {
+    var c = (tutorStat(id) || {}).cur;
+    return c ? tutorQs(id).filter(function (q) { return c.a[q.id] !== undefined; }).length : 0;
+  }
+  function tutorFirstText(rec) {
+    if (rec && rec.first) return '首次 ' + rec.first.pct + '%';
+    return rec && rec.runs ? '無首次資料' : '';
   }
 
   // 來源分類（2026-12-06 Tony）：kind:'school' 是學校課本，其餘是補習（吳敏男）
@@ -5821,7 +5871,9 @@
     var ready = tutorReadDone(id);
     $('tutorMeta').textContent = t.date + ' · ' + (t.teacher ? t.teacher + ' · ' : '') +
       segs.length + ' 段複習 · ' + (t.qs || []).length + ' 題測驗 · ' + lv.icon + ' ' + lv.text +
-      (r.runs ? '（測過 ' + r.runs + ' 次，最近一次 ' + r.last + '/' + r.total + '）' : '');
+      (r.runs ? '（測過 ' + r.runs + ' 次，最近一次 ' + r.last + '/' + r.total + '）' : '') +
+      (tutorFirstText(r) ? ' · ' + tutorFirstText(r) : '');
+    var curN = tutorCurN(id);
     var body = $('tutorBody');
     body.innerHTML = '';
     // 進度條
@@ -5850,6 +5902,7 @@
     go.className = ready ? 'btn-primary' : 'btn-ghost';
     go.textContent = !ready
       ? '🔒 複習完 ' + segs.length + ' 段才能開始測驗（已完成 ' + doneN + '）'
+      : curN ? '▶️ 繼續測驗（已答 ' + curN + '/' + (t.qs || []).length + ' 題）'
       : (r.runs ? '🔁 再測一次今天的內容（' + (t.qs || []).length + ' 題）'
                 : '📝 開始測驗今天的內容（' + (t.qs || []).length + ' 題）');
     var again = $('tutorRead');
@@ -5894,10 +5947,23 @@
   function startTutorQuiz(id) {
     var qs = tutorQs(id);
     if (!qs.length) { UIDialog.alert('這一堂還沒有測驗題。'); return; }
-    var entries = shuffle(qs).map(function (q) { return { t: 'tutorCustom', id: q.id }; });
+    var r = tutorRec(id), c = r.cur;
+    var ids = qs.map(function (q) { return q.id; });
+    var isDone = function (x) { return c.a[x] !== undefined; };
+    if (c) {   // 接續：教材中途改過也不怕，刪掉的題拿掉、新加的題補在後面
+      c.o = c.o.filter(function (x) { return ids.indexOf(x) >= 0; });
+      ids.forEach(function (x) { if (c.o.indexOf(x) < 0) c.o.push(x); });
+      if (c.o.every(isDone)) c = null;
+    }
+    if (!c) c = r.cur = { o: shuffle(ids), a: {}, at: Date.now() };
+    var done = c.o.filter(isDone);
+    c.o = done.concat(c.o.filter(function (x) { return !isDone(x); }));
+    save();
     tutorQuizPending = id;
-    try { beginQuiz(entries, 'normal', 'tutorCustom'); } finally { tutorQuizPending = null; }
-    quiz.tutorSess = id;
+    try {
+      beginQuiz(c.o.map(function (x) { return { t: 'tutorCustom', id: x }; }), 'normal', 'tutorCustom',
+        { i: done.length, score: done.filter(function (x) { return c.a[x]; }).length, sess: id });
+    } finally { tutorQuizPending = null; }
   }
 
   // 匯入題庫入口（最外層）：先選科目，再選冊/課

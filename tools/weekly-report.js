@@ -182,13 +182,17 @@ function reportForUser(state, label, total, opt) {
 
   // 補習及學校複習：本週碰過的堂次
   const tl = state.tutorLog || {};
-  const tutorLines = Object.keys(tl).filter((id) => tl[id] && tl[id].ts >= win.from && tl[id].ts < win.to)
+  // ts 是日期字串（2026-12-06），12/08 起多存毫秒 at；只有日期的當那天中午算
+  const tutorAt = (v) => (v && (v.at || (v.ts && Date.parse(v.ts + 'T12:00:00+08:00')))) || 0;
+  const tutorLines = Object.keys(tl).filter((id) => { const at = tutorAt(tl[id]); return at >= win.from && at < win.to; })
     .map((id) => {
       const s = tutor.find((x) => x.id === id), v = tl[id];
       const segN = s ? (s.segs || []).length : 0;
       const read = v.read ? '複習完成' : `複習到第 ${Math.min((v.seg || 0) + 1, segN || 99)}${segN ? '/' + segN : ''} 段`;
       const first = v.first && v.first.total ? `首次 ${v.first.pct}%、` : '';
-      const test = v.best == null ? '測驗還沒做完' : `測驗${first ? ' ' + first : ''}最佳 ${v.best}%`;
+      const noFirst = first ? '' : '（無首次資料）';
+      // best 是答對題數不是百分比
+      const test = !v.runs || !v.total ? '測驗還沒做完' : `測驗 ${first}最佳 ${Math.round(100 * v.best / v.total)}%${noFirst}`;
       return `  · ${s ? s.title : id}：${read}，${test}`;
     });
 

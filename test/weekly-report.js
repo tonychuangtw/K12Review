@@ -41,7 +41,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
       bad('2026-12-08T18:01:00', 'q2', '題幹二'),
     ],
     wrong: [{ t: 'tutorCustom', id: 'q1', n: 9, due: '2026-12-10' }, { t: 'tutorCustom', id: 'q2', n: 1, due: '2026-12-20' }],
-    tutorLog: { s1: { read: 1, best: 80, ts: tpe('2026-12-08T18:05:00') } },
+    tutorLog: { s1: { read: true, seg: 3, runs: 2, best: 20, last: 20, total: 25, ts: '2026-12-08', first: { ok: 15, total: 25, pct: 60 } } },
     eduLog: { x: { ts: tpe('2026-12-09T18:00:00'), read: 1 } },
   };
   const opt = { win, tutor, now: win.to };
@@ -52,7 +52,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(!/已報過的題/.test(t), '上週日 20:00 前的不重複計');
   ok(/（錯 2 次）題幹一/.test(t) && /他選：甲｜正解：乙/.test(t) && !/錯 9 次/.test(t), '錯題印題幹、他選、正解，次數只算本週');
   ok(/錯最多：國文第一堂（3 題）；錯題本今天該複習 1 題（共 2 題）/.test(t), '重點行：最常錯的堂次與到期錯題');
-  ok(/國文第一堂：複習完成，測驗最佳 80%/.test(t), '列出補習堂次');
+  ok(/國文第一堂：複習完成，測驗 首次 60%、最佳 80%/.test(t), '列出補習堂次（ts 是日期字串、best 是題數）');
 
   // 晚補跑：週日 20:00 後的留給下一份
   const s2 = { tlog: { '2026-12-13': { chinese: { drill: { ms: 60000, n: 5, ok: 5 } } } },

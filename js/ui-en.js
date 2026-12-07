@@ -30,6 +30,12 @@
     '已經是這個狀態了，再按也不會變': 'Already showing this one.',
     '兩欄對應的關係要一組一組記，不能用猜的 —— 猜對一次不代表下次還會對。': 'Learn the pairs one by one. A lucky guess today may be wrong next time.',
     '先自己在心裡配一次，再按按鈕看答案。': 'Match them in your head first, then tap the button to check.',
+    '✗ 答錯了。（已自動加入錯題本安排複習）': '✗ Not right. (Added to your review list.)',
+    '✓ 已加入錯題本': '✓ Added to your review list', '返回 →': 'Forward →', '← 上一題': '← Back',
+    '全對，太強了 🎉': 'All correct. Great job! 🎉', '（這題沒有額外解析）': '(No extra explanation for this one.)',
+    '✓ 沒錯，這就是解析講的重點。': '✓ Right. That is the key point of the explanation.',
+    '（點圖可放大）': '(Tap the picture to enlarge)', '題目附圖': 'Picture for this question',
+    '無首次資料': 'no first score', '還沒測驗': 'Not taken yet',
     '確定': 'OK', '取消': 'Cancel', '好': 'OK', '關閉': 'Close'
   };
   // 帶數字或變數的句型：[正規式, 替換]
@@ -43,6 +49,13 @@
     [/^▶️ 繼續複習第 (\d+) 段$/, '▶️ Continue with part $1'],
     [/ · (\d+) 段複習 · (\d+) 題測驗 · /, ' · $1 parts · $2 questions · '],
     [/（測過 (\d+) 次，最近一次 (\d+)\/(\d+)）/, ' (taken $1 times, last score $2/$3)'],
+    [/ · 首次 (\d+)%/, ' · first try $1%'], [/ · 無首次資料/, ' · no first score'],
+    [/^第一次測驗：(\d+)%$/, 'First quiz: $1%'],
+    [/^▶️ 繼續測驗（已答 (\d+)\/(\d+) 題）$/, '▶️ Continue the quiz ($1/$2 answered)'],
+    [/^🔎 回顧 第(\d+)題$/, '🔎 Looking back: question $1'],
+    [/^最長連對 🔥(\d+)$/, 'Best streak 🔥$1'],
+    [/^✗ 這一點在剛剛的解析裡——原本那題已重新排入錯題本，明天會再考一次。/, '✗ The explanation covers this point. The question is back in your review list for tomorrow.'],
+    [/^✗ 答錯了。（已自動加入錯題本安排複習）/, '✗ Not right. (Added to your review list.)'],
     [/^得分 (\d+)$/, 'Score $1'],
     [/^📖 先看解析（(\d+)）$/, '📖 Read the explanation ($1)'],
     [/^⏳ 再 (\d+) 秒就可以進下一題。$/, '⏳ Next question in $1 s.'],
@@ -77,13 +90,24 @@
     return a;
   }
 
+  /* 換掉的原文都記著，離開英文課時還原。「✕ 離開」「← 上一題」這類寫死在 index.html 的按鈕
+     不會重畫，沒還原的話回到中文課還是英文（2026-12-07 每晚檢視）。 */
+  var undo = [];
+  function restore() {
+    undo.reverse().forEach(function (u) {       // 倒著還原：同一個字換過兩次也回得到最初
+      if (u.k) { if (u.n.getAttribute(u.k) === u.now) u.n.setAttribute(u.k, u.was); }
+      else if (u.n.nodeValue === u.now) u.n.nodeValue = u.was;
+    });
+    undo = [];
+  }
+
   function walk(root, fn) {
     var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
     for (var n = it.nextNode(); n; n = it.nextNode()) fn(n);
     [].slice.call(root.querySelectorAll('[title],[placeholder],[aria-label]')).forEach(function (el) {
       ['title', 'placeholder', 'aria-label'].forEach(function (k) {
         var v = el.getAttribute(k);
-        if (v && CJK.test(v)) { var t = tr(v); if (t !== v) el.setAttribute(k, t); }
+        if (v && CJK.test(v)) { var t = tr(v); if (t !== v) { undo.push({ n: el, k: k, was: v, now: t }); el.setAttribute(k, t); } }
       });
     });
   }
@@ -92,9 +116,10 @@
   function pass() {
     if (!on || busy) return;
     busy = true;
+    if (undo.length > 500) undo = undo.filter(function (u) { return u.n.isConnected; });   // 已經換掉的畫面不用記
     try {
       scopes().forEach(function (r) {
-        walk(r, function (n) { var v = n.nodeValue; if (CJK.test(v)) { var t = tr(v); if (t !== v) n.nodeValue = t; } });
+        walk(r, function (n) { var v = n.nodeValue; if (CJK.test(v)) { var t = tr(v); if (t !== v) { undo.push({ n: n, was: v, now: t }); n.nodeValue = t; } } });
       });
     } finally { obs && obs.takeRecords(); busy = false; }
   }
@@ -109,9 +134,9 @@
       // lang 改 en：不然中文字型會把 ’ “ ” 畫成全形（Earth’ s 中間多一格）
       if (on) { origLang = document.documentElement.lang || 'zh-Hant'; document.documentElement.lang = 'en'; }
       else document.documentElement.lang = origLang;
-      if (!obs) return;
+      if (!obs) { if (!on) restore(); return; }
       if (on) { obs.observe(document.body, { childList: true, subtree: true, characterData: true }); pass(); }
-      else obs.disconnect();
+      else { obs.disconnect(); restore(); }
     },
     on: function () { return on; },
     tr: tr,
