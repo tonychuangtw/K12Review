@@ -1,7 +1,7 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
 NEXT_ACTION: 第 77 輪 B 組三線跑中（brain systemd r77-fce／r77-cae／r77-cpe，`tools/cambridge-round.sh 77 B` 開的；輸出 handoff/lanes/r77-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r77-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/similar-check.js 列清單、tools/topic-check.js）／引句／聽力與閱讀選擇用 tools/showkey.js 逐題對正解與解析／A 組的 p1／p2 把三級新檔一起給 tools/showuoe.js（換題後再跑一次）／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v139、index.html 的 ?v=20261207-r76 換成當天日期-r77 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 78 A` 開下一輪。
-VALIDATION: v138（第 76 輪 608 題，7cf21164）已 push，422882 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v138（e108038）；兩站線上比對進行中。
+VALIDATION: v138（第 76 輪 608 題，7cf21164）已上線，線上異動檔比對一致：422882 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v138（e108038）；plans 兩頁已補。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
 UPDATED: 2026-12-07 12:07 台北（第 77 輪三線在背景跑；重啟後先看 `systemctl --user list-units 'r77-*'`，還在跑就開背景等待，跑完照 NEXT_ACTION 驗收）
