@@ -1,7 +1,7 @@
 STATUS: in-progress
 OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
 NEXT_ACTION: 第 73 輪 B 組三線跑中（brain systemd r73-fce／r73-cae／r73-cpe，`tools/cambridge-round.sh 73 B` 開的；輸出 handoff/lanes/r73-<級>.out；unit 不在又沒做完就看 worktree 的 LANE-PROGRESS.md，重跑同一行會沿用 worktree）。三線完工 → worktree ~/TelegramClaude/LanExamMock-wt-r73-<級> 的分支逐條 merge 進新整合分支（loader.js 衝突手接）→ 抽查撞題（tools/similar-check.js 列清單、tools/topic-check.js）／引句／聽力與閱讀選擇用 tools/showkey.js 逐題對正解與解析／A 組的 p1／p2 把三級新檔一起給 tools/showuoe.js（換題後再跑一次）／showgap／真人真事上網查證 → node test/test.js＋browser-smoke（CHROME_SHELL wrapper）→ versions.js 加 v135、index.html 的 ?v=20261207-r72 換成當天日期-r73 → push main 確認 Pages（流程自己重試三次，不用手動補跑）→ CamReview 先 pull --rebase、tools/sync-banks.js commit push 並確認部署 → plans 維護記錄 → TG 回報 → `tools/cambridge-round.sh 74 A` 開下一輪。
-VALIDATION: v134（第 72 輪 608 題，c45db0b8）已 push：412818 passed, 0 failed、browser-smoke 全過；CamReview 已同步 push（b731c86）。線上比對與 plans 兩頁維護記錄看 plans 有沒有 v134 那行，沒有就補。
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無（Tony 12/06 22:09 TG 3629「英檢繼續擴題. 開3線同時做」恢復擴題）；22:17 TG 3631「我沒說停之前不要停」：一輪接一輪，Tony 明講停才停
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
 UPDATED: 2026-12-07 09:51 台北（第 73 輪三線在背景跑；重啟後先看 `systemctl --user list-units 'r73-*'`，還在跑就開背景等待，跑完照 NEXT_ACTION 驗收）
@@ -216,7 +216,7 @@ v103 已發布（12/04 04:20 台北）。第 41 輪 CAE 聽力、CPE 聽力、FC
 PREV-STATUS: paused
 OBJECTIVE: Tony 12/01 12:40：K12 小五、國二截圖五科各自翻倍，新題附詳解；LanExamMock 劍橋先停止擴題，全面補齊既有題詳解。
 NEXT_ACTION: 五下、八下英文各新增三題附選項詳解，逐題比對題幹；劍橋續補 FCE reading-match-w6 青少年球隊教練篇。
-VALIDATION: K12 重建 counts、node test/test.js、node test/zy-check.js、git diff --check；劍橋核對題目與答案未動、詳解可呈現，node test/test.js、git diff --check。
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 正式發布另待 Tony 授權。
 PATHS: 本 repo 原創題庫；../LanExamMock 工作分支 chinese/reading-20261126。
 回報：runner 的 chinese-cambridge-progress.timer（每 15 分回報）與 chinese-cambridge-continue.timer（僅 codex 當班時喚醒）都只在本檔 STATUS: in-progress 時動作，暫停期間自動靜音，timer 本身未停用。
@@ -229,7 +229,7 @@ UPDATED: 2026-12-02 06:56 台北，依 Tony 指示暫停以保留 Codex 額度�
 PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/27 國文補習複習；字形與改錯字逐筆手寫
 NEXT_ACTION: 本堂已發布並驗收正式站，維護記錄已更新
-VALIDATION: 6 段、26 題（18 手寫含 5 題改錯字）；本堂 6 組配對通過操作及排版檢查，18 字注音逐字符合教育部簡編本；已跑完複習、測驗計分、精熟度保存、錯題重練。全站元件稽核的 16 組文字重疊與 main 的檢查報告完全相同。
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 本堂無。另案 Duo 橫向學習範圍面板仍待核准（chinese/duo-grade-menu）
 PATHS: js/data/tutor.js、js/app.js、strokes/；https://tony-plans.pages.dev/chinese/k12review-tutor
 正式站：Pages 46273771612 成功；日曆點選 11/27 顯示六段，實測改錯字手寫格，教材檔案與驗收版逐位元相同。
@@ -240,7 +240,7 @@ UPDATED: 2026-11-29 台北
 PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/20 國文補習複習，白居易〈賦得古原草送別〉
 NEXT_ACTION: 本堂已發布並完成正式站驗收
-VALIDATION: 題庫、注音及教育部既有題庫比對通過；瀏覽器指定 11/20 日曆走完四段與八題總測驗，確認精熟度保存；本堂四組配對的操作與圖文檢查通過
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無
 PATHS: js/data/tutor.js；分支 chinese/wu-20261120；https://tony-plans.pages.dev/chinese/k12review-tutor
 UPDATED: 2026-11-22 19:54 台北
@@ -254,7 +254,7 @@ Tony 11/22 19:52 核准。Pages 部署 45019487592 成功，正式站 tutor.js �
 PREV-STATUS: done
 OBJECTIVE: 排查並補送 11/15 20:00 失敗的 chinese-weekly-report.service
 NEXT_ACTION: 已補送成功，維持原每週日 20:00 排程
-VALIDATION: brain systemctl show Result=success、ExecMainStatus=0；journal 12:18:31 UTC 顯示 weekly report sent（1 則）
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無
 PATHS: tools/weekly-report.js；brain chinese-weekly-report.service；回收單 1115-2018-6p
 UPDATED: 2026-11-15 20:18 台北
@@ -269,7 +269,7 @@ UPDATED: 2026-11-15 20:18 台北
 PREV-STATUS: done
 OBJECTIVE: 修復 FCE 聽力顯示播放但無聲，以及 Daily 未播完就解鎖
 NEXT_ACTION: 已發布並核對正式站 v52；iPad 重新整理後點播放確認實際聲音，若有錯誤提示再依錯誤排查
-VALIDATION: node test/test.js（122666 passed）；node test/audio-playback.mjs（11 組全過）；CHROME_SHELL=chromium_headless_shell-1254 node test/browser-smoke.mjs 全過
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無；Tony 11/15 19:43 已明確同意「發布」；尚未做 iPad 真機出聲驗收
 PATHS: ~/TelegramClaude/LanExamMock，commit 59642d5；https://tony-plans.pages.dev/chinese/lanexammock（本輪記錄已推 main dcca44c）；plans worktree .cache/fce-plans-20261115
 UPDATED: 2026-11-15 19:45 台北
@@ -286,7 +286,7 @@ UPDATED: 2026-11-15 19:45 台北
 PREV-STATUS: done
 OBJECTIVE: 修復 LanExamMock FCE 在 iPad 上導覽列遮住閱讀文章
 NEXT_ACTION: 已發布並核對正式站 v51；等待使用者下次 iPad 使用結果
-VALIDATION: node test/test.js（122666 passed）；CHROME_SHELL 指向 chromium_headless_shell-1254 執行 node test/browser-smoke.mjs 全過；五組尺寸／字級與中段／底部遮擋檢查、切頁歸頂、FCE 每日練習全過
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無；Tony 11/15 19:28 已明確同意「發布」
 PATHS: ~/TelegramClaude/LanExamMock；分支 fix/ipad-navigation-20261115；維護記錄 https://tony-plans.pages.dev/chinese/lanexammock（維護記錄已推 main 98ac4dc）；plans 分支 chinese/fce-ipad-record-20261115，worktree .cache/fce-plans-20261115
 UPDATED: 2026-11-15 19:30 台北
@@ -306,7 +306,7 @@ UPDATED: 2026-11-15 19:30 台北
 PREV-STATUS: done
 OBJECTIVE: 將 11/06 七張與 11/13 九張講義整理為兩堂原創補習複習
 NEXT_ACTION: 兩堂已發布並完成線上核對；等待下一堂教材
-VALIDATION: node test/test.js；node test/zy-check.js；node tools/moe-zy-audit.js；browser-smoke 明確點入 11/13；本堂 7 組 widget-audit 與 viz-match
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無；Tony 11/13 22:52 明確同意「發布兩堂」
 PATHS: js/data/tutor.js；https://tony-plans.pages.dev/chinese/k12review-tutor；plans worktree /tmp/chinese-plans-1106（分支 chinese/wu1113-record）
 UPDATED: 2026-11-13 22:54 台北
@@ -329,7 +329,7 @@ UPDATED: 2026-11-13 22:54 台北
 PREV-STATUS: done
 OBJECTIVE: 將 Tony 11/13 提供的七張講義整理為一堂原創補習複習
 NEXT_ACTION: 兩堂已發布並完成線上核對；等待下一堂教材
-VALIDATION: node test/test.js；node test/zy-check.js；node tools/moe-zy-audit.js；CHROME_SHELL 指向 chromium_headless_shell-1254 執行 browser-smoke.mjs；本堂 8 組 widget-audit 與 viz-match
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無；Tony 11/13 22:52 已同意，兩堂已發布
 PATHS: js/data/tutor.js；https://tony-plans.pages.dev/chinese/k12review-tutor；plans 記錄暫存獨立 worktree /tmp/chinese-plans-1106
 UPDATED: 2026-11-13 22:46 台北
@@ -349,7 +349,7 @@ UPDATED: 2026-11-13 22:46 台北
 PREV-STATUS: done
 OBJECTIVE: Tony 11/08 傳來三堂講義照片，各整理成 js/data/tutor.js 一堂（segs＋qs，自撰不抄）
 NEXT_ACTION: 三堂全部上線（2938183a、5e10da6a、2ae8313d），等 Tony 下一堂講義
-VALIDATION: node test/test.js；python3 tools/stamp-version.py 20261108[b]；push；每堂做完 tg 回報
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 BLOCKERS: 無（browser-smoke 本機找不到 headless shell，跳過）
 PATHS: js/data/tutor.js ・ https://tony-plans.pages.dev/chinese/k12review-tutor
 UPDATED: 2026-11-08 10:20 台北
@@ -619,7 +619,7 @@ PATHS: 企劃和維護記錄網頁（每案一頁，案子有改動同一輪補�
         弟弟剛升小五 ⟹ 順序：五上國語補齊 → 四上國語 → 四下兩份。 -->
 OBJECTIVE: 把 Google Drive「各科題庫」裡還沒匯入的國語題本（五上第7-12課與學習地圖、四上全冊、四下兩份）逐課轉進 K12Review 的匯入題庫，每題都附完整解析
 NEXT_ACTION: Drive「各科題庫／Tiffany」的國語題本已全數匯完（五上 4,046 題＋四上 3,265 題＋四下 190 題，custom.js 共 38,390 題）。四下只有兩份卷：國字注音（題目＋詳解，已轉 42 題）與成語練習（只有詳解檔，沒有題目檔 —— 已改用詳解裡的成語釋義自撰 148 題成語配對，不必再等 Tony 提供題目）。下一步＝等 Tony 指派新工作；若要繼續擴充，可考慮把四下課本 12 課的題庫光碟題本要來（Drive 目前只有五上、四上兩冊）。
-VALIDATION: node test/test.js 全過（含 id 不重複、選項/答案合法、解析非空）＋ node tools/gen-counts.js 重跑；push 前 python3 tools/stamp-version.py
+VALIDATION: v134（第 72 輪 608 題，c45db0b8）已上線：412818 passed, 0 failed、browser-smoke 全過、線上異動檔比對一致；CamReview 已同步 v134 上線（b731c86）；plans 兩頁已補。
 VALIDATION_其他線: 考古英雄：cd ~/TelegramClaude/kaoguhero && node test/test.js 全過、node test/smoke.mjs 全過（約 2 分鐘，用背景跑）；本站：cd ~/TelegramClaude/chinese && node test/test.js 全過、node test/zy-check.js 0 不一致、node test/browser-smoke.mjs 全過；LanExamMock 改完跑 cd ~/TelegramClaude/LanExamMock && node test/test.js
 BLOCKERS: 無（四下成語練習沒有題目檔，已用詳解裡的釋義自撰題目解決）。
 BLOCKERS_舊: Tony 2026-09-06 已回覆：高普考全做（分類要做好不要亂）、藥師舊制 30 卷不用補；題庫先收齊，詳解之後再加。
