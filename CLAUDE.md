@@ -74,7 +74,7 @@
 - 改到概念卡的 viz 或互動元件，另跑 `node test/viz-match.mjs`：把每張「卡片自己有傳資料」的概念卡畫出來，
   檢查那些字有沒有真的出現在圖上。2026-08-29 Tony 回報「高二地理氣候的圖是生物的細胞層次」——
   就是 levels／cycle 兩個元件無視卡片傳進來的 items／steps，改畫自己內建的內容，一次影響 111 張卡
-- 改到前端行為（測驗流程、手寫題、家長檢視）再跑 `node test/browser-smoke.mjs`：無 npm 依賴，用 CDP 驅動 playwright 快取裡的 chrome-headless-shell 真的點過一遍（找不到 shell 會自動跳過）。⚠️ 2026-12-02 起 brain 升 Ubuntu 26.04，playwright 不再提供 chrome-headless-shell（install 會回 not supported），smoke 會印「找不到…」然後跳過；改用完整版 chromium 包一層 `--headless=new` 的 wrapper：`printf '#!/bin/sh\nexec ~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome --headless=new "$@"\n'` 存成可執行檔，`CHROME_SHELL=<該檔> node test/browser-smoke.mjs`（直接指完整 chrome 不加 --headless 會 ECONNREFUSED 127.0.0.1:9331）。⚠️ 不要用 `node -e "require('tools/weekly-report.js')"` 檢查語法——那支 require 進去就會真的發週報給 Tony，要檢查語法用 `node --check`
+- 改到前端行為（測驗流程、手寫題、家長檢視）再跑 `node test/browser-smoke.mjs`：無 npm 依賴，用 CDP 驅動 playwright 快取裡的 chrome-headless-shell 真的點過一遍（找不到 shell 會自動跳過）。⚠️ 2026-12-02 起 brain 升 Ubuntu 26.04，playwright 不再提供 chrome-headless-shell（install 會回 not supported），smoke 會印「找不到…」然後跳過；改用完整版 chromium 包一層 `--headless=new` 的 wrapper：`printf '#!/bin/sh\nexec ~/.cache/ms-playwright/chromium-*/chrome-linux64/chrome --headless=new "$@"\n'` 存成可執行檔，`CHROME_SHELL=<該檔> node test/browser-smoke.mjs`（直接指完整 chrome 不加 --headless 會 ECONNREFUSED 127.0.0.1:9331）。家長週報要看內容用 `node tools/weekly-report.js --dry-run [--end YYYY-MM-DD]`（只印不發）；不帶 `--dry-run` 會真的發給 Tony
 - 加題直接改 `js/data/*.js`，遵守檔頭既有 schema；id 連號不重複、grade 1-12、繁體台灣用字
 - ⚠️ **新增字形題（chars.js）後必跑 `node tools/fetch-strokes.js` 補筆順資料**，否則手寫練習顯示答案時沒有一筆一劃的動畫（2026-08-13 Tony 回報；test.js 已加守門，缺字會測試失敗）
 - ⚠️ **新增成語／字音／字形題後必須同時寫「解析確認題」**到 `js/data/checks-{idioms,phonics,chars}.js`（`{q, o:[4], a}`，答案只能在該題自己的 deep 解析裡找得到），2026-08-17 起 `test/test.js` 要求 100% 覆蓋，漏寫會測試失敗
@@ -144,6 +144,10 @@ Tony 把兒子當天補習的講義拍照傳到本線，整理成「一堂課一
 - 題庫類別叫 `tutorCustom`（名字以 Custom 結尾 → `isBankCat`／`isImportCat` 自動涵蓋，錯題本與匯入題庫進度分析不必另外改）
 - **家長／老師檢視區**有專屬「📅 補習複習」區塊，列出每堂的日期、題數、精熟度、測過幾次
 - ⛔ **題目一律自撰，不抄講義原題**（版權）；解析要有 ✅ 正解理由＋❌ 錯誤選項說明，`test/test.js` 有守門
+- **加新的一堂一律從最新 main 開 worktree 做**（`git fetch && git worktree add ../chinese-wt-<名> -b chinese/<名> origin/main`），
+  push 到 main 後把 main 併回 workdir 目前的分支。workdir 常停在別的工作分支，直接在那裡加會少掉別批剛上線的課，
+  而家長週報的排程讀的是 workdir 的檔，沒併回來週報就看不到新課（2026-12-07 每晚檢視）
+- 總測驗每答一題就存 `tutorLog[id].cur`，答完當下結算；`first` 是首次成績只寫一次。`best`／`last` 是**答對題數不是百分比**，`ts` 是**日期字串**（毫秒在 `at`）
 - 新增一堂之後跑 `node test/test.js`（資料守門）與 `node test/browser-smoke.mjs`（走完日曆→複習→測驗→精熟度）
 
 ## 2026-08-20 導覽與命名（Tony 五點回報後定案）

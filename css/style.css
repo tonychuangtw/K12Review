@@ -276,6 +276,8 @@ main { max-width: 640px; margin: 0 auto; padding: 1rem; }
   background: none; border: 1px solid var(--border); color: var(--dim);
   border-radius: 8px; padding: 0.35rem 0.7rem; cursor: pointer; font-size: 0.85rem;
 }
+/* 窄螢幕標題長時，「✕ 返回」不要被擠成兩行 */
+.quiz-head .btn-ghost { white-space: nowrap; flex-shrink: 0; margin-right: 0.5rem; }
 .quiz-card {
   background: var(--panel); border: 1px solid var(--border);
   border-radius: 14px; padding: 1.2rem;
@@ -1058,7 +1060,7 @@ body.anim-lock { overflow: hidden; }
 .tutor-bar i { display: block; height: 100%; background: var(--accent, #4a90d9); transition: width .3s; }
 /* 重點標記：2026-09-04 Tony「highlight 太多變得很亂」→ 改成淡底＋細下線，不加粗 */
 .read-hl { background: rgba(255, 224, 130, .38); color: inherit; border-radius: 3px;
-  padding: 0 .1em; box-shadow: inset 0 -2px 0 rgba(240, 180, 0, .45); }
+  padding: 0 .1em; border-bottom: 2px solid rgba(240, 180, 0, .45); }  /* 不用 inset 陰影：換行時會拉出一條橫線 */
 /* 每句前面的小標：讓段落像條列，眼睛好掃 */
 .read-s.has-k { display: block; margin: .35rem 0; }
 .read-k { display: inline-block; min-width: 4.2em; margin-right: .45rem;
