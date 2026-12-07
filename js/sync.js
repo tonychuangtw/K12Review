@@ -148,6 +148,48 @@
   function freezeLocalWrites() { try { window.SYNC_FROZEN = true; } catch (e) {} }
   function unfreezeLocalWrites() { try { window.SYNC_FROZEN = false; } catch (e) {} }
   // 回傳 false = 沒寫成功，這時候不可以動同步時間戳，否則本機停在舊資料卻以為已經更新
+  /* 補習總測驗的首次成績不可被同步蓋掉（2026-12-07）。進度是整包覆蓋，兩台各做過就只剩一邊；
+     這裡只補「首次成績」與「做到一半的作答」：兩邊都有首次成績留較早的那筆，其餘欄位照勝出的那份。
+     winner／other 都是 chinese-review-v1 的 JSON 字串，回傳併好的字串（沒東西要補就原樣回傳）。 */
+  var MAIN_KEY = "chinese-review-v1";
+  function mergeTutor(winner, other) {
+    var w, o;
+    try { w = JSON.parse(winner); o = JSON.parse(other); } catch (e) { return winner; }
+    if (!w || !o || !o.tutorLog) return winner;
+    var L = w.tutorLog || {}, changed = false;
+    Object.keys(o.tutorLog).forEach(function (id) {
+      var a = L[id], b = o.tutorLog[id];
+      if (!b || (!b.first && !b.cur)) return;
+      if (!a) { L[id] = b; changed = true; return; }
+      if (b.first && (!a.first || (b.first.at || 0) < (a.first.at || 0))) {
+        // 勝出的那份有更早、沒留首次資料的舊測驗：不可拿後來的成績冒充首次
+        if (a.first || !a.runs) {
+          a.first = b.first; changed = true;
+          if (!a.runs) {
+            a.runs = b.runs; a.best = b.best; a.last = b.last; a.total = b.total; a.ts = b.ts; a.at = b.at;
+            a.read = a.read || b.read; a.seg = Math.max(a.seg || 0, b.seg || 0);
+            delete a.cur;
+          }
+        }
+      }
+      if (b.cur && !a.runs && !b.runs) {
+        if (!a.cur) { a.cur = b.cur; changed = true; }
+        else {
+          // 兩台各做一半：先開始的那份答案優先，另一份只補它沒答的
+          var bFirst = (b.cur.at || 0) < (a.cur.at || 0);
+          Object.keys(b.cur.a || {}).forEach(function (q) {
+            if (a.cur.o.indexOf(q) < 0) return;
+            if (a.cur.a[q] === undefined || (bFirst && a.cur.a[q] !== b.cur.a[q])) {
+              a.cur.a[q] = b.cur.a[q]; changed = true;
+            }
+          });
+        }
+      }
+    });
+    if (!changed) return winner;
+    w.tutorLog = L;
+    return JSON.stringify(w);
+  }
   function commitPending() {
     var p = pendingBlob; pendingBlob = null;
     if (!p || !p.blob) return true;
@@ -165,7 +207,9 @@
         });
       }
       Object.keys(p.blob).forEach(function (k) {
-        if (k.indexOf(PREFIX) === 0) localStorage.setItem(k, p.blob[k]);
+        if (k.indexOf(PREFIX) !== 0) return;
+        var mine = k === MAIN_KEY ? localStorage.getItem(k) : null;
+        localStorage.setItem(k, mine ? mergeTutor(p.blob[k], mine) : p.blob[k]);
       });
     } catch (e) {
       unfreezeLocalWrites();
@@ -207,6 +251,16 @@
       var ts = res.updatedAt || 0;
       if (sameAsLocal(res.blob)) { setSyncTs(ts); pendingBlob = null; return; }
       if (localHasUnpushed()) {
+        var mineNow = localStorage.getItem(MAIN_KEY);
+        if (mineNow && res.blob[MAIN_KEY]) {
+          var mixed = mergeTutor(mineNow, res.blob[MAIN_KEY]);
+          if (mixed !== mineNow) {
+            try {
+              localStorage.setItem(MAIN_KEY, mixed);
+              if (window.APP_ABSORB_TUTOR) window.APP_ABSORB_TUTOR(JSON.parse(mixed).tutorLog);
+            } catch (e) {}
+          }
+        }
         setSyncTs(ts);
         pendingBlob = null;
         lastPushedHash = null;      // 強制下一輪真的推一次，把本機進度送上去
@@ -609,7 +663,7 @@
   // 測試入口（test/sync-session.js）：同步的「先比對再寫入、寫完立刻重載」是資料會不會不見的關鍵，
   // 但 pull／push 都是模組內部函式，不開個門就測不到。正式頁面不會用到這個物件。
   window.CloudSync._test = {
-    pull: pull, push: push, safeReload: safeReload, syncTs: syncTs,
+    mergeTutor: mergeTutor, pull: pull, push: push, safeReload: safeReload, syncTs: syncTs,
     pending: function () { return pendingBlob; },
   };
 

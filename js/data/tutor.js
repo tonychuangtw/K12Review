@@ -6208,3 +6208,1024 @@ window.APP_TUTOR.push({
     }
   ]
 });
+
+window.APP_TUTOR.push({
+  "id": "wu-20261204",
+  "date": "2026-12-04",
+  "title": "吳敏男國文20261204",
+  "teacher": "吳敏男",
+  "subject": "chinese",
+  "segs": [
+    {
+      "h": "字形｜沿著詞義選字",
+      "s": [
+        "把字放回詞裡：【領域】是範圍，城門才用城。",
+        "指眼前的物件寫「這座」；說明各部分如何相連，寫「結構」。",
+        "「並非易事」指不容易辦到；能踩著往上爬的是梯子。"
+      ],
+      "terms": [
+        {
+          "w": "領域",
+          "d": "活動或研究的範圍"
+        },
+        {
+          "w": "結構",
+          "d": "各部分組合的方式"
+        },
+        {
+          "w": "易事",
+          "d": "容易辦到的事"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "字形｜沿著詞義選字",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "領域",
+            "b": "活動或研究的範圍",
+            "d": "領域：活動或研究的範圍"
+          },
+          {
+            "a": "結構",
+            "b": "各部分組合的方式",
+            "d": "結構：各部分組合的方式"
+          },
+          {
+            "a": "易事",
+            "b": "容易辦到的事",
+            "d": "易事：容易辦到的事"
+          }
+        ]
+      },
+      "q": {
+        "q": "小寧要研究聲音，介紹卡的哪一句用字正確？",
+        "options": [
+          "聲音是她想研究的領城。",
+          "錄音室裡有一張木踢。",
+          "她正在觀察樂器的結構。",
+          "要聽出差異並非異事。"
+        ],
+        "answer": 2,
+        "why": [
+          "範圍用「域」，城指城池。",
+          "用來攀爬的物品叫木梯。",
+          "結構指各部分如何組合。",
+          "表示不容易，應寫「易事」。"
+        ]
+      }
+    },
+    {
+      "h": "新聞用語｜賽前與賽後",
+      "s": [
+        "先看時間點。【黑馬】原先較少受到注意，後來表現突出。",
+        "爆冷門指結果出乎多數人預料；衛冕指原冠軍保住頭銜。",
+        "領軍指帶領隊伍；遺珠指有實力卻沒被選上的人或作品。",
+        "新聞說電影「殺青」，是拍攝告一段落；觀眾能買票觀看才是上映。",
+        "「連環車禍」有多輛車接連碰撞；「黑箱作業」批評處理過程不公開。",
+        "座車指人乘坐的車；掃街拜票是爭取支持，跑票則指投票時偏離原先立場。"
+      ],
+      "terms": [
+        {
+          "w": "黑馬",
+          "d": "原先不受矚目卻表現突出"
+        },
+        {
+          "w": "衛冕",
+          "d": "保住原有冠軍頭銜"
+        },
+        {
+          "w": "遺珠",
+          "d": "有實力卻未入選"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "新聞用語｜賽前與賽後",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "黑馬",
+            "b": "原先不受矚目卻表現突出",
+            "d": "黑馬：原先不受矚目卻表現突出"
+          },
+          {
+            "a": "衛冕",
+            "b": "保住原有冠軍頭銜",
+            "d": "衛冕：保住原有冠軍頭銜"
+          },
+          {
+            "a": "遺珠",
+            "b": "有實力卻未入選",
+            "d": "遺珠：有實力卻未入選"
+          }
+        ]
+      },
+      "q": {
+        "q": "校刊說小竹隊「衛冕成功」。從這句話一定能知道什麼？",
+        "options": [
+          "這隊兩屆都拿冠軍。",
+          "這隊首次出賽。",
+          "這隊原先最不被看好。",
+          "這隊由新隊長領軍。"
+        ],
+        "answer": 0,
+        "why": [
+          "原冠軍再度奪冠才叫衛冕。",
+          "首次參賽沒有前一屆冠軍可守。",
+          "受不受看好是另一件事。",
+          "衛冕看比賽結果，與是否換隊長無關。"
+        ]
+      }
+    },
+    {
+      "h": "人物閱讀｜把關係畫出來",
+      "s": [
+        "德思禮太太和波特太太是姊妹；達力是德思禮夫婦的兒子。",
+        "讀【人物關係】時，把誰是誰的家人和誰在哪裡工作分開記。",
+        "主管負責管理公司；僅憑這個職稱，無法判定公司屬於誰。"
+      ],
+      "terms": [
+        {
+          "w": "姊妹的孩子",
+          "d": "彼此是表親"
+        },
+        {
+          "w": "主管",
+          "d": "負責管理工作"
+        },
+        {
+          "w": "多年沒見",
+          "d": "只說明往來情形"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "人物閱讀｜把關係畫出來",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "姊妹的孩子",
+            "b": "彼此是表親",
+            "d": "姊妹的孩子：彼此是表親"
+          },
+          {
+            "a": "主管",
+            "b": "負責管理工作",
+            "d": "主管：負責管理工作"
+          },
+          {
+            "a": "多年沒見",
+            "b": "只說明往來情形",
+            "d": "多年沒見：只說明往來情形"
+          }
+        ]
+      },
+      "q": {
+        "q": "依下方短文，小芊和小川是什麼關係？",
+        "options": [
+          "姊弟",
+          "表親",
+          "姑姪",
+          "鄰居而已"
+        ],
+        "answer": 1,
+        "why": [
+          "兩人的媽媽是姊妹，孩子不是同一對父母所生。",
+          "媽媽是姊妹，她們的孩子是表親。",
+          "姑姪是不同輩。",
+          "即使少見面，親屬關係仍在。"
+        ]
+      },
+      "passage": [
+        "小芊的媽媽和小川的媽媽是姊妹。小芊跟著在書店當主管的爸爸搬到外地，好幾年沒見過小川。暑假相聚時，他們發現彼此都喜歡畫漫畫，連忙交換了畫冊。"
+      ]
+    },
+    {
+      "h": "事件閱讀｜從警訊找到原因",
+      "s": [
+        "鐵達尼號故事裡，先有浮冰警告，後來船撞上冰山。",
+        "撞擊是船體受損的【直接原因】；過度自信則能解釋為何警訊受忽視。",
+        "讀事件文章時，把警告、決定、後果分開，再找它們如何相連。"
+      ],
+      "terms": [
+        {
+          "w": "警訊",
+          "d": "提醒可能有危險"
+        },
+        {
+          "w": "直接原因",
+          "d": "直接引發結果的事件"
+        },
+        {
+          "w": "過度自信",
+          "d": "太有把握而忽略風險"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "事件閱讀｜從警訊找到原因",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "警訊",
+            "b": "提醒可能有危險",
+            "d": "警訊：提醒可能有危險"
+          },
+          {
+            "a": "直接原因",
+            "b": "直接引發結果的事件",
+            "d": "直接原因：直接引發結果的事件"
+          },
+          {
+            "a": "過度自信",
+            "b": "太有把握而忽略風險",
+            "d": "過度自信：太有把握而忽略風險"
+          }
+        ]
+      },
+      "q": {
+        "q": "下方短文中，哪一句最能解釋小禾為何照原計畫出發？",
+        "options": [
+          "天空開始飄雨。",
+          "隊員帶了一張地圖。",
+          "木橋前拉起了繩子。",
+          "她想著上週走過，今天也一定能走。"
+        ],
+        "answer": 3,
+        "why": [
+          "下雨提示風險，不能解釋她選擇出發。",
+          "帶地圖只是裝備資訊。",
+          "繩子是到了橋邊才看到的。",
+          "她用上週的經驗推斷今天，忽略了新的路況。"
+        ]
+      },
+      "passage": [
+        "出發前，管理員提醒小禾，昨夜的雨讓溪水漲高了。她記得上週才走過這條路，便帶著隊員照常前進。到了木橋邊，他們才看見封路的繩子，只好帶著地圖原路返回。"
+      ]
+    },
+    {
+      "h": "文言帶讀｜朱柏廬〈治家格言〉",
+      "s": [
+        "早起灑掃、睡前檢點門戶，寫的是一天的生活習慣。",
+        "從一餐飯想到種田的人，從一縷線想到織布的人，才能學會【惜物】。",
+        "未雨綢繆和臨渴掘井用相反的行動，提醒人及早準備。"
+      ],
+      "terms": [
+        {
+          "w": "庭除",
+          "d": "庭院與臺階"
+        },
+        {
+          "w": "未雨綢繆",
+          "d": "事情發生前先準備"
+        },
+        {
+          "w": "器具質而潔",
+          "d": "用具樸素、乾淨"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "文言帶讀｜朱柏廬〈治家格言〉",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "庭除",
+            "b": "庭院與臺階",
+            "d": "庭除：庭院與臺階"
+          },
+          {
+            "a": "未雨綢繆",
+            "b": "事情發生前先準備",
+            "d": "未雨綢繆：事情發生前先準備"
+          },
+          {
+            "a": "器具質而潔",
+            "b": "用具樸素、乾淨",
+            "d": "器具質而潔：用具樸素、乾淨"
+          }
+        ]
+      },
+      "q": {
+        "q": "哪一件事最合乎「未雨綢繆」？",
+        "options": [
+          "下雨後才想起雨衣破了。",
+          "旅行前先檢查雨衣有沒有破洞。",
+          "等口渴才開始找水源。",
+          "把還能用的雨衣換成名牌。"
+        ],
+        "answer": 1,
+        "why": [
+          "已經下雨才想起，時間晚了。",
+          "事前檢查，可以及早修補。",
+          "這對應的是臨渴掘井。",
+          "換名牌沒有針對風險預作準備。"
+        ]
+      },
+      "orig": [
+        {
+          "c": "黎明即起，灑掃庭除。",
+          "v": "天一亮就起身，把庭院和臺階打掃乾淨。",
+          "n": "庭除：庭院和臺階。"
+        },
+        {
+          "c": "既昏便息，關鎖門戶，必親自檢點。",
+          "v": "天黑就休息，門窗是否關好要親自查看。",
+          "n": "既昏：天已黑。"
+        },
+        {
+          "c": "一粥一飯，當思來處不易；半絲半縷，恆念物力維艱。",
+          "v": "吃每一餐、用每一點布料，都該想到取得它們的辛勞。",
+          "n": "縷：線。維艱：十分艱難。"
+        },
+        {
+          "c": "宜未雨而綢繆，毋臨渴而掘井。",
+          "v": "應該事先準備，別等到渴了才挖井。",
+          "n": "毋：不要。綢繆：在這裡指預先準備。"
+        },
+        {
+          "c": "自奉必須儉約，宴客切勿留連。",
+          "v": "自己的生活要節儉，宴飲待客也別拖得太久。",
+          "n": "自奉：供給自己生活所需。"
+        },
+        {
+          "c": "器具質而潔，瓦缶勝金玉；飲食約而精，園蔬愈珍饈。",
+          "v": "器具樸素乾淨、飲食簡單精心，就算是陶器和園菜也很可貴。",
+          "n": "缶：陶器。珍饈：珍貴美味的食物。"
+        }
+      ]
+    },
+    {
+      "h": "狀聲詞｜讓聲音帶出動作",
+      "s": [
+        "【狀聲詞】讓讀者像在現場聽見聲音。",
+        "門鈴叮咚、風呼呼吹、肚子咕嚕叫，各有不同的聲音來源。",
+        "寫完聲音，再寫誰聽見了、做了什麼，句子就有畫面。"
+      ],
+      "terms": [
+        {
+          "w": "叮咚",
+          "d": "門鈴響起"
+        },
+        {
+          "w": "呼呼",
+          "d": "風吹過窗縫"
+        },
+        {
+          "w": "咕嚕",
+          "d": "肚子發出聲音"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "狀聲詞｜讓聲音帶出動作",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "叮咚",
+            "b": "門鈴響起",
+            "d": "叮咚：門鈴響起"
+          },
+          {
+            "a": "呼呼",
+            "b": "風吹過窗縫",
+            "d": "呼呼：風吹過窗縫"
+          },
+          {
+            "a": "咕嚕",
+            "b": "肚子發出聲音",
+            "d": "咕嚕：肚子發出聲音"
+          }
+        ]
+      },
+      "q": {
+        "q": "「叮咚！」後面接哪句，讀者最容易知道聲音從哪裡來？",
+        "options": [
+          "我想起昨天的事情。",
+          "天空忽然變暗。",
+          "妹妹聽見門鈴，跑去開門。",
+          "爸爸低頭找鑰匙，什麼也沒聽見。"
+        ],
+        "answer": 2,
+        "why": [
+          "回想昨天沒有說明眼前的聲音。",
+          "天色變暗沒有交代聲源。",
+          "門鈴是聲源，跑去開門是人物反應。",
+          "找鑰匙沒有點明響聲從哪裡來。"
+        ]
+      }
+    },
+    {
+      "h": "短文寫作｜把夢想寫成行動",
+      "s": [
+        "〈夢想〉約一百字。寫出想做的事、遇到的困難和一次【具體行動】。",
+        "用上踏實、虛幻、追求、挫折、實現五詞，依題意用括號標出。",
+        "寫好後圈出行動句：讀者能看見你做了什麼嗎？"
+      ],
+      "terms": [
+        {
+          "w": "挫折",
+          "d": "努力時遇到的不順利"
+        },
+        {
+          "w": "踏實",
+          "d": "認真而實在"
+        },
+        {
+          "w": "實現",
+          "d": "讓想法成為事實"
+        }
+      ],
+      "viz": {
+        "type": "matchpair",
+        "title": "短文寫作｜把夢想寫成行動",
+        "left": "線索",
+        "right": "說明",
+        "pairs": [
+          {
+            "a": "挫折",
+            "b": "努力時遇到的不順利",
+            "d": "挫折：努力時遇到的不順利"
+          },
+          {
+            "a": "踏實",
+            "b": "認真而實在",
+            "d": "踏實：認真而實在"
+          },
+          {
+            "a": "實現",
+            "b": "讓想法成為事實",
+            "d": "實現：讓想法成為事實"
+          }
+        ]
+      },
+      "q": {
+        "q": "小珊想把布偶縫好送給妹妹。哪句最能寫出她如何面對挫折？",
+        "options": [
+          "我拆掉歪斜的線，在舊布上重練三次。",
+          "夢想是很美的事。",
+          "我很想很想把它做好。",
+          "只要時間久了，布偶就會完成。"
+        ],
+        "answer": 0,
+        "why": [
+          "拆線、練習的動作都看得見。",
+          "這是一般感想，缺少個人行動。",
+          "重複心願沒有說明做法。",
+          "等待不能代替練習。"
+        ]
+      },
+      "passage": [
+        "我想親手縫一隻布偶送給妹妹。第一次拿針，兩隻耳朵一高一低，這個（挫折）讓我差點放棄。若只想像她拆禮物的笑容，布偶還是（虛幻）的。我拆下耳朵，每天（踏實）地練一小段針法。原來（追求）夢想，可以從縫好一針開始。等我把布偶放進她手裡，心願就（實現）了。"
+      ]
+    }
+  ],
+  "qs": [
+    {
+      "id": "tw120401",
+      "q": "閱讀讓我認識不同領□的知識（ㄩˋ）",
+      "options": [
+        "城",
+        "域",
+        "惑",
+        "或"
+      ],
+      "answer": 1,
+      "exp": "✅ 領域指學習或活動的範圍。\n❌ 城是城池，惑是疑惑，或表示選擇。",
+      "t": "write",
+      "ch": "域",
+      "zhuyin": "ㄩˋ",
+      "pinyin": "yù",
+      "hint": "閱讀讓我認識不同領域的知識"
+    },
+    {
+      "id": "tw120402",
+      "q": "請把「請把著張車票收好」中的錯字改正",
+      "options": [
+        "遮",
+        "蔗",
+        "這",
+        "者"
+      ],
+      "answer": 2,
+      "exp": "✅ 指眼前的車票，寫這張。\n❌ 遮是遮住，蔗見於甘蔗，者可以指人。",
+      "t": "write",
+      "ch": "這",
+      "zhuyin": "ㄓㄜˋ",
+      "pinyin": "zhè",
+      "hint": "請把這張車票收好",
+      "wrongChar": "著"
+    },
+    {
+      "id": "tw120403",
+      "q": "拆開紙盒，就能看見它的內部□構（ㄐㄧㄝˊ）",
+      "options": [
+        "結",
+        "潔",
+        "節",
+        "傑"
+      ],
+      "answer": 0,
+      "exp": "✅ 結構指各部分如何組合。\n❌ 潔是乾淨，節見於季節，傑指傑出。",
+      "t": "write",
+      "ch": "結",
+      "zhuyin": "ㄐㄧㄝˊ",
+      "pinyin": "jié",
+      "hint": "拆開紙盒，就能看見它的內部結構"
+    },
+    {
+      "id": "tw120404",
+      "q": "在風中點燃蠟燭並非□事（ㄧˋ）",
+      "options": [
+        "意",
+        "義",
+        "異",
+        "易"
+      ],
+      "answer": 3,
+      "exp": "✅ 易事就是容易做的事。\n❌ 意是意思，義是道理，異指不同。",
+      "t": "write",
+      "ch": "易",
+      "zhuyin": "ㄧˋ",
+      "pinyin": "yì",
+      "hint": "在風中點燃蠟燭並非易事"
+    },
+    {
+      "id": "tw120405",
+      "q": "管理員架起木□修理路燈（ㄊㄧ）",
+      "options": [
+        "踢",
+        "梯",
+        "剃",
+        "涕"
+      ],
+      "answer": 1,
+      "exp": "✅ 木梯能讓人踩著往上爬。\n❌ 踢是動作，剃指刮去毛髮，涕可指眼淚。",
+      "t": "write",
+      "ch": "梯",
+      "zhuyin": "ㄊㄧ",
+      "pinyin": "tī",
+      "hint": "管理員架起木梯修理路燈"
+    },
+    {
+      "id": "tw120406",
+      "q": "原本不受注意的小隊一路闖進決賽，記者最適合用哪個詞稱呼它？",
+      "options": [
+        "遺珠",
+        "領軍",
+        "黑馬",
+        "衛冕"
+      ],
+      "answer": 2,
+      "exp": "✅ 黑馬出乎預料地有好表現。\n❌ 遺珠未入選，領軍是帶隊，衛冕須有上一屆冠軍身分。"
+    },
+    {
+      "id": "tw120407",
+      "q": "公認穩贏的冠軍候選人竟在首輪落敗，哪個標題最貼切？",
+      "options": [
+        "首輪爆冷門",
+        "冠軍成功衛冕",
+        "選手領軍出發",
+        "公布入選遺珠"
+      ],
+      "answer": 0,
+      "exp": "✅ 爆冷門描述出人意料的結果。\n❌ 落敗無法衛冕；報導重點不是帶隊或落選名單。"
+    },
+    {
+      "id": "tw120408",
+      "q": "「阿澄在車行當主管」能支持哪項判斷？",
+      "options": [
+        "車行是他創辦的",
+        "他負責管理部分工作",
+        "他只會修車",
+        "車行屬於他的妹妹"
+      ],
+      "answer": 1,
+      "exp": "✅ 主管一詞交代管理職務。\n❌ 創辦人、個人技能與所有權，都不能只靠職稱推知。"
+    },
+    {
+      "id": "tw120409",
+      "q": "依鐵達尼號選文，哪一項最早發生？",
+      "options": [
+        "船體受損",
+        "乘客登上救生艇",
+        "船員看見眼前冰山",
+        "船上收到冰情警告"
+      ],
+      "answer": 3,
+      "exp": "✅ 收到警告在先，後來才發現冰山、碰撞並疏散。\n❌ 船體受損、登艇和看見眼前冰山都在警告之後。"
+    },
+    {
+      "id": "tw120410",
+      "q": "奶奶把剩布做成小袋，最呼應古文的哪一句？",
+      "options": [
+        "既昏便息",
+        "半絲半縷，恆念物力維艱",
+        "關鎖門戶",
+        "灑掃庭除"
+      ],
+      "answer": 1,
+      "exp": "✅ 留下剩布再利用，是珍惜製作布料所花的工夫。\n❌ 其餘三項分別談作息、門戶與清掃。"
+    },
+    {
+      "id": "tw120411",
+      "q": "「臨渴掘井」最接近哪個情境？",
+      "options": [
+        "出門前把水壺裝滿",
+        "入冬前檢查外套",
+        "上臺才發現講稿沒準備",
+        "考試前安排複習"
+      ],
+      "answer": 2,
+      "exp": "✅ 需要用到時才發現準備不足。\n❌ 其餘三項都在需要以前先準備。"
+    },
+    {
+      "id": "tw120412",
+      "q": "「呼！呼！」哪個動作最能讓人知道是人在喘氣？",
+      "options": [
+        "樹梢隨風擺動",
+        "窗簾飄向屋內",
+        "風箏飛得更高",
+        "小祐跑過終點，彎腰喘了好一會兒"
+      ],
+      "answer": 3,
+      "exp": "✅ 跑過終點和彎腰喘氣交代了聲音來源。\n❌ 樹梢、窗簾和風箏的動態都偏向風聲。"
+    },
+    {
+      "id": "tw120413",
+      "q": "想在〈夢想〉結尾呼應開頭「我想當解說員」，哪句最合適？",
+      "options": [
+        "弟弟聽完我的介紹，已經能自己找到北極星了。",
+        "這份作業終於寫完了。",
+        "我還想買一雙球鞋。",
+        "解說員這三個字很好寫。"
+      ],
+      "answer": 0,
+      "exp": "✅ 用聽眾的反應呈現自己練習解說的成果。\n❌ 交作業、買鞋和字的寫法都未交代解說的成果。"
+    },
+    {
+      "id": "tw120414",
+      "q": "短片昨天殺青，導演今天還在剪片。哪句報導最準確？",
+      "options": [
+        "昨天是第一天拍攝",
+        "觀眾昨天已看完全片",
+        "拍攝已完成，影片仍在後製",
+        "片中演員已獲獎"
+      ],
+      "answer": 2,
+      "exp": "✅ 殺青指拍攝工作結束，剪輯屬於後製。\n❌ 開拍是起點，上映和獲獎則是其他事件。"
+    }
+  ]
+});
+
+/* 學校英文課本 Unit 3「How can we deal with natural disasters?」（2026-12-06 Tony 拍照傳來）
+   內容與題目自撰，短文與新聞稿皆非課本原文；文法點對應課本 p.23–32。
+   2026-12-06 Tony：「這是國外課本，不要有中文，都用英文」→ 內容、詞彙、題目、解析全英文。 */
+window.APP_TUTOR.push({
+  id: "school-en-20261206",
+  date: "2026-12-06",
+  title: "School English 2026-12-06 (Unit 3 Natural Disasters)",
+  teacher: "School English",
+  kind: "school",
+  unit: "Unit 3",
+  subject: "english",
+  segs: [
+    {
+      h: "📖 Reading｜Hawaii's Busy Volcano",
+      sub: "Read the story first, then the key points",
+      passage: [
+        "Hawaii is a group of islands in the middle of the Pacific Ocean. People from all over the world visit it for its warm weather, sandy beaches and big waves.",
+        "But the islands were made by volcanoes, and one of them is still very busy. Its name is Kīlauea. It is found on Hawaii Island, which people there call “the Big Island.”",
+        "Kīlauea has erupted again and again over the last hundred years. When a big eruption happens, houses are destroyed and roads are covered with hot lava and ash.",
+        "Nobody can stop a volcano. But the ground is watched by scientists with special machines, so families are warned early and can leave before the lava arrives."
+      ],
+      s: [
+        { k: "Where", t: "Kīlauea is on 【Hawaii Island】, called the Big Island." },
+        { k: "Busy", t: "It is one of the most active volcanoes in the world." },
+        { k: "Danger", t: "Eruptions destroy houses and cover roads with lava." },
+        { k: "Safety", t: "Scientists watch it, so people can 【leave early】." }
+      ],
+      terms: [
+        { w: "volcano", d: "a mountain that can send out hot rock and gas (plural: volcanoes)" },
+        { w: "erupt / eruption", d: "to burst out with lava and ash (verb / noun)" },
+        { w: "lava", d: "very hot liquid rock that comes out of a volcano" },
+        { w: "ash", d: "soft grey powder that falls after an eruption" },
+        { w: "active", d: "still able to erupt; an active volcano can erupt again" },
+        { w: "destroy", d: "to damage something so badly that it is gone" }
+      ],
+      viz: { type: "matchpair", title: "Volcano words", left: "Word", right: "Meaning",
+        pairs: [
+          { a: "volcano", b: "a fire mountain", d: "Kīlauea is a volcano." },
+          { a: "erupt", b: "to burst out", d: "The volcano erupts again." },
+          { a: "lava", b: "hot liquid rock", d: "Hot lava covers the road." },
+          { a: "ash", b: "grey dust", d: "Cars are covered with ash." },
+          { a: "destroy", b: "to break completely", d: "Houses are destroyed." }
+        ] },
+      q: {
+        q: "Why can families on Hawaii Island leave their homes safely?",
+        options: ["Scientists watch the volcano and warn them early.", "They can stop the volcano from erupting.", "The lava is too slow to be dangerous.", "Their houses are built on the sea."],
+        answer: 0,
+        why: ["✔ The last paragraph says the ground is watched by scientists, so families are warned early.", "The story says “Nobody can stop a volcano.”", "The story says houses are destroyed and roads are covered with lava, so it is dangerous.", "The story never says the houses are built on the sea."]
+      }
+    },
+    {
+      h: "🧩 Passive Voice｜be + Past Participle",
+      sub: "The present simple passive",
+      s: [
+        { k: "Form", t: "Passive = 【am / is / are + past participle】." },
+        { k: "Use", t: "Use it when the action matters more than who did it." },
+        { k: "e.g.", t: "Rice is grown in Taiwan." },
+        { k: "Plural", t: "Plural subjects take are: Photos 【are taken】 daily." }
+      ],
+      terms: [
+        { w: "passive voice", d: "a sentence where the subject receives the action" },
+        { w: "past participle", d: "the verb form after be in the passive, like used, spoken, made" }
+      ],
+      viz: { type: "sentence", label: "Singular", items: [
+        { t: "Rice", r: "subject" }, { t: "is", r: "be verb" }, { t: "grown", r: "past participle" }, { t: "in Taiwan", r: "place" }],
+        note: "Rice is grown in Taiwan. Rice doesn't grow itself, so we use the passive.",
+        alt: [
+          { label: "Plural", items: [{ t: "Photos", r: "subject" }, { t: "are", r: "be verb" }, { t: "taken", r: "past participle" }, { t: "every day", r: "time" }],
+            note: "Photos are taken every day. Photos is plural, so we use are." },
+          { label: "With by", items: [{ t: "The room", r: "subject" }, { t: "is", r: "be verb" }, { t: "cleaned", r: "past participle" }, { t: "by Amy", r: "who does it" }],
+            note: "The room is cleaned by Amy. Use by to say who does the action." }
+        ] },
+      q: {
+        q: "Fire drills ___ in our school every month.",
+        options: ["is held", "are held", "are hold", "holds"],
+        answer: 1,
+        why: ["Drills is plural, so it can't take is.", "✔ A plural subject takes are, and the past participle of hold is held.", "After be we need the past participle held, not hold.", "Drills are held by people, so we need the passive. Also, drills is plural."]
+      }
+    },
+    {
+      h: "🔁 Active to Passive",
+      sub: "Three steps, and when to keep by",
+      s: [
+        { k: "Step 1", t: "Move the 【object】 to the front as the new subject." },
+        { k: "Step 2", t: "Change the verb to is / are + past participle." },
+        { k: "Step 3", t: "Keep the doer with 【by】 only if it is important." },
+        { k: "Drop", t: "Leave out people, they or someone. No by is needed." },
+        { k: "e.g.", t: "Kids love this game. → This game is loved by kids." }
+      ],
+      viz: { type: "matchpair", title: "Active → Passive", left: "Active", right: "Passive",
+        pairs: [
+          { a: "They sell fruit.", b: "Fruit is sold.", d: "They means anyone, so drop by them." },
+          { a: "We speak Chinese.", b: "Chinese is spoken.", d: "speak → spoken" },
+          { a: "Kids love it.", b: "It is loved by kids.", d: "Who loves it matters, so keep by kids." },
+          { a: "They clean rooms.", b: "Rooms are cleaned.", d: "Rooms is plural, so use are." },
+          { a: "Rain floods roads.", b: "Roads are flooded.", d: "Roads is plural, so use are." }
+        ] },
+      q: {
+        q: "Change “Students use tablets in class.” to the passive. Which is correct?",
+        options: ["Tablets is used in class.", "Tablets are use in class.", "Tablets are used in class.", "Students are used tablets in class."],
+        answer: 2,
+        why: ["Tablets is plural, so it can't take is.", "After are we need the past participle used, not use.", "✔ The object tablets becomes the subject, plural takes are, and use becomes used.", "The tablets are used, not the students. The subject is wrong."]
+      }
+    },
+    {
+      h: "🔤 Learn Your Past Participles",
+      sub: "Regular, irregular, and no change",
+      s: [
+        { k: "Rule", t: "Most verbs add -ed: clean → cleaned, study → 【studied】." },
+        { k: "Irreg.", t: "Many verbs are irregular: speak → spoken, sell → 【sold】." },
+        { k: "Same", t: "Some never change: hit → hit, put → put, cut → cut." },
+        { k: "Watch", t: "are pull ✘ are pulled ✔ — be needs a past participle." }
+      ],
+      viz: { type: "classify", groups: [
+        { label: "Add -ed", items: ["used", "covered", "changed", "pulled", "studied"], note: "Consonant + y: change y to i, then add -ed (study → studied)." },
+        { label: "Irregular", items: ["spoken", "sold", "made", "taught", "held", "found", "built"], note: "No rule. Learn them one by one." },
+        { label: "No change", items: ["hit", "put", "cut", "set"], note: "Base form, past and past participle are the same." }
+      ] },
+      q: {
+        q: "Every year, many trees ___ by strong winds.",
+        options: ["are hit", "are hitted", "is hit", "hits"],
+        answer: 0,
+        why: ["✔ Trees is plural, so use are. Hit never changes, so the past participle is hit.", "Hit is irregular. There is no word “hitted.”", "Trees is plural, so use are, not is.", "The trees are hit by the wind, so we need the passive, not hits."]
+      }
+    },
+    {
+      h: "📖 Reading｜The Girl with Too Many Shoes",
+      sub: "Find too and enough in the story",
+      passage: [
+        "Mia had a closet full of shoes, but every time she passed the shoe store, she wanted one more pair. “These are too pretty to leave here,” she always said.",
+        "One rainy afternoon, Mia saw a boy at the bus stop. He was wearing old sandals with holes in them, and his feet were wet and cold.",
+        "That night, Mia looked at her closet. “I have too many shoes, and that boy doesn’t have enough,” she thought.",
+        "The next weekend, Mia sold half of her shoes at a yard sale. She gave the money to a group that helps families after floods. “Two pairs are enough for me,” she told her surprised dad."
+      ],
+      s: [
+        { k: "Start", t: "Mia had lots of shoes, but she always wanted more." },
+        { k: "Change", t: "On a rainy day, she saw a boy in broken sandals." },
+        { k: "Idea", t: "She thought: I have 【too many】 shoes, and he has too few." },
+        { k: "End", t: "She sold her shoes and gave the money to flood victims." }
+      ],
+      terms: [
+        { w: "closet", d: "a small room or cupboard for clothes and shoes" },
+        { w: "a pair of", d: "two things used together, like shoes or socks" },
+        { w: "yard sale", d: "a sale of old things in front of your house" },
+        { w: "surprised", d: "feeling that something is unexpected" }
+      ],
+      viz: { type: "timeline", events: [
+        { y: "Usually", t: "Wants more", d: "These are too pretty to leave here." },
+        { y: "Rainy day", t: "Sees the boy", d: "His sandals have holes. His feet are wet and cold." },
+        { y: "That night", t: "Thinks again", d: "I have too many shoes; he doesn’t have enough." },
+        { y: "Weekend", t: "Yard sale", d: "She gives the money away: Two pairs are enough for me." }
+      ] },
+      q: {
+        q: "Why did Mia sell her shoes?",
+        options: ["She wanted to help people who didn’t have enough.", "Her shoes were too old to wear.", "Her dad told her to clean her closet.", "She needed money to buy new shoes."],
+        answer: 0,
+        why: ["✔ She saw the boy didn’t have enough, felt she had too many, and gave the money away.", "The story never says her shoes were old. She kept buying new ones.", "Her dad was surprised, so it wasn’t his idea.", "She gave the money to a group that helps flood families, not to buy shoes."]
+      }
+    },
+    {
+      h: "📏 Where Do too and enough Go?",
+      sub: "too + adjective, adjective + enough",
+      s: [
+        { k: "too", t: "too + adjective = 【more than you want】." },
+        { k: "Ex.", t: "It’s too hot to play outside." },
+        { k: "enough", t: "adjective + enough = 【as much as you need】." },
+        { k: "Ex.", t: "He is tall enough to reach the shelf." },
+        { k: "+ to", t: "Both often take to + verb: too heavy to carry." }
+      ],
+      viz: { type: "sentence", label: "too + adj.", items: [
+        { t: "The box", r: "subject" }, { t: "is", r: "be verb" }, { t: "too heavy", r: "too + adjective" }, { t: "to carry", r: "to + verb" }],
+        note: "The box is too heavy to carry. It is so heavy that we can’t carry it.",
+        alt: [
+          { label: "adj. + enough", items: [{ t: "She", r: "subject" }, { t: "is", r: "be verb" }, { t: "old enough", r: "adjective + enough" }, { t: "to drive", r: "to + verb" }],
+            note: "She is old enough to drive. Her age is OK for driving." },
+          { label: "enough + noun", items: [{ t: "We", r: "subject" }, { t: "have", r: "verb" }, { t: "enough time", r: "enough + noun" }, { t: "to rest", r: "to + verb" }],
+            note: "We have enough time to rest. With nouns, enough goes first." }
+        ] },
+      q: {
+        q: "My little brother can’t ride this roller coaster. He is ___ to ride it.",
+        options: ["tall enough", "enough tall", "too short", "short enough"],
+        answer: 2,
+        why: ["Tall enough means he CAN ride it. That’s the opposite.", "Enough goes after the adjective, so “enough tall” is wrong.", "✔ Too short to ride = so short that he can’t ride it.", "Short enough to ride means being short lets him ride. That doesn’t make sense."]
+      }
+    },
+    {
+      h: "🔢 too much / too many / enough + Noun",
+      sub: "First ask: can you count it?",
+      s: [
+        { k: "Count", t: "Things you can count (books, apps) take 【too many】." },
+        { k: "No -s", t: "Things you can’t count (money, water) take 【too much】." },
+        { k: "enough", t: "enough goes before nouns: enough chairs, enough money." },
+        { k: "Not", t: "not enough = too little: We don’t have enough time." }
+      ],
+      viz: { type: "classify", groups: [
+        { label: "too many (count)", items: ["books", "toys", "apps", "TVs", "people"], note: "Countable nouns usually add -s. People is already plural." },
+        { label: "too much (uncount)", items: ["money", "water", "time", "homework", "space"], note: "No -s, and no a in front." },
+        { label: "Both", items: ["enough books", "enough money"], note: "Enough works with both kinds. Put it before the noun." }
+      ] },
+      q: {
+        q: "There are ___ cars on the road. It’s hard to cross the street.",
+        options: ["too much", "too many", "enough", "too"],
+        answer: 1,
+        why: ["Cars can be counted, so we can’t use too much.", "✔ Cars are countable, and there are so many that crossing is hard: too many.", "Enough cars means the number is OK. That doesn’t match the complaint.", "Too goes before adjectives, not straight before the noun cars."]
+      }
+    },
+    {
+      h: "❝ Using Quotation Marks",
+      sub: "Improve Your Writing: Quotation Marks",
+      s: [
+        { k: "Use", t: "Quotation marks “ ” go around 【the exact words】 said." },
+        { k: "Caps", t: "Start the quote with a capital: Ben said, “Let’s go!”" },
+        { k: "Inside", t: "End marks . ? ! go 【inside】 the quotation marks." },
+        { k: "Before", t: "Speaker first: put a comma after said." },
+        { k: "After", t: "Speaker last: “Let’s go,” said Ben. Use a comma." }
+      ],
+      viz: { type: "classify", groups: [
+        { label: "✔ Correct", items: ["Amy said, “Hi!”", "“Wait,” said Tom.", "Mom asked, “Are you OK?”"], note: "Capitals, commas and end marks are in the right places." },
+        { label: "✘ Wrong", items: ["Amy said “hi!”", "“Wait”, said Tom.", "Mom asked, “Are you OK”?"], note: "Missing comma, no capital, end mark outside the quote." }
+      ] },
+      q: {
+        q: "Which sentence has correct quotation marks, capitals and punctuation?",
+        options: ["Dad said, “dinner is ready.”", "Dad said, “Dinner is ready”.", "Dad said, “Dinner is ready.”", "Dad said “Dinner is ready."],
+        answer: 2,
+        why: ["The first word in the quote, dinner, needs a capital.", "The period must go inside the quotation marks.", "✔ Comma after said, capital D, and the period inside the quote.", "There is no comma after said, and the quote is not closed."]
+      }
+    },
+    {
+      h: "📰 Reading｜How to Write a News Story",
+      sub: "Writing: News Story",
+      passage: [
+        "RIVERTON SCHOOL DAMAGED BY EARTHQUAKE",
+        "A strong earthquake shook the small town of Riverton at 7:30 yesterday morning and badly damaged the town’s only elementary school.",
+        "The quake lasted about forty seconds. Windows were broken and part of the school gym fell down. Luckily, classes had not started yet, and no one was hurt.",
+        "“We practice earthquake drills every month, so our teachers knew exactly what to do,” said Principal Ann Lee. Classes will be held in the town library until the school is repaired."
+      ],
+      s: [
+        { k: "Title", t: "A headline is short and makes people 【want to read】." },
+        { k: "First", t: "The first sentence sums up what, where and when." },
+        { k: "Body", t: "Give facts: true things like the time and the damage." },
+        { k: "Quotes", t: "Put words from interviews in 【quotation marks】." }
+      ],
+      terms: [
+        { w: "headline", d: "the title of a news story" },
+        { w: "summarize", d: "to give only the most important points" },
+        { w: "fact", d: "something that is true and can be checked" },
+        { w: "interview", d: "a meeting where you ask someone questions" },
+        { w: "damage", d: "to break or hurt something; be damaged = get broken" }
+      ],
+      viz: { type: "matchpair", title: "Parts of a news story", left: "Part", right: "In this story",
+        pairs: [
+          { a: "headline", b: "the big title", d: "RIVERTON SCHOOL DAMAGED BY EARTHQUAKE" },
+          { a: "summary", b: "the first sentence", d: "earthquake, Riverton, 7:30 yesterday, school damaged" },
+          { a: "facts", b: "true details", d: "about 40 seconds, broken windows, no one hurt" },
+          { a: "interview", b: "what she said", d: "Principal Ann Lee talks about monthly drills." }
+        ] },
+      q: {
+        q: "Which sentence in the news story comes from an interview?",
+        options: ["A strong earthquake shook the small town of Riverton.", "Windows were broken.", "“We practice earthquake drills every month,” said Principal Ann Lee.", "Classes will be held in the town library."],
+        answer: 2,
+        why: ["This is the summary sentence, not an interview.", "This is a fact written by the reporter.", "✔ It has quotation marks and a speaker (the principal), so it comes from an interview.", "This is news written by the reporter. There are no quotation marks and no speaker."]
+      }
+    },
+    {
+      h: "✉️ Exam Practice｜One Word in Each Gap",
+      sub: "Practice Your Exam Skills: Email Gap Fill",
+      s: [
+        { k: "Read", t: "Read the whole email first to get the 【main idea】." },
+        { k: "Look", t: "Check the words around the gap: Thanks ___ → for." },
+        { k: "Common", t: "Learn: worried about, damaged by, strong enough to." },
+        { k: "Check", t: "Read it again. Does it make sense? Singular or plural?" }
+      ],
+      viz: { type: "matchpair", title: "Fill the gap", left: "Sentence", right: "Word",
+        pairs: [
+          { a: "Thanks ___ your note.", b: "for", d: "Thanks for + noun" },
+          { a: "worried ___ you", b: "about", d: "be worried about someone" },
+          { a: "damaged ___ a storm", b: "by", d: "Passive: by tells what or who did it." },
+          { a: "not big ___ to", b: "enough", d: "adjective + enough + to + verb" },
+          { a: "___ by a flood", b: "affected", d: "be affected by = be changed or hurt by" }
+        ] },
+      q: {
+        q: "I was so worried ___ you when I heard about the storm.",
+        options: ["at", "about", "in", "to"],
+        answer: 1,
+        why: ["We don’t say worried at.", "✔ Be worried about someone = feel bad because they may be in trouble.", "Worried in is not a correct phrase.", "Worried to needs a verb after it, like worried to go, not you."]
+      }
+    }
+  ],
+  qs: [
+    { id: "en120601", q: "Where is Kīlauea?", options: ["On Hawaii Island, in the Pacific Ocean", "In the north of Japan", "On the coast of California", "In the middle of the Atlantic Ocean"], answer: 0,
+      exp: "✅ The story says Kīlauea is found on Hawaii Island, and Hawaii is in the middle of the Pacific Ocean.\n❌ Japan, California and the Atlantic Ocean are not in the story." },
+    { id: "en120602", q: "Which thing does NOT happen when Kīlauea erupts?", options: ["Houses are destroyed.", "Roads are covered with lava.", "Scientists stop the volcano.", "Families leave their homes early."], answer: 2,
+      exp: "✅ The story says “Nobody can stop a volcano.”\n❌ Destroyed houses, covered roads and families leaving early are all in the story." },
+    { id: "en120603", q: "What is “an active volcano”?", options: ["A volcano that is sleeping forever", "A very small volcano", "A mountain under the sea", "A volcano that can still erupt"], answer: 3,
+      exp: "✅ Active means busy. An active volcano can still erupt.\n❌ A volcano that will never erupt again is extinct. Size and the sea have nothing to do with active." },
+    { id: "en120604", q: "English ___ in many countries.", options: ["speak", "is spoken", "are spoken", "is speak"], answer: 1,
+      exp: "✅ English is spoken by people, so use the passive. English is singular → is, and speak → spoken.\n❌ Speak is active. Are is for plural subjects. After is we need spoken, not speak." },
+    { id: "en120605", q: "These cakes ___ by my grandma every Sunday.", options: ["is made", "make", "are make", "are made"], answer: 3,
+      exp: "✅ Cakes is plural → are, and make → made.\n❌ Is is for singular subjects. Cakes can’t make anything, so make is wrong. After are we need the past participle." },
+    { id: "en120606", q: "Which is the passive form of “They sell hot dogs at the park.”?", options: ["Hot dogs is sold at the park.", "Hot dogs are sell at the park.", "Hot dogs are sold at the park.", "They are sold hot dogs at the park."], answer: 2,
+      exp: "✅ Move hot dogs to the front, plural → are, sell → sold. They means anyone, so drop it.\n❌ Plural can’t take is. After are we need sold, not sell. The hot dogs are sold, not they." },
+    { id: "en120607", q: "Which is the passive form of “Scientists watch the volcano.”?", options: ["The volcano watches scientists.", "The volcano is watched by scientists.", "Scientists are watched by the volcano.", "The volcano are watched by scientists."], answer: 1,
+      exp: "✅ The volcano is watched: singular → is + watched, then by scientists.\n❌ The first one means the volcano is watching. The third one swaps who watches whom. Volcano is singular, so not are." },
+    { id: "en120608", q: "Which verb and past participle pair is WRONG?", options: ["speak → spoken", "teach → taught", "hit → hitted", "build → built"], answer: 2,
+      exp: "✅ Hit never changes. Its past participle is hit. There is no word “hitted.”\n❌ Spoken, taught and built are all correct irregular past participles." },
+    { id: "en120609", q: "The Lantern Festival ___ every year in our town.", options: ["holds", "is held", "are held", "is hold"], answer: 1,
+      exp: "✅ A festival is held by people. Festival is singular → is, and hold → held.\n❌ Holds is active. Are is for plural subjects. After is we need held, not hold." },
+    { id: "en120610", q: "Most of the Earth’s surface ___ by water.", options: ["is cover", "covers", "are covered", "is covered"], answer: 3,
+      exp: "✅ The surface is covered by water. Surface is singular → is, and cover → covered.\n❌ After is we can’t use cover. Covers is active. Surface is singular, so not are." },
+    { id: "en120611", q: "What did Mia do with the money from the yard sale?", options: ["She bought new shoes.", "She gave it to a group that helps families after floods.", "She gave it to the boy at the bus stop.", "She kept it for a trip."], answer: 1,
+      exp: "✅ The story says: She gave the money to a group that helps families after floods.\n❌ She didn’t buy more shoes, didn’t give it to the boy, and didn’t save it for a trip." },
+    { id: "en120612", q: "What does Mia mean by “Two pairs are enough for me”?", options: ["Two pairs are all I need.", "I need to buy two more pairs.", "Two pairs are too few.", "I only like two pairs."], answer: 0,
+      exp: "✅ Enough for me = as many as I need.\n❌ She isn’t buying more, and she isn’t saying it’s too few. Enough is about need, not liking." },
+    { id: "en120613", q: "This soup is ___ to eat. Let’s wait a few minutes.", options: ["hot enough", "enough hot", "too hot", "too cold"], answer: 2,
+      exp: "✅ We have to wait, so it is too hot to eat now.\n❌ Hot enough means it’s OK to eat. Enough goes after the adjective. If it were too cold, waiting wouldn’t help." },
+    { id: "en120614", q: "Is the room ___ for twenty people?", options: ["enough big", "too big enough", "big too", "big enough"], answer: 3,
+      exp: "✅ Adjective + enough: big enough.\n❌ Enough can’t go before the adjective. Too and enough don’t go together. Too goes before the adjective." },
+    { id: "en120615", q: "I can’t buy the bike because I don’t have ___.", options: ["enough money", "money too", "too money", "too many money"], answer: 0,
+      exp: "✅ Enough goes before the noun: enough money.\n❌ Too can’t go straight before a noun. Money can’t be counted, so too many is wrong." },
+    { id: "en120616", q: "There are ___ people in the elevator. Let’s wait for the next one.", options: ["too much", "too many", "enough", "too"], answer: 1,
+      exp: "✅ People is countable and plural. The elevator is too full: too many people.\n❌ Too much is for things you can’t count. Enough people means the number is OK. Too can’t go straight before a noun." },
+    { id: "en120617", q: "I drank ___ cola. Now I can’t sleep.", options: ["too many", "enough of", "too", "too much"], answer: 3,
+      exp: "✅ Cola can’t be counted, so we say too much cola.\n❌ Too many is for countable nouns. Enough of needs the or my after it. Too can’t go straight before a noun." },
+    { id: "en120618", q: "Which noun goes with “too many”?", options: ["money", "water", "homework", "apps"], answer: 3,
+      exp: "✅ You can count apps one by one, so use too many.\n❌ Money, water and homework can’t be counted. They take too much." },
+    { id: "en120619", q: "Which sentence uses quotation marks correctly?", options: ["Kim said, “where is my bag?”", "Kim said, “Where is my bag”?", "Kim said, “Where is my bag?”", "Kim said “Where is my bag?"], answer: 2,
+      exp: "✅ Comma after said, capital W, and the question mark inside the quote.\n❌ Where needs a capital. The question mark is outside the quote. The last one has no comma and the quote isn’t closed." },
+    { id: "en120620", q: "Which sentence is correct?", options: ["“I’m home.” said Dad.", "“I’m home,” said Dad.", "“I’m home”, said Dad.", "“i’m home,” said Dad."], answer: 1,
+      exp: "✅ When the speaker comes last, the quote ends with a comma inside the quotation marks.\n❌ The period should be a comma. The comma must be inside the quote. I’m needs a capital I." },
+    { id: "en120621", q: "A good news headline should ___.", options: ["be short and make people want to read the story", "tell every detail of the story", "come at the end of the story", "always be a question"], answer: 0,
+      exp: "✅ A headline is short, clear and makes people want to read on.\n❌ Details go in the body. The headline goes at the top. It doesn’t have to be a question." },
+    { id: "en120622", q: "The first sentence of a news story should ___.", options: ["tell a joke", "list the names of everyone in town", "summarize what happened, where and when", "ask the reader a question"], answer: 2,
+      exp: "✅ The first sentence sums up what happened, where and when.\n❌ News stories don’t start with a joke, a long list of names, or a question for the reader." },
+    { id: "en120623", q: "Which sentence about the Riverton earthquake is a fact?", options: ["The quake lasted about forty seconds.", "It was the scariest day ever.", "The school gym was ugly anyway.", "Earthquakes are the worst thing in the world."], answer: 0,
+      exp: "✅ How long the quake lasted can be checked, so it is a fact.\n❌ “Scariest day ever,” “ugly anyway” and “the worst thing in the world” are opinions." },
+    { id: "en120624", q: "Thanks ___ your message! I was happy to hear from you.", options: ["to", "with", "of", "for"], answer: 3,
+      exp: "✅ Thanks for + noun is a fixed phrase.\n❌ Thanks to means “because of,” which doesn’t fit here. We don’t say thanks with or thanks of." },
+    { id: "en120625", q: "Many houses were badly damaged ___ the typhoon.", options: ["from", "at", "by", "to"], answer: 2,
+      exp: "✅ In the passive, by tells what caused the damage: damaged by the typhoon.\n❌ We don’t say damaged from, damaged at or damaged to here." },
+    { id: "en120626", q: "The little boat is not strong ___ to sail in a storm.", options: ["too", "much", "many", "enough"], answer: 3,
+      exp: "✅ Adjective + enough + to: not strong enough to sail = it can’t sail safely.\n❌ Too goes before the adjective. Much and many don’t go after an adjective to mean “enough.”" }
+  ]
+});

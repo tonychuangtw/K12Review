@@ -334,5 +334,32 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   ok(/finishSignIn\(resp\.credential, p, true\)/.test(src), '換帳號一定重載，不讓舊 state 留在記憶體');
 }
 
+{
+  // 補習首次成績：進度是整包覆蓋，哪一邊勝出都不能弄丟較早的首次成績（2026-12-07）
+  const S = (tutorLog) => JSON.stringify({ tutorLog });
+  const rec = (pct, at, best) => ({ runs: 1, best, last: best, total: 10, ts: '2026-12-08', first: { pct, total: 10, at } });
+  const key = 'chinese-review-v1';
+  const run = (mine, cloud, unpushed) => {
+    const env = signedInEnv({ unpushed: true, route: () => ({ status: 200, body: { updatedAt: 2000, blob: { [key]: cloud } } }) });
+    env.localStorage.setItem(key, mine);
+    if (!unpushed) env.localStorage.setItem('sync.pushedhash.chinese', blobHashOf({ [key]: mine }));
+    let absorbed = null;
+    env.win.APP_ABSORB_TUTOR = (x) => { absorbed = x; };
+    env.CS._test.pull(() => {});
+    env.CS._test.safeReload();
+    return { log: JSON.parse(env.localStorage.getItem(key)).tutorLog, absorbed };
+  };
+  let r = run(S({ a: rec(60, 100, 6) }), S({ a: rec(100, 200, 10) }), false);
+  ok(r.log.a.first.pct === 60 && r.log.a.best === 10, '套用雲端時，本機較早的首次成績留著，最佳照雲端');
+  r = run(S({ a: rec(100, 200, 10) }), S({ a: rec(60, 100, 6) }), true);
+  ok(r.log.a.first.pct === 60 && r.log.a.best === 10, '以本機為準時，雲端較早的首次成績會補進來');
+  ok(r.absorbed && r.absorbed.a.first.pct === 60, '同時交給 app.js，記憶體裡的舊 state 不會蓋回去');
+  r = run(S({ a: rec(60, 100, 6) }), S({ a: { runs: 3, best: 10, last: 10, total: 10, ts: '2026-11-01' } }), false);
+  ok(!r.log.a.first, '雲端是沒留首次資料的舊紀錄 → 不拿後來的成績冒充首次');
+  const cur = (at, a) => ({ runs: 0, best: 0, total: 0, ts: '', cur: { o: ['q1', 'q2', 'q3'], a, at } });
+  r = run(S({ a: cur(100, { q1: 0 }) }), S({ a: cur(200, { q1: 1, q2: 1 }) }), false);
+  ok(r.log.a.cur.a.q1 === 0 && r.log.a.cur.a.q2 === 1, '兩台各做一半：先開始那台的作答優先，其餘補齊');
+}
+
 console.log(fail ? `\n✗ ${fail} 項失敗` : '\n全部通過');
 process.exit(fail ? 1 : 0);
