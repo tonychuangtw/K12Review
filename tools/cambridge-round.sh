@@ -24,7 +24,7 @@ for L in fce cae cpe; do
     TASK="1. 段落填句 js/levels/$L/banks/reading-gap-w$(next $L reading-gap).js：8 組（格數照該級既有檔），每組用 tools/showgap.js 還原全文讀一遍。
 2. 段落標題配對 js/levels/$L/banks/reading-head-w$(next $L reading-head).js：6 組。
 3. True/False/Not Given js/levels/$L/banks/reading-tfng-w$(next $L reading-tfng).js：6 組。
-4. Use of English Part 1 js/levels/$L/banks/p1-w$(next $L p1).js 與 Part 2 js/levels/$L/banks/p2-w$(next $L p2).js：各 40 題（Part 2 每格只能有一個正解字，把答案填回整句讀一遍）；兩檔 commit 前跑 node tools/showuoe.js <檔>，標「~」的逐筆讀，跟舊題同句型或同笑話就換。"
+4. Use of English Part 1 js/levels/$L/banks/p1-w$(next $L p1).js 與 Part 2 js/levels/$L/banks/p2-w$(next $L p2).js：各 40 題（Part 2 每格只能有一個正解字，把答案填回整句讀一遍）；兩檔 commit 前跑 node tools/showuoe.js <檔>，標「~」的逐筆讀，跟舊題同句型或同笑話就換；Part 2 至少一半的格子考功能詞，工具印 ✗ 就要改到過。"
   else
     TASK="1. 多篇配對 js/levels/$L/banks/reading-match-w$(next $L reading-match).js：4 組。
 2. 聽力 js/levels/$L/banks/listening-w$(next $L listening).js：8 組（獨白、對話各 4 組，格式照該級最新聽力檔）。
