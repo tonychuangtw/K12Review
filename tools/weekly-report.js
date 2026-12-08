@@ -6,6 +6,7 @@
  *
  *   node tools/weekly-report.js              真的發送
  *   node tools/weekly-report.js --dry-run    只印出來，不發送、不讀 bot token
+ *   加 --resend                              這一期已經發完還要整份重發（平常重跑只送沒送出的那幾則）
  *   加 --end 2026-12-06                      指定週報的那個週日（預設：最近一個週日，今天是週日就是今天）
  *
  * 資料來源（2026-12-08 改版，之前只讀 daily／gen，補習複習有練也顯示「未完成」）：
@@ -14,6 +15,8 @@
  *   tutorLog[堂id]  補習及學校複習每一堂的複習進度與測驗成績
  *   wrong[]  錯題本；補習題（t=tutorCustom）另列到期題數與累計最常錯的 3 題
  *   劍橋英檢（同一個資料庫 app=lanexammock，<級別>.tlog[日期][項目]={ms,n,ok}）：每人一行
+ *   ~/.local/state/chinese-weekly-report/（本機，不進 git）：sent-<期別>.json 整份訊息與已送則數、
+ *     due.json 每期每人的到期題數（下一期拿來比「比上週多幾題」）
  *   eduLog 不用：按下「開始」就會更新 ts，不代表有做；做了的題目 tlog 已經有。
  */
 'use strict';
@@ -23,6 +26,7 @@ const os = require('os');
 
 const BACKEND = path.join(os.homedir(), 'TelegramClaude', 'claude-shared', 'projects', 'LanExamMock', 'backend');
 const DB_PATH = path.join(BACKEND, 'progress.db');
+const STATE_DIR = process.env.REPORT_STATE_DIR || path.join(os.homedir(), '.local', 'state', 'chinese-weekly-report');
 const CHAT_ID = process.env.REPORT_CHAT_ID || '711631512';
 
 const DAY = 86400000;
@@ -129,6 +133,7 @@ function lastActive(state) {
   const daily = mergeDaily(state.daily);
   Object.keys(daily).forEach((d) => { if (daily[d].done) see(d); });
   Object.keys(state.gen || {}).forEach((d) => { if ((state.gen[d] || {}).n) see(d); });
+  Object.values(state.tutorLog || {}).forEach((v) => { if (v && v.act) see(dateOf(v.act)); });
   return last;
 }
 
@@ -137,6 +142,21 @@ function lastActive(state) {
  * 所以英檢固定算「上週日到本週六」7 個完整的日子：週日晚上練的不會漏，也不會算兩次。 */
 const ENG_LEVELS = ['ket', 'pet', 'fce', 'cae', 'cpe'];
 const engActs = (day) => Object.values(day || {}).filter((r) => r && ((r.n || 0) > 0 || (r.ms || 0) >= 60000));
+const md = (d) => d.slice(5).replace('-', '/');
+// 最後一次練英檢的日期（只看這一期結束以前）
+function lastEng(eng, win) {
+  let last = '';
+  ENG_LEVELS.forEach((lv) => Object.keys((eng || {})[lv] || {}).forEach((d) => {
+    if (d > last && d <= win.end && engActs(eng[lv][d]).length) last = d;
+  }));
+  return last;
+}
+// 最近有在練、只是這一期沒練：講一聲，免得看起來像沒有這回事
+function engIdleLine(eng, win, idleBefore) {
+  const last = lastEng(eng, win);
+  if (!last || last < idleBefore) return '';
+  return last === win.end ? '🔤 劍橋英檢：今天有練，列進下一份' : `🔤 英檢本週沒練，最後 ${md(last)}`;
+}
 function engLine(eng, win) {
   const days = [win.prevSun].concat(win.days.slice(0, 6));
   const parts = [];
@@ -147,22 +167,38 @@ function engLine(eng, win) {
     parts.push(lv.toUpperCase() + ' ' + [n ? `${n} 題，答對 ${Math.round(100 * ok / n)}%` : '沒有計分的題目', ms ? `約 ${mins(ms)} 分鐘` : ''].filter(Boolean).join('，'));
   });
   if (!parts.length) return '';
-  const md = (d) => d.slice(5).replace('-', '/');
   return `🔤 劍橋英檢（${md(days[0])}～${md(days[6])}）：${parts.join('；')}`;
 }
 
-// 補習錯題：今天到期幾題（國文、英文分開）＋累計最常錯的 3 題。只錯過一次的不算「常錯」。
-function tutorWrongLines(book, tutor, today) {
+const isDue = (w, today) => !w.due || w.due <= today;   // 沒有到期日的一律算到期，全份同一個算法
+// 錯題本：到期幾題、共幾題，到期的分成補習國文／補習英文／其他
+function wrongTotals(state, tutor, today) {
+  const book = (Array.isArray((state || {}).wrong) ? state.wrong : []).filter(Boolean);
+  const subj = {};
+  tutor.forEach((s) => (s.qs || []).forEach((q) => { subj[q.id] = s.subject || 'chinese'; }));
+  const by = {};
+  const due = book.filter((w) => isDue(w, today));
+  due.forEach((w) => {
+    const k = w.t === 'tutorCustom' && subj[w.id];
+    const name = k ? '補習' + (k === 'chinese' ? '國文' : SUBJ[k] || k) : '其他';
+    by[name] = (by[name] || 0) + 1;
+  });
+  const names = Object.keys(by).sort((a, b) => (a === '其他') - (b === '其他'));
+  return { due: due.length, total: book.length, split: names.some((n) => n !== '其他') ? names.map((n) => `${n} ${by[n]}`).join('、') : '' };
+}
+function dueText(t, prev) {
+  const diff = prev ? t.due - prev.due : null;
+  return `錯題本到期 ${t.due} 題` + (t.split ? `（${t.split}）` : '') +
+    (diff == null ? '' : diff ? `，比上週${diff > 0 ? '多' : '少'} ${Math.abs(diff)} 題` : '，和上週一樣') + `；全部 ${t.total} 題`;
+}
+
+// 補習最常錯的 3 題（累計）。只錯過一次的不算「常錯」；之後已經連對 2 次的算學會了，不再列。
+function tutorWrongLines(book, tutor) {
   const at = {};
   tutor.forEach((s) => (s.qs || []).forEach((q) => { at[q.id] = { s, q }; }));
   const list = book.filter((w) => w && w.t === 'tutorCustom' && at[w.id]);
-  if (!list.length) return [];
-  const bySubj = {};
-  const due = list.filter((w) => !w.due || w.due <= today);
-  due.forEach((w) => { const k = at[w.id].s.subject || 'chinese'; bySubj[k] = (bySubj[k] || 0) + 1; });
-  const split = Object.keys(bySubj).map((k) => `${k === 'chinese' ? '國文' : SUBJ[k] || k} ${bySubj[k]}`).join('、');
-  const out = [`  到期錯題 ${due.length} 題${split ? `（${split}）` : ''}`];
-  const top = list.filter((w) => w.n >= 2).sort((a, b) => b.n - a.n || (b.lastWrong || 0) - (a.lastWrong || 0)).slice(0, 3);
+  const out = [];
+  const top = list.filter((w) => w.n >= 2 && (w.ok || 0) < 2).sort((a, b) => b.n - a.n || (b.lastWrong || 0) - (a.lastWrong || 0)).slice(0, 3);
   if (top.length) out.push(`  最常錯的 ${top.length} 題（累計）：`);
   top.forEach((w) => {
     const { s, q } = at[w.id];
@@ -173,17 +209,13 @@ function tutorWrongLines(book, tutor, today) {
   return out;
 }
 
-function reportForUser(state, label, total, opt) {
-  const { win, tutor } = opt;
-  const now = opt.now == null ? win.to : opt.now;
+// 一期的合計與每天做了什麼。本週、上週都走這支，兩邊算法才會一樣。
+function weekTotals(state, win, now) {
   const days = win.days;
   const daily = mergeDaily(state.daily || {});
   const gen = state.gen || {};
   const reviews = state.review || [];   // 總結測驗歷次成績
   const answers = (state.answers || []).filter((a) => a && a.ts >= win.from && a.ts < win.to);
-  const sessOfQ = {};
-  tutor.forEach((s) => (s.qs || []).forEach((q) => { sessOfQ[q.id] = s; }));
-  const catOf = (a) => (a.t === 'tutorCustom' && sessOfQ[a.id] ? sessOfQ[a.id].title : (CAT_NAME[a.t] || a.t));
 
   let practised = 0, dailyDone = 0, sumN = 0, sumOk = 0, sumMs = 0;
   const dayLines = [];
@@ -222,11 +254,34 @@ function reportForUser(state, label, total, opt) {
     if (r && r.done && r.rounds > 1) txt.push(`每日練習重做 ${r.rounds - 1} 輪`);
     dayLines.push(head + txt.join('；'));
   });
+  return { answers, late, practised, dailyDone, sumN, sumOk, sumMs, dayLines };
+}
+
+// 跟上週比：題數與答對率。任一週少於 10 題，答對率會亂跳，不比。
+function compareLine(cur, prev) {
+  if (!cur.sumN && !prev.sumN) return '';
+  const sign = (n) => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n);
+  const pct = (t) => Math.round(100 * t.sumOk / t.sumN);
+  let s = `📈 跟上週比：題數 ${prev.sumN} → ${cur.sumN}（${sign(cur.sumN - prev.sumN)}）`;
+  if (cur.sumN >= 10 && prev.sumN >= 10) s += `，答對率 ${pct(prev)}% → ${pct(cur)}%（${sign(pct(cur) - pct(prev))}）`;
+  return s;
+}
+
+function reportForUser(state, label, total, opt) {
+  const { win, tutor } = opt;
+  const now = opt.now == null ? win.to : opt.now;
+  const days = win.days;
+  const sessOfQ = {};
+  tutor.forEach((s) => (s.qs || []).forEach((q) => { sessOfQ[q.id] = s; }));
+  const catOf = (a) => (a.t === 'tutorCustom' && sessOfQ[a.id] ? sessOfQ[a.id].title : (CAT_NAME[a.t] || a.t));
+  const cur = weekTotals(state, win, now);
+  const { answers, late, practised, dailyDone, sumN, sumOk, sumMs, dayLines } = cur;
+  const compare = compareLine(cur, weekTotals(state, weekWindow(0, win.prevSun), now));
 
   // 補習及學校複習：本週碰過的堂次
   const tl = state.tutorLog || {};
-  // ts 是日期字串（2026-12-06），12/08 起多存毫秒 at；只有日期的當那天中午算
-  const tutorAt = (v) => (v && (v.at || (v.ts && Date.parse(v.ts + 'T12:00:00+08:00')))) || 0;
+  // act＝最後一次讀段落或作答（v148 起）；at／ts 只在測驗交卷時更新。ts 是日期字串，當那天中午算
+  const tutorAt = (v) => (v && (v.act || v.at || (v.ts && Date.parse(v.ts + 'T12:00:00+08:00')))) || 0;
   const tutorLines = Object.keys(tl).filter((id) => { const at = tutorAt(tl[id]); return at >= win.from && at < win.to; })
     .map((id) => {
       const s = tutor.find((x) => x.id === id), v = tl[id];
@@ -235,7 +290,9 @@ function reportForUser(state, label, total, opt) {
       const first = v.first && v.first.total ? `首次 ${v.first.pct}%、` : '';
       const noFirst = first ? '' : '（無首次資料）';
       // best 是答對題數不是百分比
-      const test = !v.runs || !v.total ? '測驗還沒做完' : `測驗 ${first}最佳 ${Math.round(100 * v.best / v.total)}%${noFirst}`;
+      const doing = v.cur && (v.cur.o || []).length ? `做到 ${Object.keys(v.cur.a || {}).length}/${v.cur.o.length} 題` : '';
+      const test = !v.runs || !v.total ? (doing ? '測驗' + doing : v.read ? '還沒測驗' : '測驗還沒開始')
+        : `測驗 ${first}最佳 ${Math.round(100 * v.best / v.total)}%${noFirst}` + (doing ? `，重考${doing}` : '');
       return `  · ${s ? s.title : id}：${read}，${test}`;
     });
 
@@ -252,22 +309,24 @@ function reportForUser(state, label, total, opt) {
   const topWrong = Object.values(byQ).sort((x, y) => y.n - x.n || y.ts - x.ts).slice(0, 5);
   const topCat = Object.entries(byCat).sort((x, y) => y[1] - x[1])[0];
   const book = Array.isArray(state.wrong) ? state.wrong : [];
-  const due = book.filter((w) => w && w.due && w.due <= win.end).length;
 
   const active = practised > 0 || late.length > 0 || tutorLines.length > 0;
   const lines = [];
   if (total > 1) lines.push(`👤 ${label}`);
   // 開頭兩行重點：練幾天、這週該陪看什麼（規則產生，不叫 AI）
-  lines.push(`⭐ 本週練 ${practised}/7 天` +
+  const eng = engLine(opt.eng, win);
+  const engShow = eng || engIdleLine(opt.eng, win, idleDate(win));
+  if (eng && !practised) lines.push(eng);      // K12 沒練、英檢有練：先講有練的
+  lines.push(`⭐ K12 本週練 ${practised}/7 天` +
     (sumN ? `，共 ${sumN} 題，答對 ${Math.round(100 * sumOk / sumN)}%` : '') + (sumMs ? `，約 ${mins(sumMs)} 分鐘` : ''));
   lines.push('⭐ ' + [topCat ? `錯最多：${topCat[0]}（${topCat[1]} 題）` : (active ? '本週沒有答錯紀錄' : ''),
-    `錯題本今天該複習 ${due} 題（共 ${book.length} 題）`].filter(Boolean).join('；'));
-  const eng = engLine(opt.eng, win);
-  if (eng) lines.push(eng);
+    dueText(wrongTotals(state, tutor, win.end), opt.prevDue)].filter(Boolean).join('；'));
+  if (compare) lines.push(compare);
+  if (engShow && !(eng && !practised)) lines.push(engShow);
   if (active) {
     lines.push('', `每日練習完成 ${dailyDone}/7 天。每天做了什麼：`, ...dayLines);
   }
-  const tw = tutorWrongLines(book, tutor, win.end);
+  const tw = tutorWrongLines(book, tutor);
   if (tutorLines.length || tw.length) lines.push('', '補習及學校複習：', ...tutorLines, ...tw);
   if (topWrong.length) {
     lines.push('', `本週答錯的題目（${Object.keys(byQ).length} 題，列 ${topWrong.length} 題）：`);
@@ -301,24 +360,27 @@ function reportForUser(state, label, total, opt) {
   return { text: lines.join('\n'), active: active || !!eng };
 }
 
-// users：[{label, state, eng}] → 整份週報文字（state 空的＝只有英檢站帳號）
+const idleDate = (win) => dateOf(startOf(win.end) - IDLE_DAYS * DAY);
+// opt.prevDue：上一期存下的 {帳號id: {due,total}}，沒有就不比
+// users：[{id, label, state, eng}] → 整份週報文字（state 空的＝只有英檢站帳號）
 function buildReport(users, opt) {
   const { win } = opt;
   if (!users.length) {
     return '📚 K12學霸養成週報\n\n目前還沒有任何雲端同步資料。\n請確認孩子的裝置已用 Google 登入網站（右上角登入鈕），登入後練習紀錄才會同步上來。';
   }
-  const idleBefore = dateOf(startOf(win.end) - IDLE_DAYS * DAY);
+  const idleBefore = idleDate(win);
   const parts = [], idle = [];
   let anyActive = false;
   users.forEach((u) => {
     const last = lastActive(u.state || {});
     if (last < idleBefore) {
-      // K12 很久沒練、但這週有練英檢：只列英檢那一行，不歸到「沒練習」
-      const eng = engLine(u.eng, win);
-      if (eng) { anyActive = true; parts.push(`👤 ${u.label}\n${eng}`); return; }
+      // K12 很久沒練、但 30 天內有練英檢：只列英檢那一行，不歸到「沒練習」
+      const eng = engLine(u.eng, win), line = eng || engIdleLine(u.eng, win, idleBefore);
+      if (line) { anyActive = anyActive || !!eng; parts.push(`👤 ${u.label}\n${line}`); return; }
       if (!u.state) return;
-      idle.push(`${u.label}（${last ? '最後 ' + last.slice(5).replace('-', '/') : '沒有紀錄'}）`); return; }
-    const r = reportForUser(u.state, u.label, users.length, Object.assign({}, opt, { eng: u.eng }));
+      const le = lastEng(u.eng, win), any = le > last ? le : last;   // K12 與英檢取較晚的
+      idle.push(`${u.label}（${any ? '最後 ' + md(any) : '沒有紀錄'}）`); return; }
+    const r = reportForUser(u.state, u.label, users.length, Object.assign({}, opt, { eng: u.eng, prevDue: (opt.prevDue || {})[u.id] }));
     anyActive = anyActive || r.active;
     parts.push(r.text);
   });
@@ -354,10 +416,10 @@ function loadUsers() {
   rows.forEach((row, i) => {
     let state = null;
     try { state = JSON.parse(JSON.parse(row.blob)['chinese-review-v1'] || 'null'); } catch (e) { /* 壞資料跳過 */ }
-    if (state) users.push({ label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id] });
+    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id] });
     if (state) delete engBy[row.user_id];
   });
-  Object.keys(engBy).forEach((id) => users.push({ label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id] }));
+  Object.keys(engBy).forEach((id) => users.push({ id, label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id] }));
   return users;
 }
 
@@ -391,25 +453,64 @@ async function sendChunk(url, text, deps) {
   }
 }
 
+/* 本機紀錄：一期一個 sent-<週日>.json（整份訊息＋已送則數）。送到一半失敗，systemd 10 分鐘後重跑，
+ * 從沒送出的那一則接著送；已經發完的期別再跑一次不會重發（要重發加 --resend）。 */
+function readJson(file, dflt) {
+  let raw;
+  try { raw = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') return dflt; throw e; }
+  return JSON.parse(raw);
+}
+function writeJson(file, obj) {      // 先寫暫存檔再換名，寫到一半當機也不會留下壞檔
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  fs.writeFileSync(file + '.tmp', JSON.stringify(obj), { mode: 0o600 });
+  fs.renameSync(file + '.tmp', file);
+}
+async function deliver(end, make, send, dir, resend) {
+  const file = path.join(dir, `sent-${end}.json`);
+  let job = resend ? null : readJson(file, null);
+  if (!job) { job = Object.assign({ sent: 0 }, make()); writeJson(file, job); }
+  const from = job.sent;
+  while (job.sent < job.texts.length) {
+    await send(job.texts[job.sent]);
+    job.sent++;
+    writeJson(file, job);
+  }
+  // 到期數等整份送成功才記。重跑也走這裡，所以送完、還沒記就中斷的也補得回來
+  const dueFile = path.join(dir, 'due.json');
+  const hist = readJson(dueFile, {});
+  hist[end] = job.due;
+  Object.keys(hist).sort().slice(0, -12).forEach((k) => delete hist[k]);
+  writeJson(dueFile, hist);
+  return job.texts.length - from;
+}
+
 async function main(argv) {
   argv = argv || [];
   const at = argv.indexOf('--end');
-  const end = at >= 0 ? argv[at + 1] : '';
-  if (at >= 0 && !(/^\d{4}-\d{2}-\d{2}$/.test(end || '') && weekday(end) === 0)) throw new Error('--end 要給一個週日，例 2026-12-06');
+  const endArg = at >= 0 ? argv[at + 1] : '';
+  if (at >= 0 && !(/^\d{4}-\d{2}-\d{2}$/.test(endArg || '') && weekday(endArg) === 0)) throw new Error('--end 要給一個週日，例 2026-12-06');
   const now = Date.now();
-  const body = buildReport(loadUsers(), { now, win: weekWindow(now, end), tutor: loadTutor() });
-  // Telegram 單則訊息上限 4096 字元：人一多整份週報就會超過，整份發送失敗
-  // （沒有任何一段送出去，等於整週沒有回報）。切段送，段落界線優先切在空行上。
-  const chunks = splitForTelegram(body, 3900);
-  const texts = chunks.map((c, i) => (chunks.length > 1 ? `（${i + 1}/${chunks.length}）\n${c}` : c));
+  const win = weekWindow(now, endArg);
+  const make = () => {
+    const users = loadUsers(), tutor = loadTutor();
+    const prevDue = readJson(path.join(STATE_DIR, 'due.json'), {})[win.prevSun];
+    const body = buildReport(users, { now, win, tutor, prevDue });
+    // Telegram 單則訊息上限 4096 字元：人一多整份週報就會超過，整份發送失敗
+    // （沒有任何一段送出去，等於整週沒有回報）。切段送，段落界線優先切在空行上。
+    const chunks = splitForTelegram(body, 3900);
+    const due = {};
+    users.forEach((u) => { if (u.state) { const t = wrongTotals(u.state, tutor, win.end); due[u.id] = { due: t.due, total: t.total }; } });
+    return { texts: chunks.map((c, i) => (chunks.length > 1 ? `（${i + 1}/${chunks.length}）\n${c}` : c)), due };
+  };
   if (argv.includes('--dry-run')) {
+    const { texts } = make();
     console.log(texts.join('\n\n=====（下一則）=====\n\n'));
     console.log(`\n[dry-run] ${texts.length} 則，沒有發送`);
     return;
   }
   const url = `https://api.telegram.org/bot${tgToken()}/sendMessage`;
-  for (const t of texts) await sendChunk(url, t);
-  console.log(`weekly report sent（${texts.length} 則）`);
+  const n = await deliver(win.end, make, (t) => sendChunk(url, t), STATE_DIR, argv.includes('--resend'));
+  console.log(n ? `weekly report sent（${n} 則）` : `${win.end} 這一期已經發過，沒有重發`);
 }
 
 function splitForTelegram(text, limit) {
@@ -430,4 +531,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

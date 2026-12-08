@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
 
-const SYNC_JS = path.join(__dirname, '..', 'js', 'sync.js');
+const SYNC_JS = process.env.SYNC_JS || path.join(__dirname, '..', 'js', 'sync.js');
 
 function sessToken(email, ms) {
   const payload = Buffer.from(JSON.stringify({ e: email, s: 'sub-1', x: ms })).toString('base64url');
@@ -344,7 +344,7 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
     env.localStorage.setItem(key, mine);
     if (!unpushed) env.localStorage.setItem('sync.pushedhash.chinese', blobHashOf({ [key]: mine }));
     let absorbed = null;
-    env.win.APP_ABSORB_TUTOR = (x) => { absorbed = x; };
+    env.win.APP_ABSORB = (x) => { absorbed = x.tutorLog; };
     env.CS._test.pull(() => {});
     env.CS._test.safeReload();
     return { log: JSON.parse(env.localStorage.getItem(key)).tutorLog, absorbed };
@@ -359,6 +359,68 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   const cur = (at, a) => ({ runs: 0, best: 0, total: 0, ts: '', cur: { o: ['q1', 'q2', 'q3'], a, at } });
   r = run(S({ a: cur(100, { q1: 0 }) }), S({ a: cur(200, { q1: 1, q2: 1 }) }), false);
   ok(r.log.a.cur.a.q1 === 0 && r.log.a.cur.a.q2 === 1, '兩台各做一半：先開始那台的作答優先，其餘補齊');
+}
+
+{
+  // 兩台都有新進度（2026-12-08 每晚檢視）：以前整包取一邊，另一台的錯題與練習紀錄會不見
+  const key = 'chinese-review-v1', D = '2026-12-08', now = Date.now();
+  const server = { blob: null, updatedAt: 0 };
+  let dropReply = false;
+  const route = (m, u, body) => {
+    if (m === 'GET') return { status: 200, body: JSON.parse(JSON.stringify(server)) };
+    const base = +(/baseUpdatedAt=(\d+)/.exec(u) || [])[1];
+    if (base !== server.updatedAt) return { status: 409, body: JSON.parse(JSON.stringify(server)) };
+    server.blob = JSON.parse(body); server.blob = server.blob.blob || server.blob; server.updatedAt += 10;
+    if (dropReply) { dropReply = false; return { status: 500 }; }
+    return { status: 200, body: { updatedAt: server.updatedAt } };
+  };
+  const device = () => {
+    const e = signedInEnv({ route });
+    e.localStorage.removeItem(key); e.localStorage.removeItem('sync.pushedhash.chinese'); e.localStorage.setItem('chinese-review.sync_ts', '0');
+    e.get = () => JSON.parse(e.localStorage.getItem(key));
+    e.edit = (fn) => { const s = e.get(); fn(s); e.localStorage.setItem(key, JSON.stringify(s)); };
+    // 一輪＝推一次，被擋下會自己併；再推一次把併好的送上去
+    e.sync = () => { e.CS._test.pull((err, newer) => { if (newer) e.CS._test.safeReload(); }); e.CS._test.push(() => {}); e.CS._test.push(() => {}); };
+    return e;
+  };
+  const w = (id, x) => Object.assign({ t: 'tutorCustom', id, n: 1, ok: 0, due: D, added: now - 9e6, lastWrong: now - 9e6 }, x);
+  const start = {
+    wrong: [w('q1'), w('q2'), w('q3')], answers: [{ ts: 1, t: 'x', ok: 1, id: 'q0' }], tutorDue: { chinese: { d: D, n: 2 } },
+    gen: { [D]: { n: 10, ok: 5, cats: { x: { n: 10, ok: 5 } }, refs: [{ t: 'x', id: 'q0' }] } }, stats: { x: { n: 100, ok: 50 } },
+    tlog: { [D]: { chinese: { import: { ms: 1000, n: 10, ok: 5 } } } }, wlog: { [D]: [{ a: 'drill', e: { t: 'x', id: 'q0' }, ok: 1 }] }, daily: {}, theme: 'a',
+  };
+  const A = device(), B = device();
+  A.localStorage.setItem(key, JSON.stringify(start)); A.sync(); B.sync();
+  const play = (e, id, n) => e.edit((s) => {
+    for (let i = 0; i < n; i++) {
+      s.gen[D].n++; s.gen[D].cats.x.n++; s.stats.x.n++; s.tutorDue.chinese.n++; s.tlog[D].chinese.import.n++; s.tlog[D].chinese.import.ms += 100;
+      s.answers.push({ ts: now + id.charCodeAt(0) * 100 + i, t: 'x', ok: 0, id: id + i });
+      s.wlog[D].push({ a: 'drill', e: { t: 'x', id: id + i }, ok: 0 });
+    }
+    s.gen[D].refs.push({ t: 'x', id }); s.wrong.push(w('new' + id, { upd: now })); s.daily[D + '|' + id] = { done: true, total: n };
+  });
+  play(A, 'a', 3); play(B, 'b', 4);
+  A.edit((s) => { Object.assign(s.wrong[0], { ok: 1, due: '2026-12-11', upd: now }); s.wrong.splice(1, 1); s.wrongDel = { 'tutorCustom:q2': now }; });
+  B.edit((s) => { Object.assign(s.wrong[2], { n: 2, lastWrong: now, upd: now }); });
+  A.sync(); B.sync(); A.sync(); B.sync();
+  const a = A.get(), b = B.get(), ids = (s) => s.wrong.map((x) => x.id).sort().join();
+  ok(ids(a) === 'newa,newb,q1,q3' && ids(b) === ids(a), '兩台的新錯題都在，一台刪掉的不會復活（' + ids(a) + '）');
+  const q = (s, id) => s.wrong.find((x) => x.id === id) || {};
+  ok([a, b].every((s) => q(s, 'q1').ok === 1 && q(s, 'q1').due === '2026-12-11' && q(s, 'q3').n === 2), '同一題以最後動過的那台為準');
+  const sum = (s) => [s.gen[D].n, s.gen[D].cats.x.n, s.stats.x.n, s.tutorDue.chinese.n, s.tlog[D].chinese.import.n, s.tlog[D].chinese.import.ms].join();
+  ok(sum(a) === '17,17,107,9,17,1700' && sum(b) === sum(a), '題數與分鐘兩台相加，不少算也不重複（' + sum(a) + '）');
+  ok([a, b].every((s) => s.answers.length === 8 && s.wlog[D].length === 8 && s.gen[D].refs.length === 3 && Object.keys(s.daily).length === 2), '逐題紀錄與每日練習兩台都在');
+  const still = server.updatedAt; A.sync(); B.sync(); A.sync();
+  ok(server.updatedAt === still, '併完就穩定，兩台不會互相一直推');
+
+  // PUT 寫進去了但回應沒收到，這台又繼續做：不可把已上傳的再加一次
+  play(A, 'c', 2); dropReply = true; A.CS._test.push(() => {});
+  play(A, 'd', 1); A.sync(); B.sync();
+  ok(A.get().gen[D].n === 20 && B.get().gen[D].n === 20 && A.get().wlog[D].length === 11, '上傳成功但沒收到回應，題數不會重複加（' + A.get().gen[D].n + '）');
+
+  // 一台清除全部：另一台沒有新進度時照樣被清掉
+  A.localStorage.setItem(key, JSON.stringify({ wrong: [], resetAt: now })); A.sync(); B.sync();
+  ok(B.get().wrong.length === 0 && !B.get().gen, '清除所有紀錄後，別台的舊資料不會併回來');
 }
 
 console.log(fail ? `\n✗ ${fail} 項失敗` : '\n全部通過');

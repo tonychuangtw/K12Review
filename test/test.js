@@ -1044,6 +1044,13 @@ console.log('歷屆學測');
   const due = PURE.pickDue([{ id: 'a', due: '2026-12-08', n: 1 }, { id: 'b', due: '2026-12-09', n: 9 }, { id: 'c', due: '2026-12-01', n: 1 },
     { id: 'd', due: '2026-12-08', n: 3 }], '2026-12-08', 10).map((w) => w.id).join('');
   ok(due === 'cda', '今天先複習：只挑到期的，最早到期、錯最多次的先（' + due + '）');
+  const D0 = new Date('2026-12-08T09:00:00').getTime();
+  const pile = Array.from({ length: 90 }, (_, i) => ({ id: 'o' + i, due: '2026-11-01', n: 3, ok: 1, lastWrong: D0 - 40 * 864e5 }));
+  const fresh = (k) => Array.from({ length: k }, (_, i) => ({ id: 'f' + i, due: '2026-12-08', n: 1, ok: 0, lastWrong: D0 - 864e5 }));
+  const got = (k) => PURE.pickDue(pile.concat(fresh(k)), '2026-12-08', 10).filter((w) => w.id[0] === 'f').length;
+  ok(got(2) === 2 && got(9) === 4, '積了 90 題舊題時，昨天剛錯的也排得進今天 10 題，最多占 4 題');
+  ok([1, 2, 3, 4, 5, 9].map((n) => PURE.okDays('tutorCustom', n)).join() === '3,7,14,30,60,60' && PURE.okDays('idioms', 9) === 14, '補習題答對間隔 3／7／14／30／60 天，其他題照舊最多 14 天');
+  ok(PURE.expByOrder('❌ 第二項錯在…') && PURE.expByOrder('後兩項也不是') && !PURE.expByOrder('其餘三項都只停留在字面'), '解析用位置講選項的題不洗牌');
   const T = window.APP_TUTOR || [];
   ok(Array.isArray(T), '補習複習資料是陣列');
   const sids = new Set(), qids = new Set();
@@ -1365,6 +1372,12 @@ console.log('歷屆學測');
   const missing = [...used].filter(v => !defined.has(v));
   ok(missing.length === 0, 'CSS 變數都有定義（未定義：' + (missing.join('、') || '無') + '）');
 }
+
+// 週報與同步各有自己的測試檔，一起跑，免得改了 app.js 忘記
+['weekly-report.js', 'sync-session.js'].forEach((f) => {
+  const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, f)], { encoding: 'utf8' });
+  ok(r.status === 0, 'test/' + f + ' 全過' + (r.status ? '\n' + (r.stdout + r.stderr).split('\n').filter((l) => /✗|Error/.test(l)).join('\n') : ''));
+});
 
 console.log(failed ? `\n${failed} 項失敗` : '\n全部通過');
 process.exit(failed ? 1 : 0);
