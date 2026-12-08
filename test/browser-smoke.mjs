@@ -2319,5 +2319,24 @@ async (js) => {
     await js(`(window.__errs || []).join(' | ')`));
 });
 
+/* ---------- 24. 已停用的題號：錯題本留著舊紀錄也不出題、不計數（2026-12-09） ---------- */
+console.log('停用題號的舊錯題');
+await session(9367, 9967, { blockWriter: true, seed: `localStorage.setItem('chinese-review-v1', JSON.stringify({
+  phon: 'zhuyin', grade: 10, extra: [], grades: [10], onboarded: true, subject: 'chinese',
+  stats: {}, streak: { last: '', days: 0 }, leitner: {},
+  wrong: ['r305','r309','r543','r579','r085'].map(function (id) { return { t: 'reading', id: id, n: 1, ok: 0, added: Date.now(), due: '2020-01-01' }; }),
+  units: {} }));` },
+async (js) => {
+  await js(`window.NavDebug.go('home')`);
+  await sleep(600);
+  const cnt = await js(`document.getElementById('cnt-wrong').textContent`);
+  check('首頁只算還在的那一題', /^1 題待複習 · 1 題到期/.test(cnt), cnt);
+  await js(`document.querySelector('.card[data-go="wrongbook"]').click()`);
+  await sleep(900);
+  check('錯題本只列還在的那一題', await js(`document.querySelectorAll('#wrongList .wrong-item').length`) === 1);
+  check('舊紀錄沒有被刪掉', await js(`JSON.parse(localStorage.getItem('chinese-review-v1')).wrong.length`) === 5);
+  check('這一段流程沒有未捕捉的 JS 錯誤', (await js(`(window.__errs || []).join(' | ')`)) === '', await js(`(window.__errs || []).join(' | ')`));
+});
+
 console.log(fails.length ? `\n${fails.length} 項失敗：` + fails.join('、') : '\n瀏覽器 smoke test 全部通過');
 process.exit(fails.length ? 1 : 0);

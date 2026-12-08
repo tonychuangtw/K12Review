@@ -12,6 +12,7 @@ for (const f of ['idioms', 'slang', 'phonics', 'chars', 'reading', 'writing', 'c
                  'civics', 'civics-custom']) {
   eval(fs.readFileSync(path.join(root, 'js/data', f + '.js'), 'utf8'));
 }
+eval(fs.readFileSync(path.join(root, 'js/data/subjects.js'), 'utf8'));   // 已停用題號 APP_RETIRED
 eval(fs.readFileSync(path.join(root, 'js/data/edu-kangxuan-chinese-5a.js'), 'utf8'));  // 康軒版單元式練習
 for (const f of ['checks-idioms', 'checks-slang', 'checks-phonics', 'checks-chars', 'checks-custom',
                  'checks-math', 'checks-science', 'checks-english', 'checks-social',
@@ -309,6 +310,19 @@ console.log('總結測驗');
       });
       if (covered < body.length * 0.9) bad.push(r.id + ' 逐句涵蓋不足（有整段漏譯）');
     });
+    // 同一篇古文不要收兩次（2026-12-09：赤壁賦、勸學等六篇各收了兩三次，孩子會重複做到）。
+    // 連續六字的片段，較短那篇有三成以上出現在另一篇就算重複；要換篇就用新題號，舊題號記進 APP_RETIRED。
+    {
+      const grams = wy.map((r) => { const t = String(r.passage).replace(/[^\u3400-\u9fff]/g, ''); const s = new Set(); for (let i = 0; i + 6 <= t.length; i++) s.add(t.slice(i, i + 6)); return s; });
+      const dup = [];
+      for (let i = 0; i < wy.length; i++) for (let j = i + 1; j < wy.length; j++) {
+        let n = 0; grams[i].forEach((g) => { if (grams[j].has(g)) n++; });
+        if (n > 0.3 * Math.min(grams[i].size, grams[j].size)) dup.push(wy[i].id + '×' + wy[j].id + ' ' + wy[j].title);
+      }
+      ok(dup.length === 0, `文言選文沒有重複收錄（重複 ${dup.length}${dup.length ? '：' + dup.join('、') + '；請換一篇' : ''}）`);
+      const reused = Object.keys(window.APP_RETIRED || {}).filter((k) => (D[k.split(':')[0]] || []).some((x) => x.id === k.split(':')[1]));
+      ok(Object.keys(window.APP_RETIRED || {}).length > 0 && reused.length === 0, '已停用的題號沒有再被拿來用' + reused.join('、'));
+    }
     // 語譯與注釋裡不該出現外文字母：人工撰寫時漏過 environ、материал 各一次（2026-09-13）
     withOrig.forEach((r) => {
       (r.orig || []).forEach((o, i) => {

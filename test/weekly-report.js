@@ -73,6 +73,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
     { id: 'b', title: '英文堂', subject: 'english', qs: [{ id: 'e1', q: 'E', options: ['x', 'y'], answer: 0 }] }];
   const wl = R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 2, due: '2026-12-13' }, { t: 'tutorCustom', id: 'q2', n: 4, due: '2026-12-20' },
     { t: 'tutorCustom', id: 'e1', n: 1, due: '2026-12-01' }, { t: 'tutorCustom', id: '已刪的題', n: 9, due: '2026-12-01' }, { t: 'idioms', id: 'q1', n: 9, due: '2026-12-01' }], tu).join('\n');
+  ok(R.wrongTotals({ wrong: [{ t: 'reading', id: 'r305' }, { t: 'reading', id: 'r085' }] }, [], '2026-12-13').total === 1, '已停用的題號不算進錯題本');
   const wt = R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }, { t: 'tutorCustom', id: 'e1' }, { t: 'idioms', id: 'q1', due: '2026-12-01' }, { t: 'idioms', id: 'q9', due: '2026-12-14' }] }, tu, '2026-12-13');
   ok(wt.due === 3 && wt.total === 4 && wt.split === '補習國文 1、補習英文 1、其他 1', '到期只有一個數，沒有到期日的算到期（' + wt.split + '）');
   ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');

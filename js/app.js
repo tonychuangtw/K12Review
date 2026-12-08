@@ -1070,6 +1070,7 @@
     return it.term || (it.word ? it.word : it.answer || it.title || id);
   }
 
+  function isRetired(r) { return !!(W.APP_RETIRED || {})[r.t + ':' + r.id]; }   // 題目已換掉，舊紀錄略過
   function findItem(type, id) {
     return (DATA[type] || []).find(function (it) { return it.id === id; });
   }
@@ -1741,11 +1742,12 @@
     if (dCard) dCard.classList.toggle('daily-done', !!(rec && rec.done));
     var due = dueCards().length;
     $('cnt-flash').textContent = due ? due + ' 張到期' : '間隔複習';
-    $('cnt-wrong').textContent = state.wrong.length + ' 題待複習';
+    var liveWrong = state.wrong.filter(function (w) { return !isRetired(w); });
+    $('cnt-wrong').textContent = liveWrong.length + ' 題待複習';
     var ds = dailyStreak(subjMap(state.daily || {}), today());
     $('cnt-streak').textContent = ds ? '每日練習連續 ' + ds + ' 天' : '開始累積吧';
-    var dueN = state.wrong.filter(function (w) { return (w.due || '') <= today(); }).length;
-    if (dueN) $('cnt-wrong').textContent = state.wrong.length + ' 題待複習 · ' + dueN + ' 題到期';
+    var dueN = liveWrong.filter(function (w) { return (w.due || '') <= today(); }).length;
+    if (dueN) $('cnt-wrong').textContent = liveWrong.length + ' 題待複習 · ' + dueN + ' 題到期';
     $('cnt-writing').textContent = '每日一句 · 仿寫';
     var rvLast = (state.review || [])[(state.review || []).length - 1];
     $('cnt-review').textContent = rvLast ? '上次 ' + rvLast.score + ' 分 · 挑日期或只考錯題本'
@@ -3579,7 +3581,7 @@
   function refIsCur(r) {
     // 康軒版的錯題歸康軒版自己的錯題本（wb.scope='edu'），不可以混進課綱自編版
     // ——版本分層的前提就是「課綱自編版的行為一行都不動」（2026-09-13 codex／gemini review 抓到）
-    if (r.t === 'eduKx') return false;
+    if (r.t === 'eduKx' || isRetired(r)) return false;
     if (isChinese()) return SUBJECT_CATS.indexOf(r.t) < 0 && !/Custom$/.test(r.t || '');
     return r.t === curSubj() || r.t === bankCat();
   }

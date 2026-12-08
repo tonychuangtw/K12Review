@@ -170,10 +170,16 @@ function engLine(eng, win) {
   return `🔤 劍橋英檢（${md(days[0])}～${md(days[6])}）：${parts.join('；')}`;
 }
 
+// 已停用的題號（題目換掉了）不算進錯題本
+const RETIRED = (() => {
+  const w = {};
+  try { new Function('window', fs.readFileSync(path.join(__dirname, '..', 'js', 'data', 'subjects.js'), 'utf8'))(w); } catch (e) { console.error('subjects.js 讀不到：' + e.message); }
+  return w.APP_RETIRED || {};
+})();
 const isDue = (w, today) => !w.due || w.due <= today;   // 沒有到期日的一律算到期，全份同一個算法
 // 錯題本：到期幾題、共幾題，到期的分成補習國文／補習英文／其他
 function wrongTotals(state, tutor, today) {
-  const book = (Array.isArray((state || {}).wrong) ? state.wrong : []).filter(Boolean);
+  const book = (Array.isArray((state || {}).wrong) ? state.wrong : []).filter((w) => w && !RETIRED[w.t + ':' + w.id]);
   const subj = {};
   tutor.forEach((s) => (s.qs || []).forEach((q) => { subj[q.id] = s.subject || 'chinese'; }));
   const by = {};
