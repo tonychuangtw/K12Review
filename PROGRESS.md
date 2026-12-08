@@ -4,9 +4,9 @@ NEXT_ACTION: 暫停擴題，等 Tony 說繼續。他說繼續才跑 `tools/cambr
 VALIDATION: v149（第 87 輪 348 題，fc59d23b）已上線，線上異動檔比對一致：449908 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v149（d7e26c9），線上一致；plans 兩頁已補。
 BLOCKERS: 等 Tony 說繼續擴題（自 12/07；TG 3760「這段寫完就先暫停了」）。
 PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-08 10:00 台北（擴題仍暫停；週報新版等 Tony 看預覽）
+UPDATED: 2026-12-08 11:44 台北（擴題仍暫停；週報新版已換上）
 
-12/08 Tony 回「1B 2A 3A 4B 5A」（TG 3774）：CamReview 暫停、不逐輪同步題庫；「今天先複習 10 題」已上線（K12Review v147，2333fc96）；段考跨堂總複習不做；週報加補習兩項與英檢，預覽版在分支 chinese/weekly-preview（worktree ~/TelegramClaude/chinese-wt-due10），等 Tony 看過預覽。他說可以 → 併進 main、push、再把 main 併回 workdir 分支（timer 讀 workdir），刪 worktree 與分支，改案子頁待確認。⛔ 他沒說可以之前不併進 main 或 workdir；12/13 20:00 沒回就照舊版發。
+12/08 Tony 回「1B 2A 3A 4B 5A」（TG 3774）：CamReview 暫停、不逐輪同步題庫；「今天先複習 10 題」已上線（K12Review v147，2333fc96）；段考跨堂總複習不做；週報加補習兩項與英檢，Tony 看過預覽同意（TG 3779），已併進 main 與 workdir，12/13 20:00 第一次正式發送。五件全部結束。
 
 v111 第 49 輪已發布：三級多篇配對 120 題、聽力 120 題、閱讀選擇 108 題。CamReview 同步其中 FCE 閱讀 76 題。
 
