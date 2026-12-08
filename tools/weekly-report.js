@@ -12,6 +12,8 @@
  *   tlog[日期][科目][項目]={ms,n,ok}  每天練了什麼、幾題、幾分鐘（所有練習都會寫）
  *   answers[]={ts,t,ok,id,q,chosen,correct}  逐題作答，答錯的有題幹／他選／正解
  *   tutorLog[堂id]  補習及學校複習每一堂的複習進度與測驗成績
+ *   wrong[]  錯題本；補習題（t=tutorCustom）另列到期題數與累計最常錯的 3 題
+ *   劍橋英檢（同一個資料庫 app=lanexammock，<級別>.tlog[日期][項目]={ms,n,ok}）：每人一行
  *   eduLog 不用：按下「開始」就會更新 ts，不代表有做；做了的題目 tlog 已經有。
  */
 'use strict';
@@ -130,6 +132,47 @@ function lastActive(state) {
   return last;
 }
 
+/* ---------- 劍橋英檢 ----------
+ * eng = { fce: {日期: {項目: {ms,n,ok}}}, … }。只有每天的合計、沒有時刻，週報又在週日 20:00 發，
+ * 所以英檢固定算「上週日到本週六」7 個完整的日子：週日晚上練的不會漏，也不會算兩次。 */
+const ENG_LEVELS = ['ket', 'pet', 'fce', 'cae', 'cpe'];
+const engActs = (day) => Object.values(day || {}).filter((r) => r && ((r.n || 0) > 0 || (r.ms || 0) >= 60000));
+function engLine(eng, win) {
+  const days = [win.prevSun].concat(win.days.slice(0, 6));
+  const parts = [];
+  ENG_LEVELS.forEach((lv) => {
+    let n = 0, ok = 0, ms = 0;
+    days.forEach((d) => engActs(((eng || {})[lv] || {})[d]).forEach((r) => { n += r.n || 0; ok += r.ok || 0; ms += r.ms || 0; }));
+    if (!n && !ms) return;
+    parts.push(lv.toUpperCase() + ' ' + [n ? `${n} 題，答對 ${Math.round(100 * ok / n)}%` : '沒有計分的題目', ms ? `約 ${mins(ms)} 分鐘` : ''].filter(Boolean).join('，'));
+  });
+  if (!parts.length) return '';
+  const md = (d) => d.slice(5).replace('-', '/');
+  return `🔤 劍橋英檢（${md(days[0])}～${md(days[6])}）：${parts.join('；')}`;
+}
+
+// 補習錯題：今天到期幾題（國文、英文分開）＋累計最常錯的 3 題。只錯過一次的不算「常錯」。
+function tutorWrongLines(book, tutor, today) {
+  const at = {};
+  tutor.forEach((s) => (s.qs || []).forEach((q) => { at[q.id] = { s, q }; }));
+  const list = book.filter((w) => w && w.t === 'tutorCustom' && at[w.id]);
+  if (!list.length) return [];
+  const bySubj = {};
+  const due = list.filter((w) => !w.due || w.due <= today);
+  due.forEach((w) => { const k = at[w.id].s.subject || 'chinese'; bySubj[k] = (bySubj[k] || 0) + 1; });
+  const split = Object.keys(bySubj).map((k) => `${k === 'chinese' ? '國文' : SUBJ[k] || k} ${bySubj[k]}`).join('、');
+  const out = [`  到期錯題 ${due.length} 題${split ? `（${split}）` : ''}`];
+  const top = list.filter((w) => w.n >= 2).sort((a, b) => b.n - a.n || (b.lastWrong || 0) - (a.lastWrong || 0)).slice(0, 3);
+  if (top.length) out.push(`  最常錯的 ${top.length} 題（累計）：`);
+  top.forEach((w) => {
+    const { s, q } = at[w.id];
+    const ans = q.t === 'write' ? q.ch : (q.options || [])[q.answer];
+    const text = q.t === 'write' ? `手寫 ${q.zhuyin || ''} ${q.hint || ''}` : String(q.q || '').replace(/^【[^】]*】\s*/, '');
+    out.push(`  · [${s.title}] 錯 ${w.n} 次：${short(text, 60)}`, `    正解：${short(ans, 30)}`);
+  });
+  return out;
+}
+
 function reportForUser(state, label, total, opt) {
   const { win, tutor } = opt;
   const now = opt.now == null ? win.to : opt.now;
@@ -219,10 +262,13 @@ function reportForUser(state, label, total, opt) {
     (sumN ? `，共 ${sumN} 題，答對 ${Math.round(100 * sumOk / sumN)}%` : '') + (sumMs ? `，約 ${mins(sumMs)} 分鐘` : ''));
   lines.push('⭐ ' + [topCat ? `錯最多：${topCat[0]}（${topCat[1]} 題）` : (active ? '本週沒有答錯紀錄' : ''),
     `錯題本今天該複習 ${due} 題（共 ${book.length} 題）`].filter(Boolean).join('；'));
+  const eng = engLine(opt.eng, win);
+  if (eng) lines.push(eng);
   if (active) {
     lines.push('', `每日練習完成 ${dailyDone}/7 天。每天做了什麼：`, ...dayLines);
   }
-  if (tutorLines.length) lines.push('', '補習及學校複習：', ...tutorLines);
+  const tw = tutorWrongLines(book, tutor, win.end);
+  if (tutorLines.length || tw.length) lines.push('', '補習及學校複習：', ...tutorLines, ...tw);
   if (topWrong.length) {
     lines.push('', `本週答錯的題目（${Object.keys(byQ).length} 題，列 ${topWrong.length} 題）：`);
     topWrong.forEach(({ n, a }) => {
@@ -252,10 +298,10 @@ function reportForUser(state, label, total, opt) {
     if (statLine) tail.push('累計正確率：' + statLine);
     if (tail.length) lines.push('', ...tail);
   }
-  return { text: lines.join('\n'), active };
+  return { text: lines.join('\n'), active: active || !!eng };
 }
 
-// users：[{label, state}] → 整份週報文字
+// users：[{label, state, eng}] → 整份週報文字（state 空的＝只有英檢站帳號）
 function buildReport(users, opt) {
   const { win } = opt;
   if (!users.length) {
@@ -265,9 +311,14 @@ function buildReport(users, opt) {
   const parts = [], idle = [];
   let anyActive = false;
   users.forEach((u) => {
-    const last = lastActive(u.state);
-    if (last < idleBefore) { idle.push(`${u.label}（${last ? '最後 ' + last.slice(5).replace('-', '/') : '沒有紀錄'}）`); return; }
-    const r = reportForUser(u.state, u.label, users.length, opt);
+    const last = lastActive(u.state || {});
+    if (last < idleBefore) {
+      // K12 很久沒練、但這週有練英檢：只列英檢那一行，不歸到「沒練習」
+      const eng = engLine(u.eng, win);
+      if (eng) { anyActive = true; parts.push(`👤 ${u.label}\n${eng}`); return; }
+      if (!u.state) return;
+      idle.push(`${u.label}（${last ? '最後 ' + last.slice(5).replace('-', '/') : '沒有紀錄'}）`); return; }
+    const r = reportForUser(u.state, u.label, users.length, Object.assign({}, opt, { eng: u.eng }));
     anyActive = anyActive || r.active;
     parts.push(r.text);
   });
@@ -281,6 +332,13 @@ function loadUsers() {
   const Database = require(path.join(BACKEND, 'node_modules', 'better-sqlite3'));
   const db = new Database(DB_PATH, { readonly: true });
   const rows = db.prepare("SELECT user_id, blob FROM progress WHERE app='chinese' AND level='main'").all();
+  const engBy = {};
+  db.prepare("SELECT user_id, level, blob FROM progress WHERE app='lanexammock'").all().forEach((r) => {
+    try {
+      const t = JSON.parse(JSON.parse(r.blob)[r.level + '.tlog'] || 'null');
+      if (t) (engBy[r.user_id] = engBy[r.user_id] || {})[r.level] = t;
+    } catch (e) { /* 壞資料跳過 */ }
+  });
   // user_id(Google sub) → email：優先 users 表（同步時記錄），退而求其次用 grants 的 owner_email
   const emails = {};
   try {
@@ -296,8 +354,10 @@ function loadUsers() {
   rows.forEach((row, i) => {
     let state = null;
     try { state = JSON.parse(JSON.parse(row.blob)['chinese-review-v1'] || 'null'); } catch (e) { /* 壞資料跳過 */ }
-    if (state) users.push({ label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state });
+    if (state) users.push({ label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id] });
+    if (state) delete engBy[row.user_id];
   });
+  Object.keys(engBy).forEach((id) => users.push({ label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id] }));
   return users;
 }
 
@@ -370,4 +430,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

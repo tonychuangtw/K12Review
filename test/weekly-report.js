@@ -50,7 +50,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(/12-08\(二\) 國語匯入題庫／補習複習 3 題對 1・5 分/.test(t), '每天列項目、題數、分鐘');
   ok(/12-06\(日\) 20:00 後補列：2 題對 1/.test(t), '上週日只補 20:00 後的');
   ok(!/已報過的題/.test(t), '上週日 20:00 前的不重複計');
-  ok(/（錯 2 次）題幹一/.test(t) && /他選：甲｜正解：乙/.test(t) && !/錯 9 次/.test(t), '錯題印題幹、他選、正解，次數只算本週');
+  ok(/（錯 2 次）題幹一/.test(t) && /他選：甲｜正解：乙/.test(t) && !/（錯 9 次）/.test(t), '錯題印題幹、他選、正解，次數只算本週');
   ok(/錯最多：國文第一堂（3 題）；錯題本今天該複習 1 題（共 2 題）/.test(t), '重點行：最常錯的堂次與到期錯題');
   ok(/國文第一堂：複習完成，測驗 首次 60%、最佳 80%/.test(t), '列出補習堂次（ts 是日期字串、best 是題數）');
 
@@ -67,6 +67,23 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(/沒練習：B（最後 09\/20）、C（沒有紀錄）/.test(all) && !/👤 B/.test(all), '30 天沒作答的帳號併成末尾一行');
   ok(!/完全沒有任何練習/.test(all), '有人只做補習複習時不說「完全沒有練習」');
   ok(/完全沒有任何練習/.test(R.buildReport([{ label: 'B', state: idle }], opt)), '真的都沒練才提醒');
+
+  // 補習到期錯題、最常錯 3 題
+  const tu = [{ id: 'a', title: '國文堂', qs: [{ id: 'q1', q: '【國文堂】題一', options: ['甲', '乙'], answer: 1 }, { id: 'q2', t: 'write', ch: '鴞', zhuyin: 'ㄒㄧㄠ', hint: '貓頭鷹' }] },
+    { id: 'b', title: '英文堂', subject: 'english', qs: [{ id: 'e1', q: 'E', options: ['x', 'y'], answer: 0 }] }];
+  const wl = R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 2, due: '2026-12-13' }, { t: 'tutorCustom', id: 'q2', n: 4, due: '2026-12-20' },
+    { t: 'tutorCustom', id: 'e1', n: 1, due: '2026-12-01' }, { t: 'tutorCustom', id: '已刪的題', n: 9, due: '2026-12-01' }, { t: 'idioms', id: 'q1', n: 9, due: '2026-12-01' }], tu, '2026-12-13').join('\n');
+  ok(/到期錯題 2 題（國文 1、英文 1）/.test(wl), '到期錯題只算補習的，國文英文分開');
+  ok(/錯 4 次：手寫 ㄒㄧㄠ 貓頭鷹\n    正解：鴞[\s\S]*錯 2 次：題一\n    正解：乙/.test(wl) && !/錯 1 次|錯 9 次/.test(wl), '最常錯依累計次數排，手寫題印國字，只錯一次的不列');
+  ok(!R.tutorWrongLines([], tu, '2026-12-13').length, '沒有補習錯題就不印');
+
+  // 劍橋英檢：上週日到本週六
+  const eng = { fce: { '2026-12-05': { uoe: { ms: 600000, n: 99, ok: 9 } }, '2026-12-06': { uoe: { ms: 600000, n: 30, ok: 15 }, daily: { ms: 900, n: 0, ok: 0 } },
+    '2026-12-12': { uoe: { ms: 300000, n: 10, ok: 5 } }, '2026-12-13': { uoe: { ms: 600000, n: 77, ok: 7 } } }, cpe: { '2026-12-08': { writing: { ms: 1200000, n: 0, ok: 0 } } } };
+  ok(R.engLine(eng, win) === '🔤 劍橋英檢（12/06～12/12）：FCE 40 題，答對 50%，約 15 分鐘；CPE 沒有計分的題目，約 20 分鐘', '英檢算上週日到本週六，寫作只有時間');
+  ok(/12\/13～12\/19）：FCE 77 題/.test(R.engLine(eng, R.weekWindow(0, '2026-12-20'))), '本週日的英檢列進下一份');
+  const only = R.buildReport([{ label: 'B', state: idle, eng }, { label: 'D', state: null, eng }, { label: 'E', state: null, eng: {} }], opt);
+  ok(/👤 B\n🔤/.test(only) && /👤 D\n🔤/.test(only) && !/沒練習|完全沒有|本週練 0|👤 E/.test(only), '只練英檢的人列一行，不當成沒練習');
 
   // 發送重試
   const run = async (plan) => {
