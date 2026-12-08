@@ -621,6 +621,14 @@
     return 'up';
   }
 
+  // 補習「今天先複習」：從到期的錯題挑 n 題，最早到期的先，同一天的錯越多次越前面
+  function pickDue(list, todayStr, n) {
+    return list.filter(function (w) { return (w.due || '') <= todayStr; }).sort(function (a, b) {
+      var x = a.due || '', y = b.due || '';
+      return x < y ? -1 : x > y ? 1 : (b.n || 0) - (a.n || 0);
+    }).slice(0, n);
+  }
+
   function nextDueDays(todayStr, days) {
     var d = new Date(todayStr + 'T00:00:00');
     d.setDate(d.getDate() + days);
@@ -662,7 +670,7 @@
     buildEvidenceQ: buildEvidenceQ,
     rngFromString: rngFromString, seededPick: seededPick, composeDaily: composeDaily,
     composeReview: composeReview,
-    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, buildUnits: buildUnits,
+    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, buildUnits: buildUnits,
     dailyStreak: dailyStreak, customBooks: customBooks, customPool: customPool,
     nextDue: nextDue, gradeLabel: gradeLabel
   };
@@ -2341,7 +2349,7 @@
       round: 1, firstTry: {}, wrongNow: [], startedAt: Date.now(), combo: 0, best: 0,
       snaps: [], view: null // 已出過的題目快照（供「上一題」回顧）
     };
-    if (init) { quiz.i = init.i || 0; quiz.score = init.score || 0; quiz.tutorSess = init.sess; }
+    if (init) { quiz.i = init.i || 0; quiz.score = init.score || 0; quiz.tutorSess = init.sess; quiz.tutorDue = init.due; }
     $('quizResult').classList.add('hidden');
     document.querySelector('#view-quiz .quiz-card').classList.remove('hidden');
     show('quiz');
@@ -2707,6 +2715,7 @@
       logGen(q, e, ok);
       wlogAdd(quizAct(), e, ok, q);
       tutorMark(q.item.id, ok);
+      tutorDueMark();
     }
     if (ok) touchWrongOnCorrect(e.t, q.item.id);
     else {
@@ -3027,6 +3036,7 @@
       if (firstEncounter) logGen(q, e, ok);   // 每日練習與總結測驗不算自主練習
       if (firstEncounter) wlogAdd(quizAct(), e, ok, q);   // 逐題紀錄：那天做過的都能回頭再看
       if (firstEncounter) tutorMark(q.item.id, ok);       // 補習總測驗：每題第一次作答當下就存
+      if (firstEncounter) tutorDueMark();
       if (firstEncounter && quiz.mode === 'drill') {
         state.drillPos = state.drillPos || {};
         state.drillPos[quiz.drillKey] = quiz.drillBase + quiz.i + 1;
@@ -3144,6 +3154,13 @@
       $('quizResult').insertBefore(tline, $('quizAgain'));
       $('quizAgain').textContent = '← 回這堂補習';
     }
+    var tdue = quiz.tutorDue || null;
+    if (tdue) {
+      var dline = document.createElement('div');
+      dline.textContent = '到期錯題還有 ' + tutorDueList(tdue).length + ' 題';
+      $('quizResult').insertBefore(dline, $('quizAgain'));
+      $('quizAgain').textContent = '← 回日曆';
+    }
     if (search) $('quizAgain').textContent = '← 回搜尋結果';
     if (drill) {
       var done = Math.min(quiz.drillBase + quiz.entries.length, quiz.drillTotal);
@@ -3161,6 +3178,7 @@
       if (eduUnitId) { showEduUnits((eduUnitById(eduUnitId) || {}).lesson); return; }
       if (eduTest) { showEduHome(); return; }
       if (tsess) { showTutor(tsess); return; }
+      if (tdue) { showTutorCal(); return; }
       if (search) { show('search'); return; }
       if (mixed) { startMixedRound(); return; }   // 再抽一批混合題（原本會跳到錯題本）
       if (retry) showWrongbook();
@@ -3196,6 +3214,7 @@
       if (quiz && quiz.eduUnit) { showEduUnits((eduUnitById(quiz.eduUnit) || {}).lesson); return; }
       if (quiz && quiz.eduTest) { showEduHome(); return; }
       if (quiz && quiz.tutorSess) { showTutor(quiz.tutorSess); return; }
+      if (quiz && quiz.tutorDue) { showTutorCal(); return; }
       if (importMode) { showCustom(); return; }   // 從匯入題庫進來的，退回匯入題庫
       show('home');
     }
@@ -5786,7 +5805,52 @@
     show('tutorcal');
     renderTutorCal();
   }
+  /* 今天先複習 10 題（2026-12-08 Tony 選 A）：從到期的補習錯題挑，國文、英文分開。
+     答過的題會自動延後到期日，所以中途離開不用另存進度，只記今天這科做了幾題。 */
+  var DUE_N = 10;
+  function tutorWrongs(subj) {
+    return state.wrong.filter(function (w) { return w.t === 'tutorCustom' && TUTOR_SUBJ[w.id] === subj; });
+  }
+  function tutorDueList(subj) { return pickDue(tutorWrongs(subj), today(), Infinity); }
+  function tutorDueN(subj) {
+    var r = (state.tutorDue || {})[subj];
+    return r && r.d === today() ? r.n : 0;
+  }
+  function tutorDueMark() {
+    if (!quiz || !quiz.tutorDue) return;
+    var n = tutorDueN(quiz.tutorDue) + 1;
+    (state.tutorDue = state.tutorDue || {})[quiz.tutorDue] = { d: today(), n: n };
+    save();
+  }
+  function startTutorDue(subj) {
+    var n = tutorDueN(subj);
+    var list = pickDue(tutorWrongs(subj), today(), n < DUE_N ? DUE_N - n : DUE_N);
+    if (!list.length) { renderTutorCal(); return; }
+    tutorQuizPending = subj === 'english' ? 'en' : null;
+    try {
+      beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj });
+    } finally { tutorQuizPending = null; }
+  }
+  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; save(); renderTutorCal(); } };   // 測試用
+  function renderTutorDue() {
+    var box = $('tutorDue');
+    box.innerHTML = '';
+    Object.keys(SUBJ_NAME_SHORT).forEach(function (subj) {
+      var due = tutorDueList(subj).length, n = tutorDueN(subj), name = SUBJ_NAME_SHORT[subj];
+      if (!due && !n) return;
+      var left = Math.min(due, DUE_N - n), b = document.createElement('button');
+      b.className = 'card card-wide';
+      b.dataset.due = subj;
+      b.disabled = !due;
+      b.innerHTML = '<span class="card-icon">' + (left > 0 ? '⏰' : '✅') + '</span><span class="card-title">' +
+        name + '：' + (left <= 0 ? '今天的複習做完了' : n ? '接著複習，還有 ' + left + ' 題' : '今天先複習 ' + left + ' 題') +
+        '</span><span class="card-sub">' + (!due ? '沒有到期的錯題' : '到期錯題 ' + due + ' 題' + (left <= 0 ? '，想多練可以再做 ' + Math.min(due, DUE_N) + ' 題' : '')) + '</span>';
+      b.addEventListener('click', function () { startTutorDue(subj); });
+      box.appendChild(b);
+    });
+  }
   function renderTutorCal() {
+    renderTutorDue();
     var y = tutorMonth.getFullYear(), m = tutorMonth.getMonth();
     $('tutorCalTitle').textContent = y + ' 年 ' + (m + 1) + ' 月';
     var byDate = {};
@@ -5941,7 +6005,7 @@
   function tutorEnView(name) {
     if (name === 'tutor') return tutorIsEn(tutorSess);
     if (name === 'read') return !!(readState && tutorIsEn(readState.tutor));
-    if (name === 'quiz') return tutorIsEn(tutorQuizPending || (quiz && quiz.tutorSess));
+    if (name === 'quiz') return tutorQuizPending === 'en' || tutorIsEn(tutorQuizPending || (quiz && quiz.tutorSess)) || !!(quiz && quiz.tutorDue === 'english');
     return false;
   }
   function startTutorQuiz(id) {

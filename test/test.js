@@ -1041,6 +1041,9 @@ console.log('歷屆學測');
 /* ---------- 補習複習（js/data/tutor.js）---------- */
 {
   console.log('\n【補習複習】');
+  const due = PURE.pickDue([{ id: 'a', due: '2026-12-08', n: 1 }, { id: 'b', due: '2026-12-09', n: 9 }, { id: 'c', due: '2026-12-01', n: 1 },
+    { id: 'd', due: '2026-12-08', n: 3 }], '2026-12-08', 10).map((w) => w.id).join('');
+  ok(due === 'cda', '今天先複習：只挑到期的，最早到期、錯最多次的先（' + due + '）');
   const T = window.APP_TUTOR || [];
   ok(Array.isArray(T), '補習複習資料是陣列');
   const sids = new Set(), qids = new Set();
