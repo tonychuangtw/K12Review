@@ -1647,6 +1647,36 @@ async (js) => {
   await js(`document.getElementById('tutorExit').click()`); await sleep(500);
   check('離開英文課回到日曆就換回中文介面',
     await js(`!window.UIEn.on() && !document.getElementById('view-tutorcal').classList.contains('hidden') && /補習/.test(document.getElementById('view-tutorcal').textContent)`));
+  // 今天先複習 10 題：直接把錯題設成到期（國文 13、英文 4），走中途離開 → 接著做 → 做完
+  await js(`(function(){ var S='chinese-review-v1', s=JSON.parse(localStorage.getItem(S)); s.wrong=(s.wrong||[]).filter(function(w){return w.t!=='tutorCustom'}); delete s.tutorDue;
+    var pick=function(sub,n){ var k=0; window.APP_TUTOR.forEach(function(t){ if ((t.subject||'chinese')===sub) t.qs.forEach(function(q){ if (q.t!=='write' && k<n) { k++; s.wrong.push({t:'tutorCustom',id:q.id,n:1,ok:0,due:'2026-01-01'}); } }); }); };
+    pick('chinese',13); pick('english',4); window.DueDebug.load(s); })()`);
+  await sleep(200);
+  const dueTxt = (k) => js(`(document.querySelector('#tutorDue [data-due="${k}"]') || {}).textContent || ''`);
+  check('日曆最上面有「今天先複習」，國文英文分開', /國文：今天先複習 10 題/.test(await dueTxt('chinese')) && /英文：今天先複習 4 題/.test(await dueTxt('english')), await dueTxt('chinese') + await dueTxt('english'));
+  const dueGo = async (k, n) => {
+    await js(`document.querySelector('#tutorDue [data-due="${k}"]').click()`); await sleep(400);
+    const head = await js(`document.getElementById('quizProgress').textContent`);
+    for (let i = 0; i < n; i++) {
+      await js(`(function(){ var id=window.QuizDebug.id(); var it=window.APP_DATA.tutorCustom.filter(function(x){return x.id===id})[0]; document.querySelectorAll('#quizOptions .q-opt')[it.answer].click(); })()`); await sleep(60);
+      if (k === 'english') await enLog();
+      await js(`(function(){ var c=document.getElementById('quizChk'); if (!c.classList.contains('hidden')) document.querySelector('#quizChkOpts .q-opt').click(); window.QuizDebug.unlock(); document.getElementById('quizNext').click(); })()`); await sleep(80);
+      if (k === 'english') await enLog();
+    }
+    return head;
+  };
+  const h1 = await dueGo('chinese', 4);
+  await js(`document.getElementById('quizExit').click()`); await sleep(500);
+  check('做 4 題離開回到日曆，顯示還有 6 題', /^1 \/ 10/.test(h1) && /還有 6 題/.test(await dueTxt('chinese')) && /到期錯題 9 題/.test(await dueTxt('chinese')), h1 + await dueTxt('chinese'));
+  const h2 = await dueGo('chinese', 6);
+  check('接著做剩下 6 題，結果頁說還剩幾題到期', /^1 \/ 6/.test(h2) && /到期錯題還有 3 題/.test(await js(`document.getElementById('quizResult').textContent`)), h2);
+  await js(`document.getElementById('quizAgain').click()`); await sleep(500);
+  check('做完顯示完成，還能多練', /國文：今天的複習做完了/.test(await dueTxt('chinese')) && /再做 3 題/.test(await dueTxt('chinese')), await dueTxt('chinese'));
+  enMiss.length = 0;
+  await dueGo('english', 4);
+  check('英文的今天先複習整頁英文', await js(`window.UIEn.on()`) && enMiss.length === 0, enMiss.slice(0, 8).join(' ｜ '));
+  await js(`document.getElementById('quizAgain').click()`); await sleep(500);
+  check('回日曆換回中文，英文清空後按鈕停用', !(await js(`window.UIEn.on()`)) && await js(`document.querySelector('#tutorDue [data-due="english"]').disabled`), await dueTxt('english'));
   await js(`document.getElementById('tutorCalExit').click()`);
   await sleep(600);
   check('日曆返回會回到匯入題庫大選單',
