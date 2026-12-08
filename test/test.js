@@ -12,6 +12,7 @@ for (const f of ['idioms', 'slang', 'phonics', 'chars', 'reading', 'writing', 'c
                  'civics', 'civics-custom']) {
   eval(fs.readFileSync(path.join(root, 'js/data', f + '.js'), 'utf8'));
 }
+eval(fs.readFileSync(path.join(root, 'js/data/subjects.js'), 'utf8'));   // 已停用題號 APP_RETIRED
 eval(fs.readFileSync(path.join(root, 'js/data/edu-kangxuan-chinese-5a.js'), 'utf8'));  // 康軒版單元式練習
 for (const f of ['checks-idioms', 'checks-slang', 'checks-phonics', 'checks-chars', 'checks-custom',
                  'checks-math', 'checks-science', 'checks-english', 'checks-social',
@@ -309,6 +310,19 @@ console.log('總結測驗');
       });
       if (covered < body.length * 0.9) bad.push(r.id + ' 逐句涵蓋不足（有整段漏譯）');
     });
+    // 同一篇古文不要收兩次（2026-12-09：赤壁賦、勸學等六篇各收了兩三次，孩子會重複做到）。
+    // 連續六字的片段，較短那篇有三成以上出現在另一篇就算重複；要換篇就用新題號，舊題號記進 APP_RETIRED。
+    {
+      const grams = wy.map((r) => { const t = String(r.passage).replace(/[^\u3400-\u9fff]/g, ''); const s = new Set(); for (let i = 0; i + 6 <= t.length; i++) s.add(t.slice(i, i + 6)); return s; });
+      const dup = [];
+      for (let i = 0; i < wy.length; i++) for (let j = i + 1; j < wy.length; j++) {
+        let n = 0; grams[i].forEach((g) => { if (grams[j].has(g)) n++; });
+        if (n > 0.3 * Math.min(grams[i].size, grams[j].size)) dup.push(wy[i].id + '×' + wy[j].id + ' ' + wy[j].title);
+      }
+      ok(dup.length === 0, `文言選文沒有重複收錄（重複 ${dup.length}${dup.length ? '：' + dup.join('、') + '；請換一篇' : ''}）`);
+      const reused = Object.keys(window.APP_RETIRED || {}).filter((k) => (D[k.split(':')[0]] || []).some((x) => x.id === k.split(':')[1]));
+      ok(Object.keys(window.APP_RETIRED || {}).length > 0 && reused.length === 0, '已停用的題號沒有再被拿來用' + reused.join('、'));
+    }
     // 語譯與注釋裡不該出現外文字母：人工撰寫時漏過 environ、материал 各一次（2026-09-13）
     withOrig.forEach((r) => {
       (r.orig || []).forEach((o, i) => {
@@ -1044,6 +1058,13 @@ console.log('歷屆學測');
   const due = PURE.pickDue([{ id: 'a', due: '2026-12-08', n: 1 }, { id: 'b', due: '2026-12-09', n: 9 }, { id: 'c', due: '2026-12-01', n: 1 },
     { id: 'd', due: '2026-12-08', n: 3 }], '2026-12-08', 10).map((w) => w.id).join('');
   ok(due === 'cda', '今天先複習：只挑到期的，最早到期、錯最多次的先（' + due + '）');
+  const D0 = new Date('2026-12-08T09:00:00').getTime();
+  const pile = Array.from({ length: 90 }, (_, i) => ({ id: 'o' + i, due: '2026-11-01', n: 3, ok: 1, lastWrong: D0 - 40 * 864e5 }));
+  const fresh = (k) => Array.from({ length: k }, (_, i) => ({ id: 'f' + i, due: '2026-12-08', n: 1, ok: 0, lastWrong: D0 - 864e5 }));
+  const got = (k) => PURE.pickDue(pile.concat(fresh(k)), '2026-12-08', 10).filter((w) => w.id[0] === 'f').length;
+  ok(got(2) === 2 && got(9) === 4, '積了 90 題舊題時，昨天剛錯的也排得進今天 10 題，最多占 4 題');
+  ok([1, 2, 3, 4, 5, 9].map((n) => PURE.okDays('tutorCustom', n)).join() === '3,7,14,30,60,60' && PURE.okDays('idioms', 9) === 14, '補習題答對間隔 3／7／14／30／60 天，其他題照舊最多 14 天');
+  ok(PURE.expByOrder('❌ 第二項錯在…') && PURE.expByOrder('後兩項也不是') && !PURE.expByOrder('其餘三項都只停留在字面'), '解析用位置講選項的題不洗牌');
   const T = window.APP_TUTOR || [];
   ok(Array.isArray(T), '補習複習資料是陣列');
   const sids = new Set(), qids = new Set();
@@ -1365,6 +1386,12 @@ console.log('歷屆學測');
   const missing = [...used].filter(v => !defined.has(v));
   ok(missing.length === 0, 'CSS 變數都有定義（未定義：' + (missing.join('、') || '無') + '）');
 }
+
+// 週報與同步各有自己的測試檔，一起跑，免得改了 app.js 忘記
+['weekly-report.js', 'sync-session.js'].forEach((f) => {
+  const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, f)], { encoding: 'utf8' });
+  ok(r.status === 0, 'test/' + f + ' 全過' + (r.status ? '\n' + (r.stdout + r.stderr).split('\n').filter((l) => /✗|Error/.test(l)).join('\n') : ''));
+});
 
 console.log(failed ? `\n${failed} 項失敗` : '\n全部通過');
 process.exit(failed ? 1 : 0);

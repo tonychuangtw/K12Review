@@ -24,3 +24,7 @@ window.APP_SUBJECTS = [
 //   國語 idioms/slang/phonics/chars/reading + custom
 //   英文 english.js / english-custom.js　數學 math.js / math-custom.js
 //   自然 science.js / science-custom.js　社會 social.js / social-custom.js
+
+// 已停用的題號（2026-12-09：同一篇古文重複收錄，換成別篇新題號）。題號不重用；
+// 錯題本裡的舊紀錄留著，但不出題、不算進待複習與到期數（app.js 的 isRetired、tools/weekly-report.js 共用這份）。
+window.APP_RETIRED = { 'reading:r305': 1, 'reading:r309': 1, 'reading:r526': 1, 'reading:r543': 1, 'reading:r544': 1, 'reading:r579': 1 };

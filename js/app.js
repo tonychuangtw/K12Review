@@ -622,11 +622,34 @@
   }
 
   // 補習「今天先複習」：從到期的錯題挑 n 題，最早到期的先，同一天的錯越多次越前面
+  // 但最多四成留給近 3 天才答錯、之後還沒答對的：積了上百題時，昨天錯的不必等十天才輪到（2026-12-08）
   function pickDue(list, todayStr, n) {
-    return list.filter(function (w) { return (w.due || '') <= todayStr; }).sort(function (a, b) {
+    var due = list.filter(function (w) { return (w.due || '') <= todayStr; }).sort(function (a, b) {
       var x = a.due || '', y = b.due || '';
       return x < y ? -1 : x > y ? 1 : (b.n || 0) - (a.n || 0);
-    }).slice(0, n);
+    });
+    if (due.length <= n) return due;
+    var since = new Date(todayStr + 'T00:00:00').getTime() - 3 * 86400000;
+    var fresh = due.filter(function (w) { return !w.ok && (w.lastWrong || 0) >= since; })
+      .sort(function (a, b) { return b.lastWrong - a.lastWrong; }).slice(0, Math.ceil(n * 0.4));
+    return fresh.concat(due.filter(function (w) { return fresh.indexOf(w) < 0; })).slice(0, n);
+  }
+  // 答對後隔幾天再考。補習題錯題多又不刪，連對越多次隔越久（30、60 天），積壓才消得掉；其他題照舊最多 14 天
+  function okDays(t, ok) {
+    var days = t === 'tutorCustom' ? [3, 7, 14, 30, 60] : [3, 7, 14];
+    return days[Math.min(ok, days.length) - 1];
+  }
+  // 解析用位置講選項的（第二項、前兩句、選項 A），換了順序就對不上，不洗牌
+  function expByOrder(exp) {
+    return /第[一二三四1-4][、項個句]|[前後][一兩二三][項個句者]|其他兩個排法|選項\s*[A-DＡ-Ｄ甲乙丙丁]|[(（][A-DＡ-Ｄ][)）]|\b(first|second|third|fourth|last) (option|choice)/i.test(exp || '');
+  }
+  // 換選項順序，免得重考只記得「答案在第三個」。只動這一次出的題，不碰題庫
+  function shuffleOpts(q) {
+    if (expByOrder(q.explain)) return q;
+    var right = q.options[q.correct];
+    q.options = shuffle(q.options);
+    q.correct = q.options.indexOf(right);
+    return q;
   }
 
   function nextDueDays(todayStr, days) {
@@ -670,7 +693,7 @@
     buildEvidenceQ: buildEvidenceQ,
     rngFromString: rngFromString, seededPick: seededPick, composeDaily: composeDaily,
     composeReview: composeReview,
-    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, buildUnits: buildUnits,
+    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, okDays: okDays, expByOrder: expByOrder, buildUnits: buildUnits,
     dailyStreak: dailyStreak, customBooks: customBooks, customPool: customPool,
     nextDue: nextDue, gradeLabel: gradeLabel
   };
@@ -868,8 +891,8 @@
 
   function addWrong(type, id, isWrite) {
     var hit = state.wrong.find(function (w) { return w.t === type && w.id === id; });
-    if (hit) { hit.n++; hit.ok = 0; hit.lastWrong = Date.now(); hit.due = nextDueDays(today(), 1); if (isWrite) hit.wr = 1; }
-    else state.wrong.push({ t: type, id: id, n: 1, ok: 0, added: Date.now(), lastWrong: Date.now(), due: nextDueDays(today(), 1), wr: isWrite ? 1 : 0 });
+    if (hit) { hit.n++; hit.ok = 0; hit.lastWrong = hit.upd = Date.now(); hit.due = nextDueDays(today(), 1); if (isWrite) hit.wr = 1; }
+    else state.wrong.push({ t: type, id: id, n: 1, ok: 0, added: Date.now(), lastWrong: Date.now(), upd: Date.now(), due: nextDueDays(today(), 1), wr: isWrite ? 1 : 0 });
     if ((type === 'idioms' || type === 'slang') && !state.leitner[id]) {
       state.leitner[id] = { box: 1, due: today() };
     }
@@ -881,8 +904,8 @@
     var w = state.wrong.find(function (x) { return x.t === t && x.id === id; });
     if (!w) return;
     w.ok = (w.ok || 0) + 1;
-    var days = [3, 7, 14][Math.min(w.ok - 1, 2)];
-    w.due = nextDueDays(today(), days);
+    w.due = nextDueDays(today(), okDays(t, w.ok));
+    w.upd = Date.now();   // 最後一次動到這題的時間：兩台都有進度時，同步靠它決定留哪一份
     save();
   }
 
@@ -1034,7 +1057,8 @@
 
   function deleteWrong(keys) { // keys: ['t:id', ...]
     var set = {};
-    keys.forEach(function (k) { set[k] = true; });
+    var del = (state.wrongDel = state.wrongDel || {});   // 留下刪除時間，別台的舊資料同步過來才不會復活
+    keys.forEach(function (k) { set[k] = true; del[k] = Date.now(); });
     state.wrong = state.wrong.filter(function (x) { return !set[x.t + ':' + x.id]; });
     save();
   }
@@ -1046,6 +1070,7 @@
     return it.term || (it.word ? it.word : it.answer || it.title || id);
   }
 
+  function isRetired(r) { return !!(W.APP_RETIRED || {})[r.t + ':' + r.id]; }   // 題目已換掉，舊紀錄略過
   function findItem(type, id) {
     return (DATA[type] || []).find(function (it) { return it.id === id; });
   }
@@ -1717,11 +1742,12 @@
     if (dCard) dCard.classList.toggle('daily-done', !!(rec && rec.done));
     var due = dueCards().length;
     $('cnt-flash').textContent = due ? due + ' 張到期' : '間隔複習';
-    $('cnt-wrong').textContent = state.wrong.length + ' 題待複習';
+    var liveWrong = state.wrong.filter(function (w) { return !isRetired(w); });
+    $('cnt-wrong').textContent = liveWrong.length + ' 題待複習';
     var ds = dailyStreak(subjMap(state.daily || {}), today());
     $('cnt-streak').textContent = ds ? '每日練習連續 ' + ds + ' 天' : '開始累積吧';
-    var dueN = state.wrong.filter(function (w) { return (w.due || '') <= today(); }).length;
-    if (dueN) $('cnt-wrong').textContent = state.wrong.length + ' 題待複習 · ' + dueN + ' 題到期';
+    var dueN = liveWrong.filter(function (w) { return (w.due || '') <= today(); }).length;
+    if (dueN) $('cnt-wrong').textContent = liveWrong.length + ' 題待複習 · ' + dueN + ' 題到期';
     $('cnt-writing').textContent = '每日一句 · 仿寫';
     var rvLast = (state.review || [])[(state.review || []).length - 1];
     $('cnt-review').textContent = rvLast ? '上次 ' + rvLast.score + ' 分 · 挑日期或只考錯題本'
@@ -2368,6 +2394,7 @@
           (state.phon === 'zhuyin' ? q.item.zhuyin : q.item.pinyin) + '」— 請在下面的格子裡手寫這個字';
       }
     }
+    if (quiz.tutorDue && !q.hw) shuffleOpts(q);
     quiz.snaps.push({ q: q, e: e, no: quiz.i + 1, round: quiz.round, answered: null });
     paintSnap(quiz.snaps.length - 1);
   }
@@ -2958,6 +2985,7 @@
     if (!w) { addWrong(t, id); return; }
     w.ok = 0;
     w.due = nextDueDays(today(), 1);
+    w.upd = Date.now();
     save();
   }
   function bumpChkStat(ok) {
@@ -3553,7 +3581,7 @@
   function refIsCur(r) {
     // 康軒版的錯題歸康軒版自己的錯題本（wb.scope='edu'），不可以混進課綱自編版
     // ——版本分層的前提就是「課綱自編版的行為一行都不動」（2026-09-13 codex／gemini review 抓到）
-    if (r.t === 'eduKx') return false;
+    if (r.t === 'eduKx' || isRetired(r)) return false;
     if (isChinese()) return SUBJECT_CATS.indexOf(r.t) < 0 && !/Custom$/.test(r.t || '');
     return r.t === curSubj() || r.t === bankCat();
   }
@@ -5063,7 +5091,7 @@
   $('progReset').addEventListener('click', function () {
     UIDialog.confirm('確定清除所有練習紀錄、錯題本與字卡進度？', function () {
       localStorage.removeItem(LS_KEY);
-      state = load(); save(); renderHome(); show('home');
+      state = load(); state.resetAt = Date.now(); save(); renderHome(); show('home');
     });
   });
   $('progExit').addEventListener('click', function () {
@@ -5717,8 +5745,9 @@
   var tutorSess = null;                       // 目前打開的是哪一堂
   var tutorMonth = null;                      // 日曆顯示的月份（該月 1 號）
   function tutorLog() { return (state.tutorLog = state.tutorLog || {}); }
-  // 雲端同步以本機為準時，別台的首次成績由 sync.js 併好交進來，免得記憶體裡的舊 state 又蓋回去
-  W.APP_ABSORB_TUTOR = function (merged) { if (merged) state.tutorLog = merged; };
+  // 雲端同步以本機為準時，別台的紀錄由 sync.js 併好交進來，免得記憶體裡的舊 state 又蓋回去
+  W.APP_SAVE = function () { clkFlush(); save(); };
+  W.APP_ABSORB = function (merged, keys) { keys.forEach(function (k) { if (merged[k] !== undefined) state[k] = merged[k]; }); };
   function tutorStat(id) { return tutorLog()[id] || null; }
   // 精熟度＝歷次測驗中最高的正確率（Tony：「出題測驗看精熟度如何」）
   function tutorRate(id) {
@@ -5753,6 +5782,7 @@
     var id = quiz.tutorSess, r = tutorRec(id), c = r.cur;
     if (!c || c.o.indexOf(qid) < 0 || c.a[qid] !== undefined) return;
     c.a[qid] = ok ? 1 : 0;
+    r.act = Date.now();   // act＝最後一次讀或作答，給週報用；ts／at 是最近一次交卷，畫面會顯示，不能混用
     if (c.o.every(function (x) { return c.a[x] !== undefined; })) {
       var score = c.o.filter(function (x) { return c.a[x]; }).length;
       delete r.cur;
@@ -5911,6 +5941,7 @@
     var r = L[id] || (L[id] = { runs: 0, best: 0, last: 0, total: 0, ts: '' });
     r.pos = Math.max(r.pos || 0, i);
     r.seg = Math.max(r.seg || 0, okN || 0);
+    r.act = Date.now();
     save();
   }
   function tutorReadDone(id) {
@@ -6853,7 +6884,7 @@
       var tid = R.tutor;
       var L = tutorLog();
       var rec = L[tid] || (L[tid] = { runs: 0, best: 0, last: 0, total: 0, ts: '' });
-      rec.read = true; rec.seg = R.text.segs.length;
+      rec.read = true; rec.seg = R.text.segs.length; rec.act = Date.now();
       save();
       readState = null;
       showTutor(tid);

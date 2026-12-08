@@ -46,12 +46,12 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   };
   const opt = { win, tutor, now: win.to };
   const t = R.reportForUser(state, '孩子', 1, opt).text;
-  ok(/本週練 1\/7 天，共 5 題，答對 40%，約 5 分鐘/.test(t), '只練補習複習也算有練；eduLog 的 ts 不算');
+  ok(/⭐ K12 本週練 1\/7 天，共 5 題，答對 40%，約 5 分鐘/.test(t), '只練補習複習也算有練；eduLog 的 ts 不算');
   ok(/12-08\(二\) 國語匯入題庫／補習複習 3 題對 1・5 分/.test(t), '每天列項目、題數、分鐘');
   ok(/12-06\(日\) 20:00 後補列：2 題對 1/.test(t), '上週日只補 20:00 後的');
   ok(!/已報過的題/.test(t), '上週日 20:00 前的不重複計');
   ok(/（錯 2 次）題幹一/.test(t) && /他選：甲｜正解：乙/.test(t) && !/（錯 9 次）/.test(t), '錯題印題幹、他選、正解，次數只算本週');
-  ok(/錯最多：國文第一堂（3 題）；錯題本今天該複習 1 題（共 2 題）/.test(t), '重點行：最常錯的堂次與到期錯題');
+  ok(/錯最多：國文第一堂（3 題）；錯題本到期 1 題（補習國文 1）；全部 2 題/.test(t), '重點行：最常錯的堂次與到期錯題');
   ok(/國文第一堂：複習完成，測驗 首次 60%、最佳 80%/.test(t), '列出補習堂次（ts 是日期字串、best 是題數）');
 
   // 晚補跑：週日 20:00 後的留給下一份
@@ -72,10 +72,13 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const tu = [{ id: 'a', title: '國文堂', qs: [{ id: 'q1', q: '【國文堂】題一', options: ['甲', '乙'], answer: 1 }, { id: 'q2', t: 'write', ch: '鴞', zhuyin: 'ㄒㄧㄠ', hint: '貓頭鷹' }] },
     { id: 'b', title: '英文堂', subject: 'english', qs: [{ id: 'e1', q: 'E', options: ['x', 'y'], answer: 0 }] }];
   const wl = R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 2, due: '2026-12-13' }, { t: 'tutorCustom', id: 'q2', n: 4, due: '2026-12-20' },
-    { t: 'tutorCustom', id: 'e1', n: 1, due: '2026-12-01' }, { t: 'tutorCustom', id: '已刪的題', n: 9, due: '2026-12-01' }, { t: 'idioms', id: 'q1', n: 9, due: '2026-12-01' }], tu, '2026-12-13').join('\n');
-  ok(/到期錯題 2 題（國文 1、英文 1）/.test(wl), '到期錯題只算補習的，國文英文分開');
+    { t: 'tutorCustom', id: 'e1', n: 1, due: '2026-12-01' }, { t: 'tutorCustom', id: '已刪的題', n: 9, due: '2026-12-01' }, { t: 'idioms', id: 'q1', n: 9, due: '2026-12-01' }], tu).join('\n');
+  ok(R.wrongTotals({ wrong: [{ t: 'reading', id: 'r305' }, { t: 'reading', id: 'r085' }] }, [], '2026-12-13').total === 1, '已停用的題號不算進錯題本');
+  const wt = R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }, { t: 'tutorCustom', id: 'e1' }, { t: 'idioms', id: 'q1', due: '2026-12-01' }, { t: 'idioms', id: 'q9', due: '2026-12-14' }] }, tu, '2026-12-13');
+  ok(wt.due === 3 && wt.total === 4 && wt.split === '補習國文 1、補習英文 1、其他 1', '到期只有一個數，沒有到期日的算到期（' + wt.split + '）');
+  ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');
   ok(/錯 4 次：手寫 ㄒㄧㄠ 貓頭鷹\n    正解：鴞[\s\S]*錯 2 次：題一\n    正解：乙/.test(wl) && !/錯 1 次|錯 9 次/.test(wl), '最常錯依累計次數排，手寫題印國字，只錯一次的不列');
-  ok(!R.tutorWrongLines([], tu, '2026-12-13').length, '沒有補習錯題就不印');
+  ok(!R.tutorWrongLines([], tu).length, '沒有補習錯題就不印');
 
   // 劍橋英檢：上週日到本週六
   const eng = { fce: { '2026-12-05': { uoe: { ms: 600000, n: 99, ok: 9 } }, '2026-12-06': { uoe: { ms: 600000, n: 30, ok: 15 }, daily: { ms: 900, n: 0, ok: 0 } },
@@ -84,6 +87,41 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(/12\/13～12\/19）：FCE 77 題/.test(R.engLine(eng, R.weekWindow(0, '2026-12-20'))), '本週日的英檢列進下一份');
   const only = R.buildReport([{ label: 'B', state: idle, eng }, { label: 'D', state: null, eng }, { label: 'E', state: null, eng: {} }], opt);
   ok(/👤 B\n🔤/.test(only) && /👤 D\n🔤/.test(only) && !/沒練習|完全沒有|本週練 0|👤 E/.test(only), '只練英檢的人列一行，不當成沒練習');
+
+  // K12 與英檢一起看
+  const oldEng = { cpe: { '2026-11-22': { uoe: { ms: 60000, n: 5, ok: 1 } } } };
+  const mix = R.buildReport([{ label: 'B', state: idle, eng: oldEng }, { label: 'F', state: idle, eng: { cpe: { '2026-10-01': { uoe: { ms: 1, n: 5, ok: 1 } } } } }], opt);
+  ok(/👤 B\n🔤 英檢本週沒練，最後 11\/22/.test(mix) && /沒練習：F（最後 10\/01）/.test(mix), '30 天內練過英檢的不算停用；停用的日期取 K12 與英檢較晚的');
+  const k0 = { gen: { '2026-12-01': { n: 3, ok: 1 } }, wrong: [{ t: 'idioms', id: 'i1', due: '2026-12-01' }] };
+  ok(/^🔤 劍橋英檢[^\n]*\n⭐ K12 本週練 0\/7 天\n⭐ 錯題本到期 1 題；全部 1 題/.test(R.reportForUser(k0, '', 1, Object.assign({ eng }, opt)).text), 'K12 沒練、英檢有練：英檢放最前，到期錯題照留');
+
+  // 補習讀到一半、重考到一半（act 是 v148 起的活動時間）
+  const act = tpe('2026-12-09T18:00:00');
+  const tl = (v) => R.reportForUser({ tutorLog: { s1: Object.assign({ runs: 0, ts: '' }, v) } }, '', 1, opt).text;
+  ok(/複習到第 2\/3 段，測驗還沒開始/.test(tl({ act, seg: 1 })), '讀到一半也列');
+  ok(/複習完成，還沒測驗/.test(tl({ act, read: true, seg: 3 })), '讀完還沒測驗也列');
+  ok(/測驗做到 1\/2 題/.test(tl({ act, read: true, cur: { o: ['q1', 'q2'], a: { q1: 1 } } })), '測驗沒交卷也列');
+  ok(/最佳 80%（無首次資料），重考做到 1\/2 題/.test(tl({ act, read: true, runs: 1, best: 8, total: 10, ts: '2026-11-01', cur: { o: ['q1', 'q2'], a: { q1: 1 } } })), '以前測過、這週重考到一半也列');
+
+  // 跟上週比
+  const wk = (n1, k1, n2, k2) => R.reportForUser({ tlog: { '2026-12-02': { chinese: { drill: { ms: 1, n: n1, ok: k1 } } }, '2026-12-09': { chinese: { drill: { ms: 1, n: n2, ok: k2 } } } } }, '', 1, opt).text;
+  ok(/跟上週比：題數 20 → 30（\+10），答對率 50% → 40%（−10）/.test(wk(20, 10, 30, 12)), '題數與答對率跟上週比');
+  ok(/題數 9 → 30（\+21）\n/.test(wk(9, 9, 30, 12)), '有一週少於 10 題就不比答對率');
+  const cmp = (p) => R.buildReport([{ id: 'u', label: 'A', state }], Object.assign({ prevDue: p }, opt));
+  ok(/到期 1 題（補習國文 1），比上週少 4 題/.test(cmp({ u: { due: 5, total: 9 } })) && !/比上週/.test(cmp(undefined)), '到期題數跟上一期比，第一期沒得比就不印');
+
+  // 送到一半失敗，重跑只送剩下的
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wr-'));
+  const out = []; let made = 0, boom = true;
+  const make = () => { made++; return { texts: ['一', '二', '三'], due: { u: { due: 5, total: 9 } } }; };
+  const send = async (x) => { if (x === '二' && boom) { boom = false; throw new Error('斷線'); } out.push(x); };
+  let e1 = null;
+  try { await R.deliver('2026-12-13', make, send, dir); } catch (e) { e1 = e; }
+  ok(e1 && !fs.existsSync(path.join(dir, 'due.json')), '沒送完就報失敗，到期數不記');
+  const n2 = await R.deliver('2026-12-13', make, send, dir), n3 = await R.deliver('2026-12-13', make, send, dir);
+  ok(out.join('') === '一二三' && n2 === 2 && n3 === 0 && made === 1, '重跑只送剩下的，發完再跑不重發');
+  ok(JSON.parse(fs.readFileSync(path.join(dir, 'due.json')))['2026-12-13'].u.due === 5, '整份送成功才記到期數');
+  fs.rmSync(dir, { recursive: true });
 
   // 發送重試
   const run = async (plan) => {

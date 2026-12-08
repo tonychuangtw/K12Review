@@ -1650,15 +1650,27 @@ async (js) => {
   // 今天先複習 10 題：直接把錯題設成到期（國文 13、英文 4），走中途離開 → 接著做 → 做完
   await js(`(function(){ var S='chinese-review-v1', s=JSON.parse(localStorage.getItem(S)); s.wrong=(s.wrong||[]).filter(function(w){return w.t!=='tutorCustom'}); delete s.tutorDue;
     var pick=function(sub,n){ var k=0; window.APP_TUTOR.forEach(function(t){ if ((t.subject||'chinese')===sub) t.qs.forEach(function(q){ if (q.t!=='write' && k<n) { k++; s.wrong.push({t:'tutorCustom',id:q.id,n:1,ok:0,due:'2026-01-01'}); } }); }); };
-    pick('chinese',13); pick('english',4); window.DueDebug.load(s); })()`);
+    pick('chinese',12); pick('english',4); var hw=[].concat.apply([],window.APP_TUTOR.map(function(t){return t.qs})).filter(function(q){return q.t==='write'})[0]; s.wrong.push({t:'tutorCustom',id:hw.id,n:1,ok:0,due:'2025-12-01'}); window.DueDebug.load(s); })()`);
   await sleep(200);
   const dueTxt = (k) => js(`(document.querySelector('#tutorDue [data-due="${k}"]') || {}).textContent || ''`);
   check('日曆最上面有「今天先複習」，國文英文分開', /國文：今天先複習 10 題/.test(await dueTxt('chinese')) && /英文：今天先複習 4 題/.test(await dueTxt('english')), await dueTxt('chinese') + await dueTxt('english'));
+  let dueHw = '', dueBad = '', dueMoved = 0, badLeft = 1;
   const dueGo = async (k, n) => {
     await js(`document.querySelector('#tutorDue [data-due="${k}"]').click()`); await sleep(400);
     const head = await js(`document.getElementById('quizProgress').textContent`);
     for (let i = 0; i < n; i++) {
-      await js(`(function(){ var id=window.QuizDebug.id(); var it=window.APP_DATA.tutorCustom.filter(function(x){return x.id===id})[0]; document.querySelectorAll('#quizOptions .q-opt')[it.answer].click(); })()`); await sleep(60);
+      // 選項會洗牌，依文字找正解。第一題選擇題故意答錯一次，手寫題用手寫完成
+      const r = JSON.parse(await js(`(function(){ var id=window.QuizDebug.id(); var it=window.APP_DATA.tutorCustom.filter(function(x){return x.id===id})[0];
+        if (it.t==='write') { window.__hw.onComplete({ totalMistakes: 0 }); return JSON.stringify({ id:id, hw:1 }); }
+        var b=[].slice.call(document.querySelectorAll('#quizOptions .q-opt')), txt=function(x){ return x.replace(/\\s+/g,''); };
+        var at=b.findIndex(function(x){ return txt(x.textContent).slice(-txt(it.options[it.answer]).length)===txt(it.options[it.answer]); });
+        var bad=${badLeft} && ${JSON.stringify(k)}==='chinese';
+        if (bad) b[(at+1)%b.length].click();
+        document.querySelectorAll('#quizOptions .q-opt')[at].click();
+        return JSON.stringify({ id:id, bad:bad?1:0, moved:at!==it.answer, at:at }); })()`)); await sleep(r.hw ? 300 : 60);
+      if (r.hw) dueHw = r.id;
+      if (r.bad) { dueBad = r.id; badLeft = 0; }
+      if (r.moved) dueMoved++;
       if (k === 'english') await enLog();
       await js(`(function(){ var c=document.getElementById('quizChk'); if (!c.classList.contains('hidden')) document.querySelector('#quizChkOpts .q-opt').click(); window.QuizDebug.unlock(); document.getElementById('quizNext').click(); })()`); await sleep(80);
       if (k === 'english') await enLog();
@@ -1670,6 +1682,11 @@ async (js) => {
   check('做 4 題離開回到日曆，顯示還有 6 題', /^1 \/ 10/.test(h1) && /還有 6 題/.test(await dueTxt('chinese')) && /到期錯題 9 題/.test(await dueTxt('chinese')), h1 + await dueTxt('chinese'));
   const h2 = await dueGo('chinese', 6);
   check('接著做剩下 6 題，結果頁說還剩幾題到期', /^1 \/ 6/.test(h2) && /到期錯題還有 3 題/.test(await js(`document.getElementById('quizResult').textContent`)), h2);
+  const dueRec = JSON.parse(await js(`(function(){ var s=${ST}, f=function(id){ return s.wrong.filter(function(w){return w.t==='tutorCustom'&&w.id===id})[0]||{}; };
+    var d=function(n){ var x=new Date(); x.setDate(x.getDate()+n); return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2); };
+    return JSON.stringify({ hw:f(${JSON.stringify(dueHw)}), bad:f(${JSON.stringify(dueBad)}), d1:d(1), d3:d(3), n:s.tutorDue.chinese.n }); })()`));
+  check('手寫答對延 3 天、答錯明天再考，都算進今天 10 題', dueHw && dueBad && dueRec.n === 10 && dueRec.hw.ok === 1 && dueRec.hw.due === dueRec.d3 && dueRec.bad.n === 2 && dueRec.bad.ok === 0 && dueRec.bad.due === dueRec.d1, JSON.stringify(dueRec));
+  check('重考時選項順序會換', dueMoved > 0, String(dueMoved));
   await js(`document.getElementById('quizAgain').click()`); await sleep(500);
   check('做完顯示完成，還能多練', /國文：今天的複習做完了/.test(await dueTxt('chinese')) && /再做 3 題/.test(await dueTxt('chinese')), await dueTxt('chinese'));
   enMiss.length = 0;
@@ -2300,6 +2317,25 @@ async (js) => {
     '題數＝' + await js(`(window.APP_DATA.eduKx || []).length`));
   check('這一段流程沒有未捕捉的 JS 錯誤', (await js(`(window.__errs || []).join(' | ')`)) === '',
     await js(`(window.__errs || []).join(' | ')`));
+});
+
+/* ---------- 24. 已停用的題號：錯題本留著舊紀錄也不出題、不計數（2026-12-09） ---------- */
+console.log('停用題號的舊錯題');
+await session(9367, 9967, { blockWriter: true, seed: `localStorage.setItem('chinese-review-v1', JSON.stringify({
+  phon: 'zhuyin', grade: 10, extra: [], grades: [10], onboarded: true, subject: 'chinese',
+  stats: {}, streak: { last: '', days: 0 }, leitner: {},
+  wrong: ['r305','r309','r543','r579','r085'].map(function (id) { return { t: 'reading', id: id, n: 1, ok: 0, added: Date.now(), due: '2020-01-01' }; }),
+  units: {} }));` },
+async (js) => {
+  await js(`window.NavDebug.go('home')`);
+  await sleep(600);
+  const cnt = await js(`document.getElementById('cnt-wrong').textContent`);
+  check('首頁只算還在的那一題', /^1 題待複習 · 1 題到期/.test(cnt), cnt);
+  await js(`document.querySelector('.card[data-go="wrongbook"]').click()`);
+  await sleep(900);
+  check('錯題本只列還在的那一題', await js(`document.querySelectorAll('#wrongList .wrong-item').length`) === 1);
+  check('舊紀錄沒有被刪掉', await js(`JSON.parse(localStorage.getItem('chinese-review-v1')).wrong.length`) === 5);
+  check('這一段流程沒有未捕捉的 JS 錯誤', (await js(`(window.__errs || []).join(' | ')`)) === '', await js(`(window.__errs || []).join(' | ')`));
 });
 
 console.log(fails.length ? `\n${fails.length} 項失敗：` + fails.join('、') : '\n瀏覽器 smoke test 全部通過');

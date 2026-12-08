@@ -149,7 +149,7 @@
   function unfreezeLocalWrites() { try { window.SYNC_FROZEN = false; } catch (e) {} }
   // 回傳 false = 沒寫成功，這時候不可以動同步時間戳，否則本機停在舊資料卻以為已經更新
   /* 補習總測驗的首次成績不可被同步蓋掉（2026-12-07）。進度是整包覆蓋，兩台各做過就只剩一邊；
-     這裡只補「首次成績」與「做到一半的作答」：兩邊都有首次成績留較早的那筆，其餘欄位照勝出的那份。
+     兩邊都有首次成績留較早的那筆；做到一半的作答、讀到哪、最佳成績也補齊。
      winner／other 都是 chinese-review-v1 的 JSON 字串，回傳併好的字串（沒東西要補就原樣回傳）。 */
   var MAIN_KEY = "chinese-review-v1";
   function mergeTutor(winner, other) {
@@ -159,7 +159,7 @@
     var L = w.tutorLog || {}, changed = false;
     Object.keys(o.tutorLog).forEach(function (id) {
       var a = L[id], b = o.tutorLog[id];
-      if (!b || (!b.first && !b.cur)) return;
+      if (!b) return;
       if (!a) { L[id] = b; changed = true; return; }
       if (b.first && (!a.first || (b.first.at || 0) < (a.first.at || 0))) {
         // 勝出的那份有更早、沒留首次資料的舊測驗：不可拿後來的成績冒充首次
@@ -171,6 +171,14 @@
             delete a.cur;
           }
         }
+      }
+      // 讀到哪、最後一次碰是什麼時候、最佳成績：取較多／較新的
+      ["seg", "pos", "act"].forEach(function (f) { if ((b[f] || 0) > (a[f] || 0)) { a[f] = b[f]; changed = true; } });
+      if (b.read && !a.read) { a.read = true; changed = true; }
+      if (b.runs && a.runs && b.total === a.total) {
+        if (b.best > a.best) { a.best = b.best; changed = true; }
+        if (b.runs > a.runs) { a.runs = b.runs; changed = true; }
+        if ((b.at || 0) > (a.at || 0)) { a.last = b.last; a.ts = b.ts; a.at = b.at; changed = true; }
       }
       if (b.cur && !a.runs && !b.runs) {
         if (!a.cur) { a.cur = b.cur; changed = true; }
@@ -189,6 +197,124 @@
     if (!changed) return winner;
     w.tutorLog = L;
     return JSON.stringify(w);
+  }
+  /* 兩台都有新進度時，不再整包取一邊（2026-12-08 每晚檢視：錯題本與練習紀錄會被蓋掉）。
+     - 錯題本：一題一題比，最後動過的那台為準（upd）；手動刪除留下時間（wrongDel），別台的舊資料不會讓它復活
+     - 次數、分鐘：以「這台上次看到的雲端版本」當底，雲端現值＋這台之後多做的，不會少算也不會重複算
+     - 逐題紀錄：兩邊聯集，依時間排
+     其餘欄位（設定、刷題位置…）照勝出的那份。有一台按過「清除所有紀錄」（resetAt 不同）就不併，免得清掉的又回來。 */
+  var BASE_KEY = "sync.base.chinese", TRY_KEY = "sync.try.chinese";   // 不可用 PREFIX 開頭，否則會被推上雲端
+  var COUNTERS = { gen: 30, tlog: 61, chk: 30, dwell: 30, stats: 0 };   // 欄位：保留幾天（0＝不是按天）
+  var MERGED = ["tutorLog", "wrong", "wrongDel", "tutorDue", "answers", "wlog", "daily", "review", "units", "lit",
+    "leitner", "writingLog", "eduLog"].concat(Object.keys(COUNTERS));
+  var DEL_KEEP = 180 * 86400000;
+  function isObj(x) { return !!x && typeof x === "object" && !Array.isArray(x); }
+  function parse(x) { try { return JSON.parse(x); } catch (e) { return null; } }
+  function strHash(x) { return blobHash([x]); }
+  function saveBase(ts, main) {
+    var st = main ? parse(main) : null, keep = { tutorDue: st && st.tutorDue };
+    try {
+      if (!st) { localStorage.removeItem(BASE_KEY); return; }
+      Object.keys(COUNTERS).forEach(function (k) { keep[k] = st[k]; });
+      localStorage.setItem(BASE_KEY, JSON.stringify({ ts: ts, s: keep }, function (k, v) { return Array.isArray(v) ? undefined : v; }));
+    } catch (e) { try { localStorage.removeItem(BASE_KEY); } catch (e2) {} }
+  }
+  function loadBase(cloudStr) {
+    try {
+      // 上次 PUT 其實寫進去了、只是回應沒收到：雲端現值就是這台送的那份，拿它當底
+      if (localStorage.getItem(TRY_KEY) === strHash(cloudStr)) return parse(cloudStr);
+      var b = parse(localStorage.getItem(BASE_KEY) || "null");
+      return b && b.ts === syncTs() ? b.s : null;
+    } catch (e) { return null; }
+  }
+  function has(list, x) { var k = JSON.stringify(x); return list.some(function (y) { return JSON.stringify(y) === k; }); }
+  // c 雲端、l 本機、b 底（hasBase=false＝不知道底，取大的，寧可少算不重複算）
+  function merge3(c, l, b, hasBase) {
+    if (c === undefined) return l;
+    if (l === undefined) return c;
+    if (typeof c === "number" && typeof l === "number") return hasBase ? c + Math.max(0, l - (b || 0)) : Math.max(c, l);
+    if (Array.isArray(c) && Array.isArray(l)) return c.concat(l.filter(function (x) { return !has(c, x); })).slice(0, Math.max(200, c.length));
+    if (!isObj(c) || !isObj(l)) return c;
+    var out = {};
+    Object.keys(c).concat(Object.keys(l)).forEach(function (k) {
+      if (!Object.prototype.hasOwnProperty.call(out, k)) out[k] = merge3(c[k], l[k], isObj(b) ? b[k] : undefined, hasBase);
+    });
+    return out;
+  }
+  function lastDays(map, n) {
+    var ks = Object.keys(map).sort();
+    while (n && ks.length > n) delete map[ks.shift()];
+    return map;
+  }
+  function unionBy(a, b, better) {
+    var out = Object.assign({}, a || {});
+    Object.keys(b || {}).forEach(function (k) { if (!out[k] || (b[k] && better(b[k], out[k]))) out[k] = b[k]; });
+    return out;
+  }
+  function wrongAt(w) { return w.upd || w.lastWrong || w.added || 0; }
+  function mergeWrong(win, oth) {
+    var now = Date.now(), del = unionBy(win.wrongDel, oth.wrongDel, function (x, y) { return x > y; });
+    Object.keys(del).forEach(function (k) { if (now - del[k] > DEL_KEEP) delete del[k]; });
+    var at = {}, list = [];
+    (win.wrong || []).concat(oth.wrong || []).forEach(function (w) {
+      if (!w) return;
+      var k = w.t + ":" + w.id, i = at[k];
+      if (del[k] && del[k] >= wrongAt(w)) return;
+      if (i === undefined) { at[k] = list.length; list.push(w); return; }
+      var n = Math.max(list[i].n || 0, w.n || 0), wr = list[i].wr || w.wr;
+      if (wrongAt(w) > wrongAt(list[i])) list[i] = w;
+      if ((list[i].n || 0) !== n) list[i].n = n;
+      if (wr && !list[i].wr) list[i].wr = wr;
+    });
+    return { wrong: list, wrongDel: Object.keys(del).length ? del : undefined };
+  }
+  // 逐題紀錄：同一天只會往後加。雲端在前、這台多做的接在後面，別台的就永遠是它的開頭，不會重複接
+  function mergeWlog(c, l) {
+    var out = {}, sig = function (x) { return JSON.stringify([x.a, x.e, x.ok]); };
+    Object.keys(Object.assign({}, c, l)).forEach(function (d) {
+      var a = (c || {})[d] || [], b = (l || {})[d] || [], i = 0;
+      while (i < a.length && i < b.length && sig(a[i]) === sig(b[i])) i++;
+      out[d] = a.length >= 400 ? a : a.map(function (x, j) { return j < i && b[j].g && !x.g ? b[j] : x; }).concat(b.slice(i)).slice(-400);
+    });
+    return lastDays(out, 60);
+  }
+  function mergeList(win, oth, key, max) {
+    var seen = {}, out = [];
+    (win || []).concat(oth || []).forEach(function (x) { if (x && !seen[key(x)]) { seen[key(x)] = 1; out.push(x); } });
+    if (out.length === (win || []).length) return win;
+    return out.sort(function (x, y) { return (x.ts || 0) - (y.ts || 0); }).slice(-max);
+  }
+  function mergeState(cloudStr, mineStr, cloudWins) {
+    var winner = cloudWins ? cloudStr : mineStr, other = cloudWins ? mineStr : cloudStr;
+    var c = parse(cloudStr), l = parse(mineStr);
+    if (!isObj(c) || !isObj(l) || (c.resetAt || 0) !== (l.resetAt || 0)) return winner;
+    var mixed = mergeTutor(winner, other);
+    if (!syncTs()) return mixed;          // 這台第一次登入：照舊讓雲端進來，只補補習成績
+    var base = loadBase(cloudStr), out = parse(mixed), win = cloudWins ? c : l, oth = cloudWins ? l : c;
+    var later = function (f) { return function (x, y) { return (x[f] || 0) > (y[f] || 0); }; };
+    var put = function (k, v) { if (v !== undefined && JSON.stringify(v) !== JSON.stringify(out[k])) { out[k] = v; changed = true; } };
+    var changed = false, both = function (k) { return c[k] || l[k]; };
+    if (both("wrong") || both("wrongDel")) { var mw = mergeWrong(win, oth); put("wrong", mw.wrong); put("wrongDel", mw.wrongDel); }
+    Object.keys(COUNTERS).forEach(function (k) {
+      if (both(k)) put(k, lastDays(merge3(c[k] || {}, l[k] || {}, base && base[k], !!base), COUNTERS[k]));
+    });
+    if (both("tutorDue")) {
+      var td = unionBy(c.tutorDue, l.tutorDue, function (x, y) { return x.d > y.d; });
+      Object.keys(td).forEach(function (k) {
+        var x = (c.tutorDue || {})[k], y = (l.tutorDue || {})[k], z = ((base || {}).tutorDue || {})[k];
+        if (x && y && x.d === y.d) td[k] = { d: x.d, n: merge3(x.n, y.n, z && z.d === x.d ? z.n : 0, !!base) };
+      });
+      put("tutorDue", td);
+    }
+    if (both("answers")) put("answers", mergeList(win.answers, oth.answers, function (a) { return a.ts + ":" + a.t + ":" + (a.id || ""); }, 800));
+    if (both("review")) put("review", mergeList(win.review, oth.review, function (a) { return (a.ts || a.date) + ":" + (a.subj || ""); }, 30));
+    if (both("wlog")) put("wlog", mergeWlog(c.wlog || {}, l.wlog || {}));
+    if (both("daily")) put("daily", unionBy(win.daily, oth.daily, function (x, y) {
+      return x.done ? !y.done : !y.done && (x.refs || []).length > (y.refs || []).length;
+    }));
+    if (both("leitner")) put("leitner", unionBy(win.leitner, oth.leitner, function (x, y) { return (x.due || "") > (y.due || ""); }));
+    ["units", "lit", "writingLog", "eduLog"].forEach(function (k) { if (both(k)) put(k, unionBy(win[k], oth[k], later("ts"))); });
+    return changed ? JSON.stringify(out) : mixed;
   }
   function commitPending() {
     var p = pendingBlob; pendingBlob = null;
@@ -209,14 +335,14 @@
       Object.keys(p.blob).forEach(function (k) {
         if (k.indexOf(PREFIX) !== 0) return;
         var mine = k === MAIN_KEY ? localStorage.getItem(k) : null;
-        localStorage.setItem(k, mine ? mergeTutor(p.blob[k], mine) : p.blob[k]);
+        localStorage.setItem(k, mine ? mergeState(p.blob[k], mine, true) : p.blob[k]);
       });
     } catch (e) {
       unfreezeLocalWrites();
       setStatus("⚠️ 雲端進度存不進這台裝置");
       return false;
     }
-    setSyncTs(p.ts);
+    setSyncTs(p.ts, p.blob[MAIN_KEY]);
     return true;
   }
   function busyNow() {
@@ -249,19 +375,20 @@
     api("GET", null, function (err, res) {
       if (err || !res || !res.blob) { pendingBlob = null; return; }
       var ts = res.updatedAt || 0;
-      if (sameAsLocal(res.blob)) { setSyncTs(ts); pendingBlob = null; return; }
+      if (sameAsLocal(res.blob)) { setSyncTs(ts, res.blob[MAIN_KEY]); pendingBlob = null; return; }
       if (localHasUnpushed()) {
+        if (window.APP_SAVE) window.APP_SAVE();   // 還在記憶體裡的（計時）先落地，等一下會拿併好的換掉
         var mineNow = localStorage.getItem(MAIN_KEY);
         if (mineNow && res.blob[MAIN_KEY]) {
-          var mixed = mergeTutor(mineNow, res.blob[MAIN_KEY]);
+          var mixed = mergeState(res.blob[MAIN_KEY], mineNow, false);
           if (mixed !== mineNow) {
             try {
               localStorage.setItem(MAIN_KEY, mixed);
-              if (window.APP_ABSORB_TUTOR) window.APP_ABSORB_TUTOR(JSON.parse(mixed).tutorLog);
+              if (window.APP_ABSORB) window.APP_ABSORB(JSON.parse(mixed), MERGED);
             } catch (e) {}
           }
         }
-        setSyncTs(ts);
+        setSyncTs(ts, res.blob[MAIN_KEY]);
         pendingBlob = null;
         lastPushedHash = null;      // 強制下一輪真的推一次，把本機進度送上去
         return;
@@ -340,7 +467,9 @@
     try { localStorage.removeItem(SYNC_TS_KEY); } catch (e) {}
     lastPushedHash = null;
   }
-  function setSyncTs(ts) {
+  // main＝那個版本的雲端內容，下次兩台都有新進度時拿來當底（算這台多做了多少）
+  function setSyncTs(ts, main) {
+    saveBase(ts, main);
     try { localStorage.setItem(SYNC_TS_KEY, String(ts)); } catch (e) {}
   }
 
@@ -349,7 +478,7 @@
       if (err || !res || !res.blob) { if (done) done(err); return; }
       var serverTs = res.updatedAt || 0;
       if (serverTs > syncTs()) {
-        if (sameAsLocal(res.blob)) { setSyncTs(serverTs); if (done) done(null, false); return; }
+        if (sameAsLocal(res.blob)) { setSyncTs(serverTs, res.blob[MAIN_KEY]); if (done) done(null, false); return; }
         stashBlob(res.blob, serverTs);
         if (done) done(null, true);   // 呼叫端會呼叫 safeReload()，那時候才真的寫進本機
         return;
@@ -373,7 +502,7 @@
       if (gerr) { if (done) done(gerr); return; }
       if (gres && (gres.updatedAt || 0) > syncTs() && sameAsLocal(gres.blob)) {
         // 內容相同（多半是上一次 PUT 的回應沒收到）：對齊版本就好，不必重載，也不必再推一次
-        setSyncTs(gres.updatedAt);
+        setSyncTs(gres.updatedAt, gres.blob[MAIN_KEY]);
         lastPushedHash = h;
         if (done) done(null, false);
         return;
@@ -390,6 +519,7 @@
       }
       // 條件更新：把「我看到的雲端版本」一起送上去，後端比對不符就回 409（不會蓋掉別台的新資料）。
       // 兩台同時按下送出時，GET 的檢查會有時間差，這一層才是真正的保險。
+      try { localStorage.setItem(TRY_KEY, strHash(data[MAIN_KEY])); } catch (e) {}
       putProgress(data, function (err, res) {
         if (err === "conflict") {
           // 雲端在這幾百毫秒內被別台寫過：套用雲端資料重載，本機這輪的變更由重載後的畫面接手
@@ -397,7 +527,7 @@
             // ⚠️ 一定要「先比對再寫入」：舊版先把雲端資料寫進 localStorage 才呼叫 sameAsLocal()，
             //    那當然永遠相等 → 直接 return、不重載，畫面與記憶體留著舊 state，
             //    下一輪 push 又把舊資料推上去蓋掉別台的新進度（2026-09-14 codex 體檢）
-            if (sameAsLocal(res.blob)) { setSyncTs(res.updatedAt || 0); if (done) done(null, false); return; }
+            if (sameAsLocal(res.blob)) { setSyncTs(res.updatedAt || 0, res.blob[MAIN_KEY]); if (done) done(null, false); return; }
             stashBlob(res.blob, res.updatedAt || 0);
             safeReload();
             return;
@@ -414,7 +544,7 @@
         }
         lastPushedHash = h;
         setPushedKeys(Object.keys(data), h);   // 記下伺服器這次收到哪些 key 與內容雜湊
-        if (res && res.updatedAt) setSyncTs(res.updatedAt);
+        if (res && res.updatedAt) setSyncTs(res.updatedAt, data[MAIN_KEY]);
         setStatus("✓ 已同步");
         if (done) done(null, true);
       });
@@ -663,7 +793,7 @@
   // 測試入口（test/sync-session.js）：同步的「先比對再寫入、寫完立刻重載」是資料會不會不見的關鍵，
   // 但 pull／push 都是模組內部函式，不開個門就測不到。正式頁面不會用到這個物件。
   window.CloudSync._test = {
-    mergeTutor: mergeTutor, pull: pull, push: push, safeReload: safeReload, syncTs: syncTs,
+    mergeState: mergeState, pull: pull, push: push, safeReload: safeReload, syncTs: syncTs,
     pending: function () { return pendingBlob; },
   };
 
