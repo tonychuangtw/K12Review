@@ -215,6 +215,25 @@ function tutorWrongLines(book, tutor) {
   return out;
 }
 
+// 還沒做完的補習課（2026-12-09 Tony 選 A）：只看有補習紀錄的帳號；本週已列進度的不重複列。
+// 最近的先列，最多 3 堂，其餘只講幾堂。
+function tutorTodoLines(tl, tutor, end, listed) {
+  if (!Object.keys(tl || {}).length) return [];
+  const todo = tutor.filter((s) => s.date && s.date <= end && !listed.has(s.id)).map((s) => {
+    const v = tl[s.id];
+    if (v && v.runs && v.total) return null;
+    if (v && v.cur && (v.cur.o || []).length) return { s, st: '測驗沒交卷' };
+    if (v && v.read) return { s, st: '讀完未測' };
+    if (v && v.seg) return { s, st: `複習到第 ${v.seg}/${(s.segs || []).length} 段` };
+    return { s, st: '未開始' };
+  }).filter(Boolean).sort((a, b) => (a.s.date < b.s.date ? 1 : -1));
+  if (!todo.length) return [];
+  const out = [`  還沒做完的課（${todo.length} 堂）：`];
+  todo.slice(0, 3).forEach(({ s, st }) => out.push(`  · ${s.date.slice(5).replace('-', '/')} ${s.title}：${st}`));
+  if (todo.length > 3) out.push(`  · 另有 ${todo.length - 3} 堂較早的`);
+  return out;
+}
+
 // 一期的合計與每天做了什麼。本週、上週都走這支，兩邊算法才會一樣。
 function weekTotals(state, win, now) {
   const days = win.days;
@@ -333,7 +352,9 @@ function reportForUser(state, label, total, opt) {
     lines.push('', `每日練習完成 ${dailyDone}/7 天。每天做了什麼：`, ...dayLines);
   }
   const tw = tutorWrongLines(book, tutor);
-  if (tutorLines.length || tw.length) lines.push('', '補習及學校複習：', ...tutorLines, ...tw);
+  const listed = new Set(Object.keys(tl).filter((id) => { const at = tutorAt(tl[id]); return at >= win.from && at < win.to; }));
+  const todo = tutorTodoLines(tl, tutor, win.end, listed);
+  if (tutorLines.length || tw.length || todo.length) lines.push('', '補習及學校複習：', ...tutorLines, ...todo, ...tw);
   if (topWrong.length) {
     lines.push('', `本週答錯的題目（${Object.keys(byQ).length} 題，列 ${topWrong.length} 題）：`);
     topWrong.forEach(({ n, a }) => {
@@ -537,4 +558,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

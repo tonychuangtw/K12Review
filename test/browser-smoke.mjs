@@ -1655,8 +1655,8 @@ async (js) => {
   const dueTxt = (k) => js(`(document.querySelector('#tutorDue [data-due="${k}"]') || {}).textContent || ''`);
   check('日曆最上面有「今天先複習」，國文英文分開', /國文：今天先複習 10 題/.test(await dueTxt('chinese')) && /英文：今天先複習 4 題/.test(await dueTxt('english')), await dueTxt('chinese') + await dueTxt('english'));
   let dueHw = '', dueBad = '', dueMoved = 0, badLeft = 1;
-  const dueGo = async (k, n) => {
-    await js(`document.querySelector('#tutorDue [data-due="${k}"]').click()`); await sleep(400);
+  const dueGo = async (k, n, box = 'tutorDue') => {
+    await js(`document.querySelector('#${box} [data-due="${k}"]').click()`); await sleep(400);
     const head = await js(`document.getElementById('quizProgress').textContent`);
     for (let i = 0; i < n; i++) {
       // 選項會洗牌，依文字找正解。第一題選擇題故意答錯一次，手寫題用手寫完成
@@ -1698,6 +1698,22 @@ async (js) => {
   await sleep(600);
   check('日曆返回會回到匯入題庫大選單',
     await js(`!document.getElementById('view-imphome').classList.contains('hidden')`));
+  // 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：今天還沒做完才出現，離開回選科目、換回中文
+  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong.forEach(function(w){ if (w.t==='tutorCustom') { w.due='2026-01-01'; w.ok=0; } }); delete s.tutorDue; window.DueDebug.load(s); })()`);
+  await js(`window.NavDebug.go('subject')`); await sleep(500);
+  const sdTxt = (k) => js(`(document.querySelector('#subjDue [data-due="${k}"]') || {}).textContent || ''`);
+  check('選科目頁有國文、英文的今天先複習卡', /國文：今天先複習 10 題/.test(await sdTxt('chinese')) && /英文：今天先複習 4 題/.test(await sdTxt('english')), await sdTxt('chinese') + await sdTxt('english'));
+  await dueGo('chinese', 3, 'subjDue');
+  await js(`document.getElementById('quizExit').click()`); await sleep(500);
+  check('中途離開回到選科目頁，卡片顯示還有 7 題', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && /還有 7 題/.test(await sdTxt('chinese')), await sdTxt('chinese'));
+  await dueGo('english', 4, 'subjDue');
+  check('從選科目頁做英文也是整頁英文', await js(`window.UIEn.on()`));
+  check('結果頁的按鈕寫回選科目', /回選科目/.test(await js(`document.getElementById('quizAgain').textContent`)));
+  await js(`document.getElementById('quizAgain').click()`); await sleep(500);
+  check('英文做完回選科目頁、換回中文、英文卡收起來', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && !(await js(`window.UIEn.on()`)) && (await sdTxt('english')) === '', await sdTxt('english'));
+  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'}); window.DueDebug.load(s); })()`);
+  await js(`window.NavDebug.go('subject')`); await sleep(400);
+  check('沒有到期錯題就不出現卡片', await js(`document.getElementById('subjDue').children.length === 0`));
 
   await js(`window.NavDebug.go('home')`);
   await sleep(400);

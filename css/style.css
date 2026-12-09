@@ -1133,6 +1133,9 @@ button.wrong-item:active { transform: scale(0.995); }
 
 /* 補習日曆上方的「今天先複習 10 題」：寬度夠就並排，橫屏時日曆才不會被擠出畫面 */
 #tutorDue { grid-template-columns: 1fr; margin-bottom: 0.8rem; }
-#tutorDue:empty { display: none; }
+#tutorDue:empty, #subjDue:empty { display: none; }
+#subjDue { grid-template-columns: 1fr; margin-bottom: 0.8rem; }
+#subjDue .card-wide { grid-column: auto; }
+@media (min-width: 560px) { #subjDue { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
 #tutorDue .card-wide { grid-column: auto; }
 @media (min-width: 560px) { #tutorDue { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
