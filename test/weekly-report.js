@@ -76,6 +76,13 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(R.wrongTotals({ wrong: [{ t: 'reading', id: 'r305' }, { t: 'reading', id: 'r085' }] }, [], '2026-12-13').total === 1, '已停用的題號不算進錯題本');
   const wt = R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }, { t: 'tutorCustom', id: 'e1' }, { t: 'idioms', id: 'q1', due: '2026-12-01' }, { t: 'idioms', id: 'q9', due: '2026-12-14' }] }, tu, '2026-12-13');
   ok(wt.due === 3 && wt.total === 4 && wt.split === '補習國文 1、補習英文 1、其他 1', '到期只有一個數，沒有到期日的算到期（' + wt.split + '）');
+  // 還沒做完的課：沒有補習紀錄的帳號不列；本週已列的不重複；最近的先列，最多 3 堂
+  const tc = [1, 2, 3, 4, 5, 6].map((i) => ({ id: 'c' + i, date: '2026-12-0' + i, title: '課' + i, segs: [1, 2, 3, 4], qs: [] }));
+  ok(!R.tutorTodoLines({}, tc, '2026-12-13', new Set()).length, '沒有補習紀錄的帳號不列還沒做的課');
+  const td = R.tutorTodoLines({ c1: { read: 1 }, c2: { runs: 1, total: 5 }, c3: { seg: 2 }, c4: { read: 1, runs: 1, total: 3 }, c5: { read: 1 } }, tc, '2026-12-05', new Set(['c5'])).join('\n');
+  ok(/還沒做完的課（2 堂）[\s\S]*12\/03 課3：複習到第 2\/4 段[\s\S]*12\/01 課1：讀完未測/.test(td) && !/課2|課4|課5|課6/.test(td), '只列沒測完的，本週已列與還沒上的課不列（' + td + '）');
+  const t4 = R.tutorTodoLines({ c6: { runs: 1, total: 2 } }, tc, '2026-12-13', new Set()).join('\n');
+  ok(/（5 堂）/.test(t4) && /12\/05 課5：未開始/.test(t4) && /另有 2 堂較早的/.test(t4) && !/課2：/.test(t4), '最多列 3 堂，其餘只講幾堂（' + t4 + '）');
   ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');
   ok(/錯 4 次：手寫 ㄒㄧㄠ 貓頭鷹\n    正解：鴞[\s\S]*錯 2 次：題一\n    正解：乙/.test(wl) && !/錯 1 次|錯 9 次/.test(wl), '最常錯依累計次數排，手寫題印國字，只錯一次的不列');
   ok(!R.tutorWrongLines([], tu).length, '沒有補習錯題就不印');

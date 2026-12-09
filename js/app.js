@@ -1579,6 +1579,7 @@
     return b;
   }
   function renderSubjects() {
+    renderSubjDue();
     var box = $('subjectCards');
     box.innerHTML = '';
     var hidden = 0;
@@ -2375,7 +2376,7 @@
       round: 1, firstTry: {}, wrongNow: [], startedAt: Date.now(), combo: 0, best: 0,
       snaps: [], view: null // 已出過的題目快照（供「上一題」回顧）
     };
-    if (init) { quiz.i = init.i || 0; quiz.score = init.score || 0; quiz.tutorSess = init.sess; quiz.tutorDue = init.due; }
+    if (init) { quiz.i = init.i || 0; quiz.score = init.score || 0; quiz.tutorSess = init.sess; quiz.tutorDue = init.due; quiz.dueFrom = init.from; }
     $('quizResult').classList.add('hidden');
     document.querySelector('#view-quiz .quiz-card').classList.remove('hidden');
     show('quiz');
@@ -3182,12 +3183,12 @@
       $('quizResult').insertBefore(tline, $('quizAgain'));
       $('quizAgain').textContent = '← 回這堂補習';
     }
-    var tdue = quiz.tutorDue || null;
+    var tdue = quiz.tutorDue || null, tdueFrom = quiz.dueFrom;
     if (tdue) {
       var dline = document.createElement('div');
       dline.textContent = '到期錯題還有 ' + tutorDueList(tdue).length + ' 題';
       $('quizResult').insertBefore(dline, $('quizAgain'));
-      $('quizAgain').textContent = '← 回日曆';
+      $('quizAgain').textContent = tdueFrom === 'subject' ? '← 回選科目' : '← 回日曆';
     }
     if (search) $('quizAgain').textContent = '← 回搜尋結果';
     if (drill) {
@@ -3206,7 +3207,7 @@
       if (eduUnitId) { showEduUnits((eduUnitById(eduUnitId) || {}).lesson); return; }
       if (eduTest) { showEduHome(); return; }
       if (tsess) { showTutor(tsess); return; }
-      if (tdue) { showTutorCal(); return; }
+      if (tdue) { if (tdueFrom === 'subject') show('subject'); else showTutorCal(); return; }
       if (search) { show('search'); return; }
       if (mixed) { startMixedRound(); return; }   // 再抽一批混合題（原本會跳到錯題本）
       if (retry) showWrongbook();
@@ -3242,7 +3243,7 @@
       if (quiz && quiz.eduUnit) { showEduUnits((eduUnitById(quiz.eduUnit) || {}).lesson); return; }
       if (quiz && quiz.eduTest) { showEduHome(); return; }
       if (quiz && quiz.tutorSess) { showTutor(quiz.tutorSess); return; }
-      if (quiz && quiz.tutorDue) { showTutorCal(); return; }
+      if (quiz && quiz.tutorDue) { if (quiz.dueFrom === 'subject') show('subject'); else showTutorCal(); return; }
       if (importMode) { showCustom(); return; }   // 從匯入題庫進來的，退回匯入題庫
       show('home');
     }
@@ -5852,16 +5853,36 @@
     (state.tutorDue = state.tutorDue || {})[quiz.tutorDue] = { d: today(), n: n };
     save();
   }
-  function startTutorDue(subj) {
+  function startTutorDue(subj, from) {
     var n = tutorDueN(subj);
     var list = pickDue(tutorWrongs(subj), today(), n < DUE_N ? DUE_N - n : DUE_N);
-    if (!list.length) { renderTutorCal(); return; }
+    if (!list.length) { if (from === 'subject') renderSubjects(); else renderTutorCal(); return; }
     tutorQuizPending = subj === 'english' ? 'en' : null;
     try {
-      beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj });
+      beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj, from: from });
     } finally { tutorQuizPending = null; }
   }
   W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; save(); renderTutorCal(); } };   // 測試用
+  /* 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：有到期的補習錯題、今天還沒做完才出現，國文、英文各一張；
+     做完或離開回到選科目頁。 */
+  function renderSubjDue() {
+    var box = $('subjDue');
+    box.innerHTML = '';
+    // 選科目頁可能在下面 var SUBJ_NAME_SHORT／DUE_N 賦值之前就先畫，名稱與題數寫在這裡
+    var names = { chinese: '國文', english: '英文' };
+    Object.keys(names).forEach(function (subj) {
+      var due = tutorDueList(subj).length, n = tutorDueN(subj), left = Math.min(due, 10 - n);
+      if (left <= 0) return;
+      var b = document.createElement('button');
+      b.className = 'card card-wide card-due';
+      b.dataset.due = subj;
+      b.innerHTML = '<span class="card-icon">⏰</span><span class="card-title">' + names[subj] + '：' +
+        (n ? '接著複習，還有 ' + left + ' 題' : '今天先複習 ' + left + ' 題') +
+        '</span><span class="card-sub">補習及學校複習的到期錯題 ' + due + ' 題</span>';
+      b.addEventListener('click', function () { startTutorDue(subj, 'subject'); });
+      box.appendChild(b);
+    });
+  }
   function renderTutorDue() {
     var box = $('tutorDue');
     box.innerHTML = '';
