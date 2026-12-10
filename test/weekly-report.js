@@ -76,11 +76,12 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(R.wrongTotals({ wrong: [{ t: 'reading', id: 'r305' }, { t: 'reading', id: 'r085' }] }, [], '2026-12-13').total === 1, '已停用的題號不算進錯題本');
   const wt = R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }, { t: 'tutorCustom', id: 'e1' }, { t: 'idioms', id: 'q1', due: '2026-12-01' }, { t: 'idioms', id: 'q9', due: '2026-12-14' }] }, tu, '2026-12-13');
   ok(wt.due === 3 && wt.total === 4 && wt.split === '補習國文 1、補習英文 1、其他 1', '到期只有一個數，沒有到期日的算到期（' + wt.split + '）');
+  ok(JSON.stringify(wt.bySubj) === '{"chinese":1,"english":1}', 'due.json 要存的補習分科到期數（' + JSON.stringify(wt.bySubj) + '）');
   // 還沒做完的課：沒有補習紀錄的帳號不列；本週已列的不重複；最近的先列，最多 3 堂
   const tc = [1, 2, 3, 4, 5, 6].map((i) => ({ id: 'c' + i, date: '2026-12-0' + i, title: '課' + i, segs: [1, 2, 3, 4], qs: [] }));
   ok(!R.tutorTodoLines({}, tc, '2026-12-13', new Set()).length, '沒有補習紀錄的帳號不列還沒做的課');
   const td = R.tutorTodoLines({ c1: { read: 1 }, c2: { runs: 1, total: 5 }, c3: { seg: 2 }, c4: { read: 1, runs: 1, total: 3 }, c5: { read: 1 } }, tc, '2026-12-05', new Set(['c5'])).join('\n');
-  ok(/還沒做完的課（2 堂）[\s\S]*12\/03 課3：複習到第 2\/4 段[\s\S]*12\/01 課1：讀完未測/.test(td) && !/課2|課4|課5|課6/.test(td), '只列沒測完的，本週已列與還沒上的課不列（' + td + '）');
+  ok(/還沒做完的課（2 堂）[\s\S]*12\/03 課3：已讀 2\/4 段[\s\S]*12\/01 課1：讀完未測/.test(td) && !/課2|課4|課5|課6/.test(td), '只列沒測完的，本週已列與還沒上的課不列（' + td + '）');
   const t4 = R.tutorTodoLines({ c6: { runs: 1, total: 2 } }, tc, '2026-12-13', new Set()).join('\n');
   ok(/（5 堂）/.test(t4) && /12\/05 課5：未開始/.test(t4) && /另有 2 堂較早的/.test(t4) && !/課2：/.test(t4), '最多列 3 堂，其餘只講幾堂（' + t4 + '）');
   ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');
@@ -105,8 +106,10 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   // 補習讀到一半、重考到一半（act 是 v148 起的活動時間）
   const act = tpe('2026-12-09T18:00:00');
   const tl = (v) => R.reportForUser({ tutorLog: { s1: Object.assign({ runs: 0, ts: '' }, v) } }, '', 1, opt).text;
-  ok(/複習到第 2\/3 段，測驗還沒開始/.test(tl({ act, seg: 1 })), '讀到一半也列');
+  ok(/已讀 1\/3 段，測驗還沒開始/.test(tl({ act, seg: 1 })), '讀到一半也列');
   ok(/複習完成，還沒測驗/.test(tl({ act, read: true, seg: 3 })), '讀完還沒測驗也列');
+  ok(/複習完成，還沒測驗/.test(tl({ act, seg: 3 })), '段數讀滿但沒按結束也算讀完（跟 app.js tutorReadDone 一樣）');
+  ok(R.tutorProgress({ seg: 4 }, { segs: [1, 2, 3, 4] }).read && !R.tutorProgress({ seg: 3 }, { segs: [1, 2, 3, 4] }).read, 'tutorProgress：seg≥段數才算讀完');
   ok(/測驗做到 1\/2 題/.test(tl({ act, read: true, cur: { o: ['q1', 'q2'], a: { q1: 1 } } })), '測驗沒交卷也列');
   ok(/最佳 80%（無首次資料），重考做到 1\/2 題/.test(tl({ act, read: true, runs: 1, best: 8, total: 10, ts: '2026-11-01', cur: { o: ['q1', 'q2'], a: { q1: 1 } } })), '以前測過、這週重考到一半也列');
 

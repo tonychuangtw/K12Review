@@ -182,15 +182,16 @@ function wrongTotals(state, tutor, today) {
   const book = (Array.isArray((state || {}).wrong) ? state.wrong : []).filter((w) => w && !RETIRED[w.t + ':' + w.id]);
   const subj = {};
   tutor.forEach((s) => (s.qs || []).forEach((q) => { subj[q.id] = s.subject || 'chinese'; }));
-  const by = {};
+  const by = {}, bySubj = {};
   const due = book.filter((w) => isDue(w, today));
   due.forEach((w) => {
     const k = w.t === 'tutorCustom' && subj[w.id];
+    if (k) bySubj[k] = (bySubj[k] || 0) + 1;
     const name = k ? '補習' + (k === 'chinese' ? '國文' : SUBJ[k] || k) : '其他';
     by[name] = (by[name] || 0) + 1;
   });
   const names = Object.keys(by).sort((a, b) => (a === '其他') - (b === '其他'));
-  return { due: due.length, total: book.length, split: names.some((n) => n !== '其他') ? names.map((n) => `${n} ${by[n]}`).join('、') : '' };
+  return { due: due.length, total: book.length, bySubj, split: names.some((n) => n !== '其他') ? names.map((n) => `${n} ${by[n]}`).join('、') : '' };
 }
 function dueText(t, prev) {
   const diff = prev ? t.due - prev.due : null;
@@ -215,6 +216,14 @@ function tutorWrongLines(book, tutor) {
   return out;
 }
 
+// 一堂課的複習進度：本週清單與「還沒做完」共用這支，段數口徑才會一致（2026-12-09 夜檢）。
+// seg＝已答對的段數；段數讀滿但沒按結束，跟 app.js tutorReadDone 一樣當作讀完。
+function tutorProgress(v, s) {
+  const segN = s ? (s.segs || []).length : 0, seg = (v && v.seg) || 0;
+  const read = !!(v && v.read) || (segN > 0 && seg >= segN);
+  return { read, seg, segN, text: read ? '複習完成' : `已讀 ${seg}${segN ? '/' + segN : ''} 段` };
+}
+
 // 還沒做完的補習課（2026-12-09 Tony 選 A）：只看有補習紀錄的帳號；本週已列進度的不重複列。
 // 最近的先列，最多 3 堂，其餘只講幾堂。
 function tutorTodoLines(tl, tutor, end, listed) {
@@ -223,8 +232,9 @@ function tutorTodoLines(tl, tutor, end, listed) {
     const v = tl[s.id];
     if (v && v.runs && v.total) return null;
     if (v && v.cur && (v.cur.o || []).length) return { s, st: '測驗沒交卷' };
-    if (v && v.read) return { s, st: '讀完未測' };
-    if (v && v.seg) return { s, st: `複習到第 ${v.seg}/${(s.segs || []).length} 段` };
+    const pg = tutorProgress(v, s);
+    if (pg.read) return { s, st: '讀完未測' };
+    if (pg.seg) return { s, st: pg.text };
     return { s, st: '未開始' };
   }).filter(Boolean).sort((a, b) => (a.s.date < b.s.date ? 1 : -1));
   if (!todo.length) return [];
@@ -310,13 +320,12 @@ function reportForUser(state, label, total, opt) {
   const tutorLines = Object.keys(tl).filter((id) => { const at = tutorAt(tl[id]); return at >= win.from && at < win.to; })
     .map((id) => {
       const s = tutor.find((x) => x.id === id), v = tl[id];
-      const segN = s ? (s.segs || []).length : 0;
-      const read = v.read ? '複習完成' : `複習到第 ${Math.min((v.seg || 0) + 1, segN || 99)}${segN ? '/' + segN : ''} 段`;
+      const pg = tutorProgress(v, s), read = pg.text;
       const first = v.first && v.first.total ? `首次 ${v.first.pct}%、` : '';
       const noFirst = first ? '' : '（無首次資料）';
       // best 是答對題數不是百分比
       const doing = v.cur && (v.cur.o || []).length ? `做到 ${Object.keys(v.cur.a || {}).length}/${v.cur.o.length} 題` : '';
-      const test = !v.runs || !v.total ? (doing ? '測驗' + doing : v.read ? '還沒測驗' : '測驗還沒開始')
+      const test = !v.runs || !v.total ? (doing ? '測驗' + doing : pg.read ? '還沒測驗' : '測驗還沒開始')
         : `測驗 ${first}最佳 ${Math.round(100 * v.best / v.total)}%${noFirst}` + (doing ? `，重考${doing}` : '');
       return `  · ${s ? s.title : id}：${read}，${test}`;
     });
@@ -525,8 +534,8 @@ async function main(argv) {
     // Telegram 單則訊息上限 4096 字元：人一多整份週報就會超過，整份發送失敗
     // （沒有任何一段送出去，等於整週沒有回報）。切段送，段落界線優先切在空行上。
     const chunks = splitForTelegram(body, 3900);
-    const due = {};
-    users.forEach((u) => { if (u.state) { const t = wrongTotals(u.state, tutor, win.end); due[u.id] = { due: t.due, total: t.total }; } });
+    const due = {};   // subj：補習各科到期數，#W7HN「到期 A→B」的基準（12/09 夜檢）
+    users.forEach((u) => { if (u.state) { const t = wrongTotals(u.state, tutor, win.end); due[u.id] = { due: t.due, total: t.total, subj: t.bySubj }; } });
     return { texts: chunks.map((c, i) => (chunks.length > 1 ? `（${i + 1}/${chunks.length}）\n${c}` : c)), due };
   };
   if (argv.includes('--dry-run')) {
@@ -536,7 +545,9 @@ async function main(argv) {
     return;
   }
   const url = `https://api.telegram.org/bot${tgToken()}/sendMessage`;
-  const n = await deliver(win.end, make, (t) => sendChunk(url, t), STATE_DIR, argv.includes('--resend'));
+  let n;
+  try { n = await deliver(win.end, make, (t) => sendChunk(url, t), STATE_DIR, argv.includes('--resend')); }
+  catch (e) { e.message = `週報 ${win.end} 期發送失敗（已送的不會重送，重跑只補沒送的）：` + e.message; throw e; }   // 告警看 journal 就知道是哪一期
   console.log(n ? `weekly report sent（${n} 則）` : `${win.end} 這一期已經發過，沒有重發`);
 }
 
@@ -558,4 +569,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

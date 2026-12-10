@@ -1706,9 +1706,14 @@ async (js) => {
   await dueGo('chinese', 3, 'subjDue');
   await js(`document.getElementById('quizExit').click()`); await sleep(500);
   check('中途離開回到選科目頁，卡片顯示還有 7 題', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && /還有 7 題/.test(await sdTxt('chinese')), await sdTxt('chinese'));
+  enMiss.length = 0;
   await dueGo('english', 4, 'subjDue');
-  check('從選科目頁做英文也是整頁英文', await js(`window.UIEn.on()`));
-  check('結果頁的按鈕寫回選科目', /回選科目/.test(await js(`document.getElementById('quizAgain').textContent`)));
+  await enLog();
+  check('從選科目頁做英文也是整頁英文（含結果頁，沒有漏翻）', await js(`window.UIEn.on()`) && enMiss.length === 0, enMiss.slice(0, 8).join(' ｜ '));
+  check('英文結果頁的按鈕寫 Back to subjects', /Back to subjects/.test(await js(`document.getElementById('quizAgain').textContent`)), await js(`document.getElementById('quizAgain').textContent`));
+  const tdl = JSON.parse(await js(`JSON.stringify((JSON.parse(localStorage.getItem('chinese-review-v1')).tutorDueLog || {}))`));
+  const tdlDay = tdl[Object.keys(tdl).sort().pop()] || {};
+  check('今天先複習每天每科記題數與答對數（#W7HN）', tdlDay.english && tdlDay.english.n >= 4 && tdlDay.chinese && tdlDay.chinese.n >= 3 && tdlDay.english.ok <= tdlDay.english.n, JSON.stringify(tdlDay));
   await js(`document.getElementById('quizAgain').click()`); await sleep(500);
   check('英文做完回選科目頁、換回中文、英文卡收起來', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && !(await js(`window.UIEn.on()`)) && (await sdTxt('english')) === '', await sdTxt('english'));
   await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'}); window.DueDebug.load(s); })()`);
