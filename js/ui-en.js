@@ -65,7 +65,7 @@
     [/^✗ 不對，再想一次！（成績以第一次為準，這題已列入錯題本）/, '✗ Not quite. Try again! (Only your first answer counts. This one is now in your review list.)'],
     [/^精熟度：(.*)（取歷次最好的一次）$/, 'Level: $1 (your best score)'],
     [/^本回合結束$/, 'Quiz finished'], [/^答錯的題目已加入錯題本$/, 'Wrong answers were added to your review list.'],
-    [/^到期錯題還有 (\d+) 題$/, 'Questions still to review: $1'], [/^← 回日曆$/, '← Back to the calendar'],
+    [/^到期錯題還有 (\d+) 題$/, 'Questions still to review: $1'], [/^← 回日曆$/, '← Back to the calendar'], [/^← 回選科目$/, '← Back to subjects'],
     [/^← 回這堂補習$/, '← Back to this lesson'], [/^← 上一題$/, '← Back'],
     [/【題目】/g, 'Question: '], [/【正解】/g, 'Answer: '], [/【完整解析】/g, 'Explanation:'],
     [/正確答案：/g, 'Correct answer: '],

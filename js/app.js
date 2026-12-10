@@ -31,6 +31,9 @@
   function tutorQs(id) { return DATA.tutorCustom.filter(function (q) { return q._sess === id; }); }
   var SUBJECTS = W.APP_SUBJECTS || [{ key: 'chinese', name: '國語', icon: '📖', ready: true, desc: '' }];
   var CHECKS = W.APP_CHECKS || {};   // 解析確認題（js/data/checks-*.js）
+  // 補習錯題「今天先複習」每天幾題、各科簡稱：選科目頁、補習日曆、到期卡共用（放檔頭，渲染順序不影響）
+  var DUE_N = 10;
+  var SUBJ_NAME_SHORT = { chinese: '國文', english: '英文', math: '數學', science: '自然', social: '社會' };
 
   /* ---------- 純函式（node 測試用，經 window.PURE 匯出） ---------- */
 
@@ -2743,7 +2746,7 @@
       logGen(q, e, ok);
       wlogAdd(quizAct(), e, ok, q);
       tutorMark(q.item.id, ok);
-      tutorDueMark();
+      tutorDueMark(ok);
     }
     if (ok) touchWrongOnCorrect(e.t, q.item.id);
     else {
@@ -3065,7 +3068,7 @@
       if (firstEncounter) logGen(q, e, ok);   // 每日練習與總結測驗不算自主練習
       if (firstEncounter) wlogAdd(quizAct(), e, ok, q);   // 逐題紀錄：那天做過的都能回頭再看
       if (firstEncounter) tutorMark(q.item.id, ok);       // 補習總測驗：每題第一次作答當下就存
-      if (firstEncounter) tutorDueMark();
+      if (firstEncounter) tutorDueMark(ok);
       if (firstEncounter && quiz.mode === 'drill') {
         state.drillPos = state.drillPos || {};
         state.drillPos[quiz.drillKey] = quiz.drillBase + quiz.i + 1;
@@ -5808,7 +5811,6 @@
     return { icon: '📚', cls: 'cram', short: '補' + subj.charAt(0),
       label: '補習 · ' + (t.teacher || '') + subj };
   }
-  var SUBJ_NAME_SHORT = { chinese: '國文', english: '英文', math: '數學', science: '自然', social: '社會' };
   function tutorCountText() {
     var sc = TUTOR.filter(function (t) { return t.kind === 'school'; }).length;
     return '補習 ' + (TUTOR.length - sc) + ' 堂' + (sc ? '、學校 ' + sc + ' 堂' : '');
@@ -5838,7 +5840,6 @@
   }
   /* 今天先複習 10 題（2026-12-08 Tony 選 A）：從到期的補習錯題挑，國文、英文分開。
      答過的題會自動延後到期日，所以中途離開不用另存進度，只記今天這科做了幾題。 */
-  var DUE_N = 10;
   function tutorWrongs(subj) {
     return state.wrong.filter(function (w) { return w.t === 'tutorCustom' && TUTOR_SUBJ[w.id] === subj; });
   }
@@ -5847,10 +5848,14 @@
     var r = (state.tutorDue || {})[subj];
     return r && r.d === today() ? r.n : 0;
   }
-  function tutorDueMark() {
+  function tutorDueMark(ok) {
     if (!quiz || !quiz.tutorDue) return;
     var n = tutorDueN(quiz.tutorDue) + 1;
     (state.tutorDue = state.tutorDue || {})[quiz.tutorDue] = { d: today(), n: n };
+    // 每天每科做幾題、答對幾題（#W7HN 週報複習用量；12/09 夜檢提前開始記）。sync.js COUNTERS 合併、留 30 天
+    var day = ((state.tutorDueLog = state.tutorDueLog || {})[today()] = state.tutorDueLog[today()] || {});
+    var r = day[quiz.tutorDue] || (day[quiz.tutorDue] = { n: 0, ok: 0 });
+    r.n++; if (ok) r.ok++;
     save();
   }
   function startTutorDue(subj, from) {
@@ -5868,10 +5873,9 @@
   function renderSubjDue() {
     var box = $('subjDue');
     box.innerHTML = '';
-    // 選科目頁可能在下面 var SUBJ_NAME_SHORT／DUE_N 賦值之前就先畫，名稱與題數寫在這裡
-    var names = { chinese: '國文', english: '英文' };
+    var names = SUBJ_NAME_SHORT;
     Object.keys(names).forEach(function (subj) {
-      var due = tutorDueList(subj).length, n = tutorDueN(subj), left = Math.min(due, 10 - n);
+      var due = tutorDueList(subj).length, n = tutorDueN(subj), left = Math.min(due, DUE_N - n);
       if (left <= 0) return;
       var b = document.createElement('button');
       b.className = 'card card-wide card-due';

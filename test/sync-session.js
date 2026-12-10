@@ -385,7 +385,7 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   };
   const w = (id, x) => Object.assign({ t: 'tutorCustom', id, n: 1, ok: 0, due: D, added: now - 9e6, lastWrong: now - 9e6 }, x);
   const start = {
-    wrong: [w('q1'), w('q2'), w('q3')], answers: [{ ts: 1, t: 'x', ok: 1, id: 'q0' }], tutorDue: { chinese: { d: D, n: 2 } },
+    wrong: [w('q1'), w('q2'), w('q3')], answers: [{ ts: 1, t: 'x', ok: 1, id: 'q0' }], tutorDue: { chinese: { d: D, n: 2 } }, tutorDueLog: { [D]: { chinese: { n: 2, ok: 1 } } },
     gen: { [D]: { n: 10, ok: 5, cats: { x: { n: 10, ok: 5 } }, refs: [{ t: 'x', id: 'q0' }] } }, stats: { x: { n: 100, ok: 50 } },
     tlog: { [D]: { chinese: { import: { ms: 1000, n: 10, ok: 5 } } } }, wlog: { [D]: [{ a: 'drill', e: { t: 'x', id: 'q0' }, ok: 1 }] }, daily: {}, theme: 'a',
   };
@@ -393,7 +393,7 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   A.localStorage.setItem(key, JSON.stringify(start)); A.sync(); B.sync();
   const play = (e, id, n) => e.edit((s) => {
     for (let i = 0; i < n; i++) {
-      s.gen[D].n++; s.gen[D].cats.x.n++; s.stats.x.n++; s.tutorDue.chinese.n++; s.tlog[D].chinese.import.n++; s.tlog[D].chinese.import.ms += 100;
+      s.gen[D].n++; s.gen[D].cats.x.n++; s.stats.x.n++; s.tutorDue.chinese.n++; s.tutorDueLog[D].chinese.n++; s.tlog[D].chinese.import.n++; s.tlog[D].chinese.import.ms += 100;
       s.answers.push({ ts: now + id.charCodeAt(0) * 100 + i, t: 'x', ok: 0, id: id + i });
       s.wlog[D].push({ a: 'drill', e: { t: 'x', id: id + i }, ok: 0 });
     }
@@ -409,6 +409,7 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   ok([a, b].every((s) => q(s, 'q1').ok === 1 && q(s, 'q1').due === '2026-12-11' && q(s, 'q3').n === 2), '同一題以最後動過的那台為準');
   const sum = (s) => [s.gen[D].n, s.gen[D].cats.x.n, s.stats.x.n, s.tutorDue.chinese.n, s.tlog[D].chinese.import.n, s.tlog[D].chinese.import.ms].join();
   ok(sum(a) === '17,17,107,9,17,1700' && sum(b) === sum(a), '題數與分鐘兩台相加，不少算也不重複（' + sum(a) + '）');
+  ok([a, b].every((s) => s.tutorDueLog[D].chinese.n === 9 && s.tutorDueLog[D].chinese.ok === 1), '補習複習每日紀錄兩台相加（#W7HN）');
   ok([a, b].every((s) => s.answers.length === 8 && s.wlog[D].length === 8 && s.gen[D].refs.length === 3 && Object.keys(s.daily).length === 2), '逐題紀錄與每日練習兩台都在');
   const still = server.updatedAt; A.sync(); B.sync(); A.sync();
   ok(server.updatedAt === still, '併完就穩定，兩台不會互相一直推');

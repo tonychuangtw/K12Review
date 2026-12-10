@@ -204,7 +204,7 @@
      - 逐題紀錄：兩邊聯集，依時間排
      其餘欄位（設定、刷題位置…）照勝出的那份。有一台按過「清除所有紀錄」（resetAt 不同）就不併，免得清掉的又回來。 */
   var BASE_KEY = "sync.base.chinese", TRY_KEY = "sync.try.chinese";   // 不可用 PREFIX 開頭，否則會被推上雲端
-  var COUNTERS = { gen: 30, tlog: 61, chk: 30, dwell: 30, stats: 0 };   // 欄位：保留幾天（0＝不是按天）
+  var COUNTERS = { gen: 30, tlog: 61, chk: 30, dwell: 30, stats: 0, tutorDueLog: 30 };   // 欄位：保留幾天（0＝不是按天）
   var MERGED = ["tutorLog", "wrong", "wrongDel", "tutorDue", "answers", "wlog", "daily", "review", "units", "lit",
     "leitner", "writingLog", "eduLog"].concat(Object.keys(COUNTERS));
   var DEL_KEEP = 180 * 86400000;
