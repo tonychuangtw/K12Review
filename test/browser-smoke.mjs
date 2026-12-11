@@ -1734,9 +1734,22 @@ async (js) => {
   check('今天先複習每天每科記題數與答對數（#W7HN）', tdlDay.english && tdlDay.english.n === 4 && tdlDay.chinese && tdlDay.chinese.n === 3 && tdlDay.english.ok <= tdlDay.english.n, JSON.stringify(tdlDay));
   await js(`document.getElementById('quizAgain').click()`); await sleep(500);
   check('英文做完回選科目頁、換回中文、英文卡收起來', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && !(await js(`window.UIEn.on()`)) && (await sdTxt('english')) === '', await sdTxt('english'));
-  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'}); window.DueDebug.load(s); })()`);
+  // 錯題都沒到期：今天先複習卡不出現；留 4 題給家長頁「已連對 2 次」（國文 2/3、英文 0/1）
+  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'});
+    var qs=function(sub){ return [].concat.apply([],window.APP_TUTOR.filter(function(t){return (t.subject||'chinese')===sub}).map(function(t){return t.qs})); };
+    var c=qs('chinese'), e=qs('english'); [[c[0],2],[c[1],0],[c[2],3],[e[0],0]].forEach(function(x){ s.wrong.push({t:'tutorCustom',id:x[0].id,n:1,ok:x[1],due:'2099-01-01'}); });
+    window.DueDebug.load(s); })()`);
   await js(`window.NavDebug.go('subject')`); await sleep(400);
-  check('沒有到期錯題就不出現卡片', await js(`document.getElementById('subjDue').children.length === 0`));
+  check('沒有到期錯題就不出現今天先複習卡', await js(`document.querySelectorAll('#subjDue [data-due]').length === 0`));
+  // 最近一堂還沒做完的課（2026-12-11 Tony 選 A）：選科目頁一張卡，點了直接開那堂
+  const todoWant = await js(`(function(){ var tl=JSON.parse(localStorage.getItem('chinese-review-v1')).tutorLog||{}, d=new Date(), td=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var l=window.APP_TUTOR.filter(function(t){ var r=tl[t.id]; return t.date<=td && !(r&&r.runs&&r.total); }).sort(function(a,b){return a.date<b.date?1:-1}); return l.length?l[0].id:''; })()`);
+  const todoCards = await js(`[].map.call(document.querySelectorAll('#subjDue [data-todo]'), function(c){return c.dataset.todo}).join(',')`);
+  check('選科目頁有一張「還沒做完的課」卡，是日期最近、還沒測驗的那堂', !!todoWant && todoCards === todoWant, todoWant + ' vs ' + todoCards);
+  await js(`document.querySelector('#subjDue [data-todo]').click()`); await sleep(500);
+  const todoTitle = await js(`(window.APP_TUTOR.filter(function(t){return t.id===${JSON.stringify(todoWant)}})[0]||{}).title`);
+  check('點了直接打開那一堂', await js(`!document.getElementById('view-tutor').classList.contains('hidden')`) && (await js(`document.getElementById('tutorTitle').textContent`)).includes(todoTitle), todoTitle);
+  await js(`document.getElementById('tutorExit').click()`); await sleep(400);
 
   await js(`window.NavDebug.go('home')`);
   await sleep(400);
@@ -1746,6 +1759,8 @@ async (js) => {
   await sleep(1400);
   check('家長／老師檢視看得到匯入題庫那一區',
     /匯入題庫/.test(await js(`document.getElementById('parentBody').textContent`)));
+  const okRow = await js(`(document.querySelector('#parentBody [data-tutor-ok]') || {}).textContent || ''`);
+  check('家長檢視有「補習錯題已連對 2 次」國文 2/3、英文 0/1', /國文 2\/3 題/.test(okRow) && /英文 0\/1 題/.test(okRow), okRow);
   check('這一段流程沒有未捕捉的 JS 錯誤', (await js(`(window.__errs || []).join(' | ')`)) === '',
     await js(`(window.__errs || []).join(' | ')`));
 });

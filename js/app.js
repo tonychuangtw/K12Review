@@ -5419,6 +5419,18 @@
           '</span>';
         body.appendChild(row3);
       });
+      // 錯題有沒有在減少（2026-12-11 Tony 選 A）：補習錯題答對後要連對 2 次才算記住，不用等週報就看得到
+      var okLine = Object.keys(SUBJ_NAME_SHORT).map(function (subj) {
+        var tw = wrongArr.filter(function (w) { return w.t === 'tutorCustom' && TUTOR_SUBJ[w.id] === subj; });
+        return tw.length ? SUBJ_NAME_SHORT[subj] + ' ' + tw.filter(function (w) { return (w.ok || 0) >= 2; }).length + '/' + tw.length + ' 題' : '';
+      }).filter(Boolean);
+      if (okLine.length) {
+        var rowOk = document.createElement('div');
+        rowOk.className = 'prog-row';
+        rowOk.dataset.tutorOk = '1';
+        rowOk.innerHTML = '<b>✅ 補習錯題已連對 2 次</b><span>' + okLine.join('、') + '</span>';
+        body.appendChild(rowOk);
+      }
       hintEl('共 ' + TUTOR.length + ' 堂補習／學校內容，已測驗 ' + tDone + ' 堂。' +
         '孩子從「📦 匯入題庫 →📅 補習及學校複習」點日曆選日期，先看當天的複習內容再做測驗；' +
         '「首次」是第一次測驗時每題第一次作答的正確率，重測不會改；' +
@@ -5890,6 +5902,30 @@
       b.addEventListener('click', function () { startTutorDue(subj, 'subject'); });
       box.appendChild(b);
     });
+    // 最近一堂還沒做完的課（2026-12-11 Tony 選 A）：新課原本要點三層才看得到，這裡直接開那堂
+    var todo = tutorLatestTodo();
+    if (todo) {
+      var c = document.createElement('button');
+      c.className = 'card card-wide card-due';
+      c.dataset.todo = todo.t.id;
+      c.innerHTML = '<span class="card-icon">' + tutorTag(todo.t).icon + '</span><span class="card-title">還沒做完的課：' +
+        (todo.t.title.indexOf(todo.t.date) >= 0 ? '' : todo.t.date.slice(5).replace('-', '/') + ' ') + escHtml(todo.t.title) + '</span><span class="card-sub">' + tutorTag(todo.t).label + ' · ' + todo.st + '</span>';
+      c.addEventListener('click', function () { showTutor(todo.t.id); });
+      box.appendChild(c);
+    }
+  }
+  // 日期最近、已經上過（不晚於今天）、還沒交過卷的那一堂；狀態寫法跟週報「還沒做完的課」一樣
+  function tutorLatestTodo() {
+    var td = today();
+    var list = TUTOR.filter(function (t) {
+      var r = tutorStat(t.id);
+      return t.date && t.date <= td && !(r && r.runs && r.total);
+    }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    if (!list.length) return null;
+    var t = list[0], r = tutorStat(t.id) || {}, segN = (t.segs || []).length;
+    var st = r.cur && (r.cur.o || []).length ? '測驗做到一半' : tutorReadDone(t.id) ? '複習完了，還沒測驗' :
+      r.seg ? '已讀 ' + r.seg + '/' + segN + ' 段' : '還沒開始';
+    return { t: t, st: st };
   }
   function renderTutorDue() {
     var box = $('tutorDue');
