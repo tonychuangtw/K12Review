@@ -1,10 +1,12 @@
 STATUS: paused
-OBJECTIVE: 劍橋英檢持續擴題，只新增 FCE、CAE、CPE；Tony 12/04 14:55 明確授權兩站後續例行擴題驗收後自行發布。
-NEXT_ACTION: 【12/13（日）20:00 後先做】核對新版家長週報首次發送：journalctl -u chinese-weekly-report.service 看有送達、沒重複，英檢與補習數字和 progress.db 一致，結果寫進 plans k12review-weekly-report 頁；確認「還沒做完的課」那段（v149 新加）有出現。驗收正常就做 #W7HN（Tony 12/09 選 A）：先把 state.tutorDue[科] 從只存當天 {d,n} 改成存近 30 天每天的複習題數、答對數與到期數（跟雲端同步合併要一起改），再在週報補習段加一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」，上線後在 k12review-weekly-report 頁補記錄。其餘：暫停擴題，等 Tony 說繼續。他說繼續才跑 `tools/cambridge-round.sh 88 A`（第 88 輪 A 組），流程照 LanExamMock/docs/expansion-brief.md，下一版是 v150。⛔ 在那之前不自己開新一輪。
-VALIDATION: v149（第 87 輪 348 題，fc59d23b）已上線，線上異動檔比對一致：449908 passed, 0 failed、browser-smoke 全過；CamReview 已同步 v149（d7e26c9），線上一致；plans 兩頁已補。
-BLOCKERS: 等 Tony 說繼續擴題（自 12/07；TG 3760「這段寫完就先暫停了」）。
-PATHS: ~/TelegramClaude/LanExamMock（main）；擴題規則與每輪流程 LanExamMock/docs/expansion-brief.md；出題避坑 LanExamMock/docs/authoring-pitfalls.md；CamReview ~/TelegramClaude/CamReview（tools/sync-banks.js）；案子頁 ~/TelegramClaude/plans/chinese/lanexammock.md；https://tony-plans.pages.dev/chinese/lanexammock；https://tony-plans.pages.dev/chinese/camreview
-UPDATED: 2026-12-09 16:05 台北（擴題仍暫停；K12Review v149 上線：選科目頁今天先複習卡、週報列未做完的課；12/13 週報待驗，之後做 #W7HN）
+OBJECTIVE: 收尾每晚檢視、12/13 家長週報首發驗收、之後做 #W7HN；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
+NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本線】核對家長週報首發：journalctl -u chinese-weekly-report.service 看送達、沒重複；送後自檢（weekly-report.js --check --end 2026-12-13）有沒有告警；英檢與補習數字對 progress.db；結果寫進 plans k12review-weekly-report 維護記錄、在本頻道回 Tony 一句。驗收正常就做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+VALIDATION: K12Review v151（d6d821ea）：test.js 全過、weekly-report 測試全過、browser-smoke 395 項 0 敗，線上 versions.js 已比對。LanExamMock v151（f6b787cb）：test.js 449,910 passed 0 failed、sync-session 全過、browser-smoke 全過（含題庫檔 404 五項），線上 versions.js 是 v151。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）。
+PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v151）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）、chinese-weekly-verify-1213.timer（user，12/13 20:45）；~/TelegramClaude/LanExamMock（main）；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
+UPDATED: 2026-12-11 09:30 台北（夜檢 12/10 處理完：K12Review v151、LanExamMock v151 上線；12/09、12/10 兩晚全部標完）
+
+12/11 夜檢 12/10 處理完（含補標 12/09）：K12Review v151 d6d821ea、LanExamMock v151 f6b787cb；待 Tony：補習錯題連對數、選科目頁未做完的課卡、英檢用量 SQL、iPad 三人聽力、十校頁更新到 2027 與級分快篩。
 
 12/09 夜檢 12/08 的 23 條處理完：v148 上線（921ed180），等 Tony 三件：選科目頁「今天先複習」卡、週報列未做的課、週報加複習用量，都在案子頁待確認。
 
