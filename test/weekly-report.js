@@ -67,6 +67,11 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(/沒練習：B（最後 09\/20）、C（沒有紀錄）/.test(all) && !/👤 B/.test(all), '30 天沒作答的帳號併成末尾一行');
   ok(!/完全沒有任何練習/.test(all), '有人只做補習複習時不說「完全沒有練習」');
   ok(/完全沒有任何練習/.test(R.buildReport([{ label: 'B', state: idle }], opt)), '真的都沒練才提醒');
+  // 本週沒練＋雲端超過 7 天沒同步 → 印最後同步日；有同步就不印
+  const lastWk = { gen: { '2026-11-28': { n: 3, ok: 1 } } };
+  const stale = R.buildReport([{ label: 'S', state: lastWk, synced: tpe('2026-11-28T20:00:00') }], opt);
+  const fresh = R.buildReport([{ label: 'S', state: lastWk, synced: tpe('2026-12-12T20:00:00') }], opt);
+  ok(/雲端最後同步 11\/28/.test(stale) && !/雲端最後同步/.test(fresh), '本週沒練且超過 7 天沒同步才印最後同步日');
 
   // 補習到期錯題、最常錯 3 題
   const tu = [{ id: 'a', title: '國文堂', qs: [{ id: 'q1', q: '【國文堂】題一', options: ['甲', '乙'], answer: 1 }, { id: 'q2', t: 'write', ch: '鴞', zhuyin: 'ㄒㄧㄠ', hint: '貓頭鷹' }] },
@@ -131,6 +136,15 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const n2 = await R.deliver('2026-12-13', make, send, dir), n3 = await R.deliver('2026-12-13', make, send, dir);
   ok(out.join('') === '一二三' && n2 === 2 && n3 === 0 && made === 1, '重跑只送剩下的，發完再跑不重發');
   ok(JSON.parse(fs.readFileSync(path.join(dir, 'due.json')))['2026-12-13'].u.due === 5, '整份送成功才記到期數');
+  // 發送後自檢：缺 subj、內容有 NaN 都要抓到；補齊後通過
+  const ck = R.checkSent('2026-12-13', dir);
+  ok(ck.length === 1 && /subj/.test(ck[0]) && /沒發/.test(R.checkSent('2026-12-20', dir)[0]), '自檢抓得到缺分科與沒發的期別');
+  const make2 = () => ({ texts: ['甲 NaN 題'], due: { u: { due: 1, total: 1, subj: {} } } });
+  await R.deliver('2026-12-20', make2, async () => {}, dir);
+  ok(R.checkSent('2026-12-20', dir).join() === '第 1 則有「NaN」', '自檢抓得到內容裡的 NaN');
+  const make3 = () => ({ texts: ['乙 3 題'], due: { u: { due: 1, total: 1, subj: { chinese: 1 } } } });
+  await R.deliver('2026-12-27', make3, async () => {}, dir);
+  ok(R.checkSent('2026-12-27', dir).length === 0, '送滿、有分科、內容乾淨就通過');
   fs.rmSync(dir, { recursive: true });
 
   // 發送重試

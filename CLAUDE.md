@@ -154,6 +154,7 @@ Tony 把兒子當天補習的講義拍照傳到本線，整理成「一堂課一
   而家長週報的排程讀的是 workdir 的檔，沒併回來週報就看不到新課（2026-12-07 每晚檢視）
 - 總測驗每答一題就存 `tutorLog[id].cur`，答完當下結算；`first` 是首次成績只寫一次。`best`／`last` 是**答對題數不是百分比**，`ts` 是**日期字串**（毫秒在 `at`）
 - 新增一堂之後跑 `node test/test.js`（資料守門）與 `node test/browser-smoke.mjs`（走完日曆→複習→測驗→精熟度）
+- ⛔ **smoke 有任何一項 ✗ 就不發布**（2026-12-10 夜檢：v149、v150 都帶著「國文作答仍算國文」沒過就上線，那是真 bug——logAct 不存檔、最後一題漏記）。不管是不是「舊的錯」，先修到 0 敗再 push；push 後 `curl -s https://tonychuangtw.github.io/K12Review/js/versions.js | head -3` 比對線上版號
 
 ## 2026-08-20 導覽與命名（Tony 五點回報後定案）
 

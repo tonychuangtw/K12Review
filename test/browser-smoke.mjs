@@ -7,7 +7,11 @@
  */
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { setTimeout as sleep } from 'node:timers/promises';
+import { setTimeout as rawSleep } from 'node:timers/promises';
+// 機器很忙（別條線在跑模擬器、WebKit）時固定秒數等不夠，每次斷在不同地方（2026-12-11 負載 11 實撞）：
+// SMOKE_SLOW=2 node test/browser-smoke.mjs 把所有等待放慢兩倍
+const SLOW = Math.max(1, Number(process.env.SMOKE_SLOW) || 1);
+const sleep = (ms) => rawSleep(ms * SLOW);
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -64,7 +68,18 @@ const FAKE_WRITER = `
   };
 `;
 
+// 指定的埠被別的程式佔著（2026-12-11：別條線的預覽伺服器常駐 8763），頁面會載到別人的站、app 起不來。
+// 先試著 listen，被佔就往後找空的
+async function freePort(p) {
+  const net = await import('node:net');
+  for (let q = p; q < p + 200; q++) {
+    const ok = await new Promise((r) => { const sv = net.createServer().once('error', () => r(false)).once('listening', () => sv.close(() => r(true))).listen(q, '127.0.0.1'); });
+    if (ok) return q;
+  }
+  throw new Error('找不到空的埠（從 ' + p + ' 起）');
+}
 async function session(port, cdpPort, { blockWriter, seed }, run) {
+  port = await freePort(port); cdpPort = await freePort(cdpPort);
   const server = spawn('python3', ['-m', 'http.server', String(port)], { cwd: ROOT, stdio: 'ignore' });
   const chrome = spawn(SHELL, [`--remote-debugging-port=${cdpPort}`, '--no-sandbox', '--disable-gpu', 'about:blank'], { stdio: 'ignore' });
   try {
@@ -111,6 +126,8 @@ async function session(port, cdpPort, { blockWriter, seed }, run) {
       await sleep(500);
       if (await js(`document.readyState === 'complete' && location.port === '${port}'`)) break;
     }
+    // 讀到 complete 不代表 app.js 跑完（題庫分批載入），等 NavDebug 出現（最多 30 秒）
+    for (let t = 0; t < 60 && !(await js(`!!window.NavDebug`)); t++) await rawSleep(500);
     await sleep(1000);
     await run(js);
     const errs = await js(`JSON.stringify(window.__errs || [])`);
@@ -1699,7 +1716,7 @@ async (js) => {
   check('日曆返回會回到匯入題庫大選單',
     await js(`!document.getElementById('view-imphome').classList.contains('hidden')`));
   // 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：今天還沒做完才出現，離開回選科目、換回中文
-  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong.forEach(function(w){ if (w.t==='tutorCustom') { w.due='2026-01-01'; w.ok=0; } }); delete s.tutorDue; window.DueDebug.load(s); })()`);
+  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong.forEach(function(w){ if (w.t==='tutorCustom') { w.due='2026-01-01'; w.ok=0; } }); delete s.tutorDue; s.tutorDueLog={}; for (var i=0;i<35;i++) s.tutorDueLog['2025-0'+(1+(i>>4))+'-'+String(10+(i%16))]={chinese:{n:1,ok:1}}; window.DueDebug.load(s); })()`);
   await js(`window.NavDebug.go('subject')`); await sleep(500);
   const sdTxt = (k) => js(`(document.querySelector('#subjDue [data-due="${k}"]') || {}).textContent || ''`);
   check('選科目頁有國文、英文的今天先複習卡', /國文：今天先複習 10 題/.test(await sdTxt('chinese')) && /英文：今天先複習 4 題/.test(await sdTxt('english')), await sdTxt('chinese') + await sdTxt('english'));
@@ -1713,7 +1730,8 @@ async (js) => {
   check('英文結果頁的按鈕寫 Back to subjects', /Back to subjects/.test(await js(`document.getElementById('quizAgain').textContent`)), await js(`document.getElementById('quizAgain').textContent`));
   const tdl = JSON.parse(await js(`JSON.stringify((JSON.parse(localStorage.getItem('chinese-review-v1')).tutorDueLog || {}))`));
   const tdlDay = tdl[Object.keys(tdl).sort().pop()] || {};
-  check('今天先複習每天每科記題數與答對數（#W7HN）', tdlDay.english && tdlDay.english.n >= 4 && tdlDay.chinese && tdlDay.chinese.n >= 3 && tdlDay.english.ok <= tdlDay.english.n, JSON.stringify(tdlDay));
+  check('tutorDueLog 本機寫入就只留 30 天', Object.keys(tdl).length === 30, Object.keys(tdl).length);
+  check('今天先複習每天每科記題數與答對數（#W7HN）', tdlDay.english && tdlDay.english.n === 4 && tdlDay.chinese && tdlDay.chinese.n === 3 && tdlDay.english.ok <= tdlDay.english.n, JSON.stringify(tdlDay));
   await js(`document.getElementById('quizAgain').click()`); await sleep(500);
   check('英文做完回選科目頁、換回中文、英文卡收起來', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && !(await js(`window.UIEn.on()`)) && (await sdTxt('english')) === '', await sdTxt('english'));
   await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'}); window.DueDebug.load(s); })()`);
