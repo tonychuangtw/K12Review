@@ -1,10 +1,10 @@
 STATUS: paused
 OBJECTIVE: 收尾每晚檢視、12/13 家長週報首發驗收、之後做 #W7HN；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
-NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本線】核對家長週報首發：journalctl -u chinese-weekly-report.service 看送達、沒重複；送後自檢（weekly-report.js --check --end 2026-12-13）有沒有告警；英檢與補習數字對 progress.db；結果寫進 plans k12review-weekly-report 維護記錄、在本頻道回 Tony 一句。驗收正常就做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本線】核對家長週報首發：journalctl -u chinese-weekly-report.service 看送達、沒重複；送後自檢（weekly-report.js --check --end 2026-12-13）有沒有告警；英檢與補習數字對 progress.db；結果寫進 plans k12review-weekly-report 維護記錄、在本頻道回 Tony 一句。同一輪（Tony 12/11 TG 3787 第 3 點）：從 progress.db 唯讀查 FCE、CAE、CPE 各題型做過幾題、佔題庫幾成，跟週報驗收一起回報，讓 Tony 決定要不要開第 88 輪。驗收正常就做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
 VALIDATION: K12Review v151（d6d821ea）：test.js 全過、weekly-report 測試全過、browser-smoke 395 項 0 敗，線上 versions.js 已比對。LanExamMock v151（f6b787cb）：test.js 449,910 passed 0 failed、sync-session 全過、browser-smoke 全過（含題庫檔 404 五項），線上 versions.js 是 v151。
 BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）。
 PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v151）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）、chinese-weekly-verify-1213.timer（user，12/13 20:45）；~/TelegramClaude/LanExamMock（main）；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-11 08:56 台北（夜檢 12/10 處理完：K12Review v151、LanExamMock v151 上線；12/09、12/10 兩晚全部標完）
+UPDATED: 2026-12-11 12:20 台北（Tony TG 3787：K12Review v152 兩項上線；LanExamMock v152 三人聽力改用第三個聲音；劍橋用量 12/13 算）
 
 12/11 夜檢 12/10 處理完（含補標 12/09）：K12Review v151 d6d821ea、LanExamMock v151 f6b787cb；待 Tony：補習錯題連對數、選科目頁未做完的課卡、英檢用量 SQL、iPad 三人聽力、十校頁更新到 2027 與級分快篩。
 
