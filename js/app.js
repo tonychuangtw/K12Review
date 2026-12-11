@@ -838,12 +838,14 @@
     var sm = d[subj] || (d[subj] = {});
     return sm[act] || (sm[act] = { ms: 0, n: 0, ok: 0 });
   }
-  // 每題「第一次作答」記一筆；不自行 save()，呼叫端接著的 bumpStat 會存
+  // 每題「第一次作答」記一筆，自己存檔：呼叫端多半先 bumpStat 再 logAct，
+  // 靠 bumpStat 代存會漏掉最後一題（2026-12-10 夜檢，smoke「國文作答仍算國文」抓到）
   function logAct(subj, act, ok) {
     if (!ACT_NAME[act]) return;
     var r = tlogRec(subj, act);
     r.n++;
     if (ok) r.ok++;
+    save();
   }
   // 測驗模式 → 練習項目（匯入題庫不管用哪種模式進去都算「匯入題庫」）
   function quizAct() {
@@ -5856,6 +5858,8 @@
     var day = ((state.tutorDueLog = state.tutorDueLog || {})[today()] = state.tutorDueLog[today()] || {});
     var r = day[quiz.tutorDue] || (day[quiz.tutorDue] = { n: 0, ok: 0 });
     r.n++; if (ok) r.ok++;
+    var days = Object.keys(state.tutorDueLog).sort();   // 本機寫入就只留 30 天（同步合併也裁 30 天）
+    while (days.length > 30) delete state.tutorDueLog[days.shift()];
     save();
   }
   function startTutorDue(subj, from) {
@@ -5867,7 +5871,7 @@
       beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj, from: from });
     } finally { tutorQuizPending = null; }
   }
-  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; save(); renderTutorCal(); } };   // 測試用
+  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; state.tutorDueLog = s.tutorDueLog || {}; save(); renderTutorCal(); } };   // 測試用
   /* 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：有到期的補習錯題、今天還沒做完才出現，國文、英文各一張；
      做完或離開回到選科目頁。 */
   function renderSubjDue() {

@@ -356,6 +356,9 @@ function reportForUser(state, label, total, opt) {
   lines.push('⭐ ' + [topCat ? `錯最多：${topCat[0]}（${topCat[1]} 題）` : (active ? '本週沒有答錯紀錄' : ''),
     dueText(wrongTotals(state, tutor, win.end), opt.prevDue)].filter(Boolean).join('；'));
   if (compare) lines.push(compare);
+  // 本週 K12 沒練、而且雲端超過 7 天沒收到同步：分得出是沒練還是平板沒同步（2026-12-10 夜檢）
+  if (!practised && opt.synced && dateOf(opt.synced) < dateOf(startOf(win.end) - 7 * DAY))
+    lines.push(`⚠️ 雲端最後同步 ${md(dateOf(opt.synced))}，超過 7 天沒收到；可能是沒練，也可能是平板沒登入／沒連網，請看一下裝置`);
   if (engShow && !(eng && !practised)) lines.push(engShow);
   if (active) {
     lines.push('', `每日練習完成 ${dailyDone}/7 天。每天做了什麼：`, ...dayLines);
@@ -416,7 +419,7 @@ function buildReport(users, opt) {
       if (!u.state) return;
       const le = lastEng(u.eng, win), any = le > last ? le : last;   // K12 與英檢取較晚的
       idle.push(`${u.label}（${any ? '最後 ' + md(any) : '沒有紀錄'}）`); return; }
-    const r = reportForUser(u.state, u.label, users.length, Object.assign({}, opt, { eng: u.eng, prevDue: (opt.prevDue || {})[u.id] }));
+    const r = reportForUser(u.state, u.label, users.length, Object.assign({}, opt, { eng: u.eng, prevDue: (opt.prevDue || {})[u.id], synced: u.synced }));
     anyActive = anyActive || r.active;
     parts.push(r.text);
   });
@@ -429,7 +432,7 @@ function buildReport(users, opt) {
 function loadUsers() {
   const Database = require(path.join(BACKEND, 'node_modules', 'better-sqlite3'));
   const db = new Database(DB_PATH, { readonly: true });
-  const rows = db.prepare("SELECT user_id, blob FROM progress WHERE app='chinese' AND level='main'").all();
+  const rows = db.prepare("SELECT user_id, blob, updated_at FROM progress WHERE app='chinese' AND level='main'").all();
   const engBy = {};
   db.prepare("SELECT user_id, level, blob FROM progress WHERE app='lanexammock'").all().forEach((r) => {
     try {
@@ -452,7 +455,7 @@ function loadUsers() {
   rows.forEach((row, i) => {
     let state = null;
     try { state = JSON.parse(JSON.parse(row.blob)['chinese-review-v1'] || 'null'); } catch (e) { /* 壞資料跳過 */ }
-    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id] });
+    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id], synced: Number(row.updated_at) || 0 });
     if (state) delete engBy[row.user_id];
   });
   Object.keys(engBy).forEach((id) => users.push({ id, label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id] }));
@@ -520,6 +523,24 @@ async function deliver(end, make, send, dir, resend) {
   return job.texts.length - from;
 }
 
+// 發送後自檢（2026-12-10 夜檢，0 token）：整份送滿、due.json 有這期且每人都有 subj、內容沒有 NaN／undefined。
+// 回傳問題清單，空的＝過。main 送完自動跑，不過就 tg-send 到 chinese 頻道；也可單跑 --check [--end 週日]
+function checkSent(end, dir) {
+  const bad = [];
+  const job = readJson(path.join(dir, `sent-${end}.json`), null);
+  if (!job) return [`沒有 sent-${end}.json（這期沒發）`];
+  if (job.sent !== job.texts.length) bad.push(`只送了 ${job.sent}/${job.texts.length} 則`);
+  const due = readJson(path.join(dir, 'due.json'), {})[end];
+  if (!due) bad.push(`due.json 沒有 ${end} 這期`);
+  else Object.entries(due).forEach(([id, d]) => { if (!d || typeof d.subj !== 'object') bad.push(`due.json 帳號 ${id.slice(0, 6)}… 缺分科 subj`); });
+  job.texts.forEach((t, i) => { const m = /NaN|undefined|\[object Object\]/.exec(t); if (m) bad.push(`第 ${i + 1} 則有「${m[0]}」`); });
+  return bad;
+}
+function alertChinese(msg) {
+  const tg = path.join(os.homedir(), 'TelegramClaude', 'claude-shared', 'machines', 'claudebot500', 'tg-sessions', 'tg-send.sh');
+  try { require('child_process').execFileSync(tg, ['chinese'], { input: msg, timeout: 60000 }); } catch (e) { console.error('告警送不出去：' + e.message); }
+}
+
 async function main(argv) {
   argv = argv || [];
   const at = argv.indexOf('--end');
@@ -538,6 +559,12 @@ async function main(argv) {
     users.forEach((u) => { if (u.state) { const t = wrongTotals(u.state, tutor, win.end); due[u.id] = { due: t.due, total: t.total, subj: t.bySubj }; } });
     return { texts: chunks.map((c, i) => (chunks.length > 1 ? `（${i + 1}/${chunks.length}）\n${c}` : c)), due };
   };
+  if (argv.includes('--check')) {
+    const bad = checkSent(win.end, STATE_DIR);
+    console.log(bad.length ? `✗ ${win.end} 期自檢不過：\n- ` + bad.join('\n- ') : `✓ ${win.end} 期自檢通過`);
+    if (bad.length) process.exitCode = 1;
+    return;
+  }
   if (argv.includes('--dry-run')) {
     const { texts } = make();
     console.log(texts.join('\n\n=====（下一則）=====\n\n'));
@@ -549,6 +576,8 @@ async function main(argv) {
   try { n = await deliver(win.end, make, (t) => sendChunk(url, t), STATE_DIR, argv.includes('--resend')); }
   catch (e) { e.message = `週報 ${win.end} 期發送失敗（已送的不會重送，重跑只補沒送的）：` + e.message; throw e; }   // 告警看 journal 就知道是哪一期
   console.log(n ? `weekly report sent（${n} 則）` : `${win.end} 這一期已經發過，沒有重發`);
+  const bad = checkSent(win.end, STATE_DIR);
+  if (bad.length) { console.error('自檢不過：' + bad.join('；')); alertChinese(`⚠️ 家長週報 ${win.end} 期發送後自檢不過：\n- ${bad.join('\n- ')}\n（檔在 ~/.local/state/chinese-weekly-report/，重查：node tools/weekly-report.js --check --end ${win.end}）`); }
 }
 
 function splitForTelegram(text, limit) {
@@ -569,4 +598,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, checkSent, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

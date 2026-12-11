@@ -1067,6 +1067,15 @@ console.log('歷屆學測');
   ok(PURE.expByOrder('❌ 第二項錯在…') && PURE.expByOrder('後兩項也不是') && !PURE.expByOrder('其餘三項都只停留在字面'), '解析用位置講選項的題不洗牌');
   const T = window.APP_TUTOR || [];
   ok(Array.isArray(T), '補習複習資料是陣列');
+  // 教材欄位與英文純度（2026-12-10 夜檢 §31）：subject 必填；英文課整堂不准有中文字（前端整頁切英文，混中文就是漏翻）
+  const noSubj = T.filter((t) => !['chinese', 'english'].includes(t.subject)).map((t) => t.id);
+  ok(noSubj.length === 0, '每堂補習課都有 subject（chinese／english）' + (noSubj.length ? '：缺 ' + noSubj.join('、') + ' → 在 tutor.js 那堂補 subject' : ''));
+  const cjk = [];
+  T.filter((t) => t.subject === 'english').forEach((t) => (function walk(o, p) {
+    if (typeof o === 'string') { if (/[\u3400-\u9fff\uf900-\ufaff]/.test(o)) cjk.push(t.id + p + '：' + o.slice(0, 30)); }
+    else if (o && typeof o === 'object') for (const k in o) walk(o[k], p + '.' + k);
+  })(t, ''));
+  ok(cjk.length === 0, '英文補習課沒有中文字' + (cjk.length ? '：' + cjk.slice(0, 3).join(' ｜ ') + ' → 改成英文' : ''));
   const sids = new Set(), qids = new Set();
   const bad = [];
   T.forEach((t) => {
