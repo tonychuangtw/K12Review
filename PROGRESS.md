@@ -4,7 +4,7 @@ NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本�
 VALIDATION: K12Review v151（d6d821ea）：test.js 全過、weekly-report 測試全過、browser-smoke 395 項 0 敗，線上 versions.js 已比對。LanExamMock v151（f6b787cb）：test.js 449,910 passed 0 failed、sync-session 全過、browser-smoke 全過（含題庫檔 404 五項），線上 versions.js 是 v151。
 BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）。
 PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v151）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）、chinese-weekly-verify-1213.timer（user，12/13 20:45）；~/TelegramClaude/LanExamMock（main）；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-11 09:30 台北（夜檢 12/10 處理完：K12Review v151、LanExamMock v151 上線；12/09、12/10 兩晚全部標完）
+UPDATED: 2026-12-11 08:56 台北（夜檢 12/10 處理完：K12Review v151、LanExamMock v151 上線；12/09、12/10 兩晚全部標完）
 
 12/11 夜檢 12/10 處理完（含補標 12/09）：K12Review v151 d6d821ea、LanExamMock v151 f6b787cb；待 Tony：補習錯題連對數、選科目頁未做完的課卡、英檢用量 SQL、iPad 三人聽力、十校頁更新到 2027 與級分快篩。
 
