@@ -1749,7 +1749,33 @@ async (js) => {
   await js(`document.querySelector('#subjDue [data-todo]').click()`); await sleep(500);
   const todoTitle = await js(`(window.APP_TUTOR.filter(function(t){return t.id===${JSON.stringify(todoWant)}})[0]||{}).title`);
   check('點了直接打開那一堂', await js(`!document.getElementById('view-tutor').classList.contains('hidden')`) && (await js(`document.getElementById('tutorTitle').textContent`)).includes(todoTitle), todoTitle);
+  const todoEn = await js(`(window.APP_TUTOR.filter(function(t){return t.id===${JSON.stringify(todoWant)}})[0]||{}).subject === 'english'`);
+  if (todoEn) { enMiss.length = 0; await enLog(); check('從卡片開英文課也是整頁英文、沒有漏翻', await js(`window.UIEn.on()`) && enMiss.length === 0, enMiss.slice(0, 8).join(' ｜ ')); }
   await js(`document.getElementById('tutorExit').click()`); await sleep(400);
+  check('從卡片開的課，離開回到選科目頁（夜檢 12/11）', await js(`!document.getElementById('view-subject').classList.contains('hidden')`));
+  check('回選科目頁介面換回中文', !(await js(`window.UIEn.on()`)));
+  // 三種狀態（夜檢 12/11）：沒有補習紀錄不出卡；有未完成的課出卡＋另有 N 堂；全部做完不出卡；點開測驗沒答題不算做到一半
+  const todoSet = (fn) => js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); var d=new Date(), td=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+    var past=window.APP_TUTOR.filter(function(t){return t.date<=td}).sort(function(a,b){return a.date<b.date?1:-1}); s.tutorLog=(${fn})(past); window.DueDebug.load(s); window.NavDebug.go('subject'); return past.length; })()`);
+  const todoTxt = () => js(`[].map.call(document.querySelectorAll('#subjDue [data-todo]'), function(c){return c.textContent}).join('|')`);
+  await todoSet(`function(){ return {}; }`); await sleep(400);
+  check('沒有補習紀錄的帳號不出「還沒做完的課」卡', (await todoTxt()) === '', await todoTxt());
+  const pastN = await todoSet(`function(p){ var L={}; L[p[0].id]={runs:0,best:0,last:0,total:0,ts:'',read:true,seg:99,cur:{o:['x'],a:{}}}; return L; }`); await sleep(400);
+  const tt2 = await todoTxt();
+  check('有未完成的課出卡、寫另有幾堂未完', tt2 !== '' && (pastN < 2 || tt2.includes('另有 ' + (pastN - 1) + ' 堂未完')), tt2);
+  check('點開測驗沒答題不算「測驗做到一半」', /複習完了，還沒測驗/.test(tt2) && !/做到一半/.test(tt2), tt2);
+  check('標題已有日期就不再前綴日期', !/\d\d\/\d\d (吳敏男國文\d{8}|School English \d{4}-)/.test(tt2), tt2);
+  await todoSet(`function(p){ var L={}; p.forEach(function(t){ L[t.id]={runs:1,best:1,last:1,total:1,ts:'2026-12-01'}; }); return L; }`); await sleep(400);
+  check('全部做完就不出卡', (await todoTxt()) === '', await todoTxt());
+  // 只剩英文課沒做：從卡片開也要整頁英文、離開回選科目頁並還原中文
+  await todoSet(`function(p){ var L={}; p.forEach(function(t){ if (t.subject!=='english') L[t.id]={runs:1,best:1,last:1,total:1,ts:'2026-12-01'}; }); return L; }`); await sleep(400);
+  if (await js(`!!document.querySelector('#subjDue [data-todo^="school-en"]')`)) {
+    enMiss.length = 0;
+    await js(`document.querySelector('#subjDue [data-todo]').click()`); await sleep(500); await enLog();
+    check('從卡片開英文課是整頁英文、沒有漏翻', await js(`window.UIEn.on()`) && enMiss.length === 0, enMiss.slice(0, 8).join(' ｜ '));
+    await js(`document.getElementById('tutorExit').click()`); await sleep(400);
+    check('英文課離開回選科目頁、換回中文', await js(`!document.getElementById('view-subject').classList.contains('hidden')`) && !(await js(`window.UIEn.on()`)));
+  } else check('只剩英文課時卡片是英文課', false, await todoTxt());
 
   await js(`window.NavDebug.go('home')`);
   await sleep(400);

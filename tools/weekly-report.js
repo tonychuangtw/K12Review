@@ -231,15 +231,16 @@ function tutorTodoLines(tl, tutor, end, listed) {
   const todo = tutor.filter((s) => s.date && s.date <= end && !listed.has(s.id)).map((s) => {
     const v = tl[s.id];
     if (v && v.runs && v.total) return null;
-    if (v && v.cur && (v.cur.o || []).length) return { s, st: '測驗沒交卷' };
+    if (v && v.cur && Object.keys(v.cur.a || {}).length) return { s, st: '測驗沒交卷' };   // 點開沒答題不算
     const pg = tutorProgress(v, s);
     if (pg.read) return { s, st: '讀完未測' };
     if (pg.seg) return { s, st: pg.text };
     return { s, st: '未開始' };
-  }).filter(Boolean).sort((a, b) => (a.s.date < b.s.date ? 1 : -1));
+  }).filter(Boolean).sort((a, b) => (a.s.date < b.s.date ? 1 : a.s.date > b.s.date ? -1 : 0));
   if (!todo.length) return [];
   const out = [`  還沒做完的課（${todo.length} 堂）：`];
-  todo.slice(0, 3).forEach(({ s, st }) => out.push(`  · ${s.date.slice(5).replace('-', '/')} ${s.title}：${st}`));
+  const hasDate = (s) => s.title.includes(s.date) || s.title.includes(s.date.replace(/-/g, ''));
+  todo.slice(0, 3).forEach(({ s, st }) => out.push(`  · ${hasDate(s) ? '' : s.date.slice(5).replace('-', '/') + ' '}${s.title}：${st}`));
   if (todo.length > 3) out.push(`  · 另有 ${todo.length - 3} 堂較早的`);
   return out;
 }
