@@ -5830,7 +5830,7 @@
     return '補習 ' + (TUTOR.length - sc) + ' 堂' + (sc ? '、學校 ' + sc + ' 堂' : '');
   }
   function tutorPickDay(list) {
-    if (list.length === 1) { showTutor(list[0].id); return; }
+    if (list.length === 1) { showTutor(list[0].id, 'cal'); return; }
     // 同一天有兩堂以上：捲到下面清單，並把那天的卡片亮起來
     var box = $('tutorCalList');
     var ids = list.map(function (t) { return t.id; });
@@ -5883,7 +5883,7 @@
       beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj, from: from });
     } finally { tutorQuizPending = null; }
   }
-  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; state.tutorDueLog = s.tutorDueLog || {}; save(); renderTutorCal(); } };   // 測試用
+  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; state.tutorDueLog = s.tutorDueLog || {}; if (s.tutorLog) state.tutorLog = s.tutorLog; save(); renderTutorCal(); } };   // 測試用
   /* 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：有到期的補習錯題、今天還沒做完才出現，國文、英文各一張；
      做完或離開回到選科目頁。 */
   function renderSubjDue() {
@@ -5909,23 +5909,30 @@
       c.className = 'card card-wide card-due';
       c.dataset.todo = todo.t.id;
       c.innerHTML = '<span class="card-icon">' + tutorTag(todo.t).icon + '</span><span class="card-title">還沒做完的課：' +
-        (todo.t.title.indexOf(todo.t.date) >= 0 ? '' : todo.t.date.slice(5).replace('-', '/') + ' ') + escHtml(todo.t.title) + '</span><span class="card-sub">' + tutorTag(todo.t).label + ' · ' + todo.st + '</span>';
-      c.addEventListener('click', function () { showTutor(todo.t.id); });
+        (tutorTitleHasDate(todo.t) ? '' : todo.t.date.slice(5).replace('-', '/') + ' ') + escHtml(todo.t.title) + '</span><span class="card-sub">' + tutorTag(todo.t).label + ' · ' + todo.st +
+        (todo.n > 1 ? ' · 另有 ' + (todo.n - 1) + ' 堂未完' : '') + '</span>';
+      c.addEventListener('click', function () { showTutor(todo.t.id, 'subject'); });
       box.appendChild(c);
     }
   }
-  // 日期最近、已經上過（不晚於今天）、還沒交過卷的那一堂；狀態寫法跟週報「還沒做完的課」一樣
+  // 標題裡已經有日期（「…-20261204」或「…20261204」都算）就不再前綴日期
+  function tutorTitleHasDate(t) {
+    return t.title.indexOf(t.date) >= 0 || t.title.indexOf(t.date.replace(/-/g, '')) >= 0;
+  }
+  // 日期最近、已經上過（不晚於今天）、還沒交過卷的那一堂＋總共幾堂未完；狀態寫法跟週報「還沒做完的課」一樣。
+  // 完全沒有補習紀錄的帳號（沒在用這功能）不出卡；測驗要真的答過一題才算「做到一半」（點開就會建 cur.o）
   function tutorLatestTodo() {
+    if (!Object.keys(tutorLog()).length) return null;
     var td = today();
     var list = TUTOR.filter(function (t) {
       var r = tutorStat(t.id);
       return t.date && t.date <= td && !(r && r.runs && r.total);
-    }).sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     if (!list.length) return null;
     var t = list[0], r = tutorStat(t.id) || {}, segN = (t.segs || []).length;
-    var st = r.cur && (r.cur.o || []).length ? '測驗做到一半' : tutorReadDone(t.id) ? '複習完了，還沒測驗' :
+    var st = tutorCurN(t.id) ? '測驗做到一半' : tutorReadDone(t.id) ? '複習完了，還沒測驗' :
       r.seg ? '已讀 ' + r.seg + '/' + segN + ' 段' : '還沒開始';
-    return { t: t, st: st };
+    return { t: t, st: st, n: list.length };
   }
   function renderTutorDue() {
     var box = $('tutorDue');
@@ -5988,7 +5995,7 @@
       b.innerHTML = '<span class="card-icon">' + tg.icon + '</span><span class="card-title">' + escHtml(t.title) +
         '</span><span class="card-sub">' + escHtml(tg.label) + ' · ' + t.date + ' · ' + (t.qs || []).length + ' 題 · ' + lv.icon + ' ' + lv.text + '</span>';
       b.dataset.tid = t.id;
-      b.addEventListener('click', function () { showTutor(t.id); });
+      b.addEventListener('click', function () { showTutor(t.id, 'cal'); });
       box.appendChild(b);
     });
   }
@@ -6016,9 +6023,13 @@
   }
 
   /* 一堂課的首頁：照單元學習的模式——先一段一段複習（每段有圖示、互動元件與一題練習，
-     答對才解鎖下一段），全部走完才開放今天內容的總測驗（2026-09-04 Tony 指定）。 */
-  function showTutor(id) {
+     答對才解鎖下一段），全部走完才開放今天內容的總測驗（2026-09-04 Tony 指定）。
+     from＝從哪裡進來（'cal' 日曆／'subject' 選科目頁的未完成課卡），離開時回那裡；
+     從複習、測驗退回本頁時不帶 from，沿用進來時的。 */
+  var tutorFrom = 'cal';
+  function showTutor(id, from) {
     var t = tutorOf(id);
+    if (from) tutorFrom = from;
     if (!t) { showTutorCal(); return; }
     tutorSess = id;
     importMode = true;
@@ -6082,7 +6093,7 @@
     renderReadSeg();
     window.scrollTo(0, 0);
   }
-  $('tutorExit').addEventListener('click', function () { showTutorCal(); });
+  $('tutorExit').addEventListener('click', function () { if (tutorFrom === 'subject') show('subject'); else showTutorCal(); });
   $('tutorRead').addEventListener('click', function () {
     var r = tutorStat(tutorSess) || {};
     startTutorRead(tutorSess, tutorReadDone(tutorSess) ? 0 : (r.seg || 0));

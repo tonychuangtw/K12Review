@@ -89,6 +89,12 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(/還沒做完的課（2 堂）[\s\S]*12\/03 課3：已讀 2\/4 段[\s\S]*12\/01 課1：讀完未測/.test(td) && !/課2|課4|課5|課6/.test(td), '只列沒測完的，本週已列與還沒上的課不列（' + td + '）');
   const t4 = R.tutorTodoLines({ c6: { runs: 1, total: 2 } }, tc, '2026-12-13', new Set()).join('\n');
   ok(/（5 堂）/.test(t4) && /12\/05 課5：未開始/.test(t4) && /另有 2 堂較早的/.test(t4) && !/課2：/.test(t4), '最多列 3 堂，其餘只講幾堂（' + t4 + '）');
+  // 夜檢 12/11：點開沒答題不算測驗沒交卷；標題已含日期（無連字號）不再前綴；同一天照原順序
+  const t5 = R.tutorTodoLines({ c1: { read: 1, cur: { o: ['x', 'y'], a: {} } }, c2: { read: 1, cur: { o: ['x', 'y'], a: { x: 1 } } } }, tc, '2026-12-02', new Set()).join('\n');
+  ok(/課1：讀完未測/.test(t5) && /課2：測驗沒交卷/.test(t5), '點開測驗沒答題仍算讀完未測（' + t5 + '）');
+  const tdt = [{ id: 'd1', date: '2026-12-04', title: '吳敏男國文20261204', segs: [], qs: [] }, { id: 'd2', date: '2026-12-04', title: '學校英文', segs: [], qs: [] }];
+  const t6 = R.tutorTodoLines({ zz: {} }, tdt, '2026-12-05', new Set()).join('\n');
+  ok(/· 吳敏男國文20261204：/.test(t6) && /· 12\/04 學校英文：/.test(t6) && t6.indexOf('吳敏男') < t6.indexOf('學校英文'), '標題有日期不重複印、同日照原順序（' + t6 + '）');
   ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');
   ok(/錯 4 次：手寫 ㄒㄧㄠ 貓頭鷹\n    正解：鴞[\s\S]*錯 2 次：題一\n    正解：乙/.test(wl) && !/錯 1 次|錯 9 次/.test(wl), '最常錯依累計次數排，手寫題印國字，只錯一次的不列');
   ok(!R.tutorWrongLines([], tu).length, '沒有補習錯題就不印');
