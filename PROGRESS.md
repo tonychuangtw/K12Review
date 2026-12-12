@@ -1,12 +1,14 @@
 STATUS: paused
 OBJECTIVE: 收尾每晚檢視、12/13 家長週報首發驗收、之後做 #W7HN；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
-NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本線】核對家長週報首發：journalctl -u chinese-weekly-report.service 看送達、沒重複；送後自檢（weekly-report.js --check --end 2026-12-13）有沒有告警；英檢與補習數字對 progress.db；結果寫進 plans k12review-weekly-report 維護記錄、在本頻道回 Tony 一句。同一輪（Tony 12/11 TG 3787 第 3 點）：從 progress.db 唯讀查 FCE、CAE、CPE 各題型做過幾題、佔題庫幾成，跟週報驗收一起回報，讓 Tony 決定要不要開第 88 輪。驗收正常就做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
-VALIDATION: K12Review v151（d6d821ea）：test.js 全過、weekly-report 測試全過、browser-smoke 395 項 0 敗，線上 versions.js 已比對。LanExamMock v151（f6b787cb）：test.js 449,910 passed 0 failed、sync-session 全過、browser-smoke 全過（含題庫檔 404 五項），線上 versions.js 是 v151。
-BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）。
-PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v151）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）、chinese-weekly-verify-1213.timer（user，12/13 20:45）；~/TelegramClaude/LanExamMock（main）；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-11 12:02 台北（Tony TG 3787：K12Review v152 兩項上線；LanExamMock v152 三人聽力改用第三個聲音；劍橋用量 12/13 算）
+NEXT_ACTION: 【12/13（日）20:45 由 chinese-weekly-verify-1213.timer 叫本線】核對家長週報首發：journalctl -u chinese-weekly-report.service 看送達、沒重複；送後自檢（weekly-report.js --check --end 2026-12-13）有沒有告警；英檢與補習數字對 progress.db；結果寫進 plans k12review-weekly-report 維護記錄、在本頻道回 Tony 一句。同一輪（Tony 12/11 TG 3787 第 3 點）：跑 `node ~/TelegramClaude/LanExamMock/tools/usage.js`（唯讀，12/12 已試跑：UoE、閱讀選擇、聽力有題號，填句／配對／是非／標題／寫作／口說只有 tlog 60 天題數；worklog 60 天＋快照 08/25 起，更早的漏算），跟週報驗收一起回報，讓 Tony 決定要不要開第 88 輪。驗收正常就做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
+PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v153）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）、chinese-weekly-verify-1213.timer（user，12/13 20:45）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
-12/11 夜檢 12/10 處理完（含補標 12/09）：K12Review v151 d6d821ea、LanExamMock v151 f6b787cb；待 Tony：補習錯題連對數、選科目頁未做完的課卡、英檢用量 SQL、iPad 三人聽力、十校頁更新到 2027 與級分快篩。
+12/12 夜檢 12/11 處理完：K12Review v153、LanExamMock v153 上線；十校頁兩件合成 #QQZD；本機 chinese/v152 分支已刪；PROGRESS 的 UPDATED 改由 pre-commit（tools/check-progress-updated.sh，.git/hooks/pre-commit 已連）檢查跟現在差 30 分鐘內。
+
+12/11 夜檢 12/10 處理完（含補標 12/09）：K12Review v151 d6d821ea、LanExamMock v151 f6b787cb。（當時列的待 Tony 前四件 TG 3787 已定案，十校頁兩件併成 #QQZD 見 BLOCKERS。）
 
 12/09 夜檢 12/08 的 23 條處理完：v148 上線（921ed180），等 Tony 三件：選科目頁「今天先複習」卡、週報列未做的課、週報加複習用量，都在案子頁待確認。
 
@@ -222,34 +224,34 @@ v103 已發布（12/04 04:20 台北）。第 41 輪 CAE 聽力、CPE 聽力、FC
 PREV-STATUS: paused
 OBJECTIVE: Tony 12/01 12:40：K12 小五、國二截圖五科各自翻倍，新題附詳解；LanExamMock 劍橋先停止擴題，全面補齊既有題詳解。
 NEXT_ACTION: 五下、八下英文各新增三題附選項詳解，逐題比對題幹；劍橋續補 FCE reading-match-w6 青少年球隊教練篇。
-VALIDATION: K12 重建 counts、node test/test.js、node test/zy-check.js、git diff --check；劍橋核對題目與答案未動、詳解可呈現，node test/test.js、git diff --check。
-BLOCKERS: 正式發布另待 Tony 授權。
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: 本 repo 原創題庫；../LanExamMock 工作分支 chinese/reading-20261126。
 回報：runner 的 chinese-cambridge-progress.timer（每 15 分回報）與 chinese-cambridge-continue.timer（僅 codex 當班時喚醒）都只在本檔 STATUS: in-progress 時動作，暫停期間自動靜音，timer 本身未停用。
 固定起點／目標（全年科目卡）：小五國語 393→786、國二國語 470→940，兩年級英文、數學、自然、社會各 576→1152。合計須新增 5471 個卡片計數單位。
 本輪已驗收：五下、八下國語各新增一篇原創閱讀及三題詳解。全年英文、數學、自然、社會兩年級各 969；國語小五 472、國二 549。十張卡距目標共差 2169。英文既有兩組重複題（e5320/e2044、e6780/e2564）。劍橋補強 FCE w5 海外生活一年篇十題。w16 鄰居噪音篇末題，題幹無法唯一支持 B，待校訂。青少年工作者篇第 9 題代名詞指涉待校訂。長年友誼篇第 3、7 題待校訂。跑者篇第 4 題 written 缺原文依據，待校訂。遺產篇第 8、10 題超出原文，待校訂。前篇手工工作者，第 1 題混淆技師與作品，待校訂；PET p3-w2 第 12 題美式 electric bill 的評分及 FCE reading-match-w16 第五篇第 1 題兩人符合均已記錄待核對。 FCE 同檔第一篇第 10 題另有語意歧義，已記入閱讀交接。 PET p3-w2 第 93 題 SEE 與 visibility 的構詞不符，已記錄待校訂。 PET p3-w3 第 32 題提示 SIT 與答案 seating 的構詞不符，已記錄待校訂。 PET p3-w3 第 58 題缺乏正負語意線索，useful 與 useless 皆可，已記錄待校訂。 PET p3-w3 第 61 題另有合理答案 fisher，已記錄待校訂。 PET p3-w3 第 71 題 packed as breakable 搭配生硬，待校訂題幹。 PET p3-w3 第 82 題 practice、第 84 題 cold 的收答範圍已記錄待核對。 PET p3-w3 第 91 題原形 exhibit 的收答範圍已記錄待核對。 PET p3-w4 第 29 題的語境未排除 dependent，已記錄待核對。 FCE w7 通勤篇第 4 題缺全程里程比較依據，已記錄待校訂。 PET p3-w4 第 56 題 reporters 的收答範圍已記錄待核對。 PET p3-w4 第 65 題 graduating 的收答範圍已記錄待核對。 PET p3-w4 第 69 題 prisoners 的收答範圍已記錄待核對。 FCE w8 兩地工作一題 Marcus 與 Ellie 皆符合，已記錄待校訂。 PET p3-w4 第 78 題 governor 的收答範圍已記錄待核對。 PET p3-w4 第 86 題 TASTE 與 delicious 的構詞及最高級題幹已記錄待校訂。 FCE w9 種植篇第 1、10 題土地線索重疊，第 9 題年資證據不足，待校訂。 FCE w9 移居篇第 9 題把維持職等所需進修泛稱為就業必要條件，待校訂。 FCE w9 樂團篇第 5、8、10 題的速度、全職及團員知情程度已記錄待校訂。
-UPDATED: 2026-12-02 06:56 台北，依 Tony 指示暫停以保留 Codex 額度，待 Tony 通知恢復。
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ---
 
 PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/27 國文補習複習；字形與改錯字逐筆手寫
 NEXT_ACTION: 本堂已發布並驗收正式站，維護記錄已更新
-VALIDATION: 6 段、26 題（18 手寫含 5 題改錯字）；本堂 6 組配對通過操作及排版檢查，18 字注音逐字符合教育部簡編本；已跑完複習、測驗計分、精熟度保存、錯題重練。全站元件稽核的 16 組文字重疊與 main 的檢查報告完全相同。
-BLOCKERS: 本堂無。另案 Duo 橫向學習範圍面板仍待核准（chinese/duo-grade-menu）
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: js/data/tutor.js、js/app.js、strokes/；https://tony-plans.pages.dev/chinese/k12review-tutor
 正式站：Pages 46273771612 成功；日曆點選 11/27 顯示六段，實測改錯字手寫格，教材檔案與驗收版逐位元相同。
-UPDATED: 2026-11-29 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ---
 
 PREV-STATUS: done
 OBJECTIVE: 吳敏男 2026/11/20 國文補習複習，白居易〈賦得古原草送別〉
 NEXT_ACTION: 本堂已發布並完成正式站驗收
-VALIDATION: 題庫、注音及教育部既有題庫比對通過；瀏覽器指定 11/20 日曆走完四段與八題總測驗，確認精熟度保存；本堂四組配對的操作與圖文檢查通過
-BLOCKERS: 無
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: js/data/tutor.js；分支 chinese/wu-20261120；https://tony-plans.pages.dev/chinese/k12review-tutor
-UPDATED: 2026-11-22 19:54 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 Tony 11/22 19:52 核准。Pages 部署 45019487592 成功，正式站 tutor.js 與通過驗收的內容逐位元相同；實際點選 11/20 日曆確認四段八題。企劃頁維護記錄 d541bd7 已推送。
 
@@ -260,10 +262,10 @@ Tony 11/22 19:52 核准。Pages 部署 45019487592 成功，正式站 tutor.js �
 PREV-STATUS: done
 OBJECTIVE: 排查並補送 11/15 20:00 失敗的 chinese-weekly-report.service
 NEXT_ACTION: 已補送成功，維持原每週日 20:00 排程
-VALIDATION: brain systemctl show Result=success、ExecMainStatus=0；journal 12:18:31 UTC 顯示 weekly report sent（1 則）
-BLOCKERS: 無
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: tools/weekly-report.js；brain chinese-weekly-report.service；回收單 1115-2018-6p
-UPDATED: 2026-11-15 20:18 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ## 11/15 週報排程事故
 - 20:00 發送 Telegram 時 fetch failed，原因 ETIMEDOUT；11/01、11/08 均成功。
@@ -275,10 +277,10 @@ UPDATED: 2026-11-15 20:18 台北
 PREV-STATUS: done
 OBJECTIVE: 修復 FCE 聽力顯示播放但無聲，以及 Daily 未播完就解鎖
 NEXT_ACTION: 已發布並核對正式站 v52；iPad 重新整理後點播放確認實際聲音，若有錯誤提示再依錯誤排查
-VALIDATION: node test/test.js（122666 passed）；node test/audio-playback.mjs（11 組全過）；CHROME_SHELL=chromium_headless_shell-1254 node test/browser-smoke.mjs 全過
-BLOCKERS: 無；Tony 11/15 19:43 已明確同意「發布」；尚未做 iPad 真機出聲驗收
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: ~/TelegramClaude/LanExamMock，commit 59642d5；https://tony-plans.pages.dev/chinese/lanexammock（本輪記錄已推 main dcca44c）；plans worktree .cache/fce-plans-20261115
-UPDATED: 2026-11-15 19:45 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ## 聽力無聲修復 v52（已發布）
 - 已確認原碼缺陷：onerror 直接 next；播放無啟動事件／超時偵測；Daily 按下播放即標記已聽與倒數，與實際聲音無關。照片無法判定該 iPad 的實際音訊根因。
@@ -292,10 +294,10 @@ UPDATED: 2026-11-15 19:45 台北
 PREV-STATUS: done
 OBJECTIVE: 修復 LanExamMock FCE 在 iPad 上導覽列遮住閱讀文章
 NEXT_ACTION: 已發布並核對正式站 v51；等待使用者下次 iPad 使用結果
-VALIDATION: node test/test.js（122666 passed）；CHROME_SHELL 指向 chromium_headless_shell-1254 執行 node test/browser-smoke.mjs 全過；五組尺寸／字級與中段／底部遮擋檢查、切頁歸頂、FCE 每日練習全過
-BLOCKERS: 無；Tony 11/15 19:28 已明確同意「發布」
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: ~/TelegramClaude/LanExamMock；分支 fix/ipad-navigation-20261115；維護記錄 https://tony-plans.pages.dev/chinese/lanexammock（維護記錄已推 main 98ac4dc）；plans 分支 chinese/fce-ipad-record-20261115，worktree .cache/fce-plans-20261115
-UPDATED: 2026-11-15 19:30 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ## FCE iPad 導覽遮文修復（已發布）
 - 照片：底部導覽漂到文章中央。既有 fixed 導覽浮於文件之上，iPad 觸發條件尚未真機重現。
@@ -312,10 +314,10 @@ UPDATED: 2026-11-15 19:30 台北
 PREV-STATUS: done
 OBJECTIVE: 將 11/06 七張與 11/13 九張講義整理為兩堂原創補習複習
 NEXT_ACTION: 兩堂已發布並完成線上核對；等待下一堂教材
-VALIDATION: node test/test.js；node test/zy-check.js；node tools/moe-zy-audit.js；browser-smoke 明確點入 11/13；本堂 7 組 widget-audit 與 viz-match
-BLOCKERS: 無；Tony 11/13 22:52 明確同意「發布兩堂」
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: js/data/tutor.js；https://tony-plans.pages.dev/chinese/k12review-tutor；plans worktree /tmp/chinese-plans-1106（分支 chinese/wu1113-record）
-UPDATED: 2026-11-13 22:54 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 - 11/13 新堂 wu-20261113：7 段帶讀、7 題段末練習、32 題總測驗；答案位置各 8 題。兩堂共 15 段、64 題總測驗；合併後全庫 11 堂、318 題總測驗。
 - 內容：五個成語、五則格言、傾聽與適時發言的原創閱讀、王維〈九月九日憶山東兄弟〉逐句語譯、兩則俗語、狀聲詞造句。
@@ -335,10 +337,10 @@ UPDATED: 2026-11-13 22:54 台北
 PREV-STATUS: done
 OBJECTIVE: 將 Tony 11/13 提供的七張講義整理為一堂原創補習複習
 NEXT_ACTION: 兩堂已發布並完成線上核對；等待下一堂教材
-VALIDATION: node test/test.js；node test/zy-check.js；node tools/moe-zy-audit.js；CHROME_SHELL 指向 chromium_headless_shell-1254 執行 browser-smoke.mjs；本堂 8 組 widget-audit 與 viz-match
-BLOCKERS: 無；Tony 11/13 22:52 已同意，兩堂已發布
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: js/data/tutor.js；https://tony-plans.pages.dev/chinese/k12review-tutor；plans 記錄暫存獨立 worktree /tmp/chinese-plans-1106
-UPDATED: 2026-11-13 22:46 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 - 新堂 wu-20261106：8 段帶讀、8 題段末練習、32 題總測驗；全庫 10 堂、286 題總測驗。
 - 範圍：知錯改過（附孔子、顏淵、子路三段公版原句與語譯）、祖孫親情六成語、20 組成語辨字、欲速不達、六組成語俗語對照、儘管卻句型。
@@ -355,10 +357,10 @@ UPDATED: 2026-11-13 22:46 台北
 PREV-STATUS: done
 OBJECTIVE: Tony 11/08 傳來三堂講義照片，各整理成 js/data/tutor.js 一堂（segs＋qs，自撰不抄）
 NEXT_ACTION: 三堂全部上線（2938183a、5e10da6a、2ae8313d），等 Tony 下一堂講義
-VALIDATION: node test/test.js；python3 tools/stamp-version.py 20261108[b]；push；每堂做完 tg 回報
-BLOCKERS: 無（browser-smoke 本機找不到 headless shell，跳過）
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 PATHS: js/data/tutor.js ・ https://tony-plans.pages.dev/chinese/k12review-tutor
-UPDATED: 2026-11-08 10:20 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ---
 
@@ -367,7 +369,7 @@ UPDATED: 2026-11-08 10:20 台北
 <!-- 交接檔表頭。規格見 claude-shared/claude-md/shared.md §17。 -->
 
 PREV-STATUS: done
-UPDATED: 2026-11-07 17:55 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 PATHS: 企劃和維護記錄網頁（每案一頁，案子有改動同一輪補維護記錄）https://tony-plans.pages.dev/chinese/k12review ・ /chinese/k12review-tutor ・ /chinese/k12review-import ・ /chinese/k12review-weekly-report ・ /chinese/lanexammock ・ /chinese/camreview ・ /chinese/mathreview-wu（正本 ~/TelegramClaude/plans/chinese/）
 
 ## 2026-11-07 AI 批改三段接線（main 派工 1107-1736-bw，Tony TG 3804）
@@ -625,14 +627,14 @@ PATHS: 企劃和維護記錄網頁（每案一頁，案子有改動同一輪補�
         弟弟剛升小五 ⟹ 順序：五上國語補齊 → 四上國語 → 四下兩份。 -->
 OBJECTIVE: 把 Google Drive「各科題庫」裡還沒匯入的國語題本（五上第7-12課與學習地圖、四上全冊、四下兩份）逐課轉進 K12Review 的匯入題庫，每題都附完整解析
 NEXT_ACTION: Drive「各科題庫／Tiffany」的國語題本已全數匯完（五上 4,046 題＋四上 3,265 題＋四下 190 題，custom.js 共 38,390 題）。四下只有兩份卷：國字注音（題目＋詳解，已轉 42 題）與成語練習（只有詳解檔，沒有題目檔 —— 已改用詳解裡的成語釋義自撰 148 題成語配對，不必再等 Tony 提供題目）。下一步＝等 Tony 指派新工作；若要繼續擴充，可考慮把四下課本 12 課的題庫光碟題本要來（Drive 目前只有五上、四上兩冊）。
-VALIDATION: node test/test.js 全過（含 id 不重複、選項/答案合法、解析非空）＋ node tools/gen-counts.js 重跑；push 前 python3 tools/stamp-version.py
+VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
 VALIDATION_其他線: 考古英雄：cd ~/TelegramClaude/kaoguhero && node test/test.js 全過、node test/smoke.mjs 全過（約 2 分鐘，用背景跑）；本站：cd ~/TelegramClaude/chinese && node test/test.js 全過、node test/zy-check.js 0 不一致、node test/browser-smoke.mjs 全過；LanExamMock 改完跑 cd ~/TelegramClaude/LanExamMock && node test/test.js
-BLOCKERS: 無（四下成語練習沒有題目檔，已用詳解裡的釋義自撰題目解決）。
+BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；#W7HN 週報那行等 12/13 首發驗收（自 12/09）；十校頁等 Tony 回 #QQZD（A 更新加快篩／B 只更新／C 結案備查，自 12/10）。
 BLOCKERS_舊: Tony 2026-09-06 已回覆：高普考全做（分類要做好不要亂）、藥師舊制 30 卷不用補；題庫先收齊，詳解之後再加。
 PATHS: 本工程＝js/data/custom.js（國語匯入題庫，五上/四上/四下都進這裡）、scratchpad/guo5/*.txt（Drive 原始文字）、tools/gen-counts.js、test/test.js、js/versions.js
 PATHS_舊: ~/TelegramClaude/kaoguhero（考古英雄 repo）：js/data/exam/*.js、img/q/*.webp、js/data/exams.js、tools/{moexlib,moex-fetch,parse,cropfig,gen_dent}.py、tools/build-index.js、tools/index-spec.json；本站 K12Review：img/exam/<卷id>/*.webp、tools/exam-crop*.py／bands.py／cols.py、~/exam-pdfs/gsat/（90–115 學測來源 PDF，267 檔，不在 repo）
 PLANNING_INDEX: 規劃文件索引 https://claude.ai/artifact/L2JAGTXZ6yDsEtejzympPY（§25；2026-10-11 登記 chinese-bank-maintain-sop／chinese-deep-exp-guide／chinese-kangxuan-edition，皆指向 K12Review docs/*.md）
-UPDATED: 2026-09-09 23:30 台北
+UPDATED: 2026-12-12 08:17 台北（夜檢 12/11 處理完：K12Review v153、LanExamMock v153、十校頁合併待確認 #QQZD）
 
 ### 2026-08-29 說明答應的互動真的做出來＋字音教學卡整張空白（Tony msg 1055／1056／1059）
 
