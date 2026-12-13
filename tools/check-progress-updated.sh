@@ -2,6 +2,13 @@
 # pre-commit：PROGRESS.md 有改到時，UPDATED 的台北時間要跟現在差 30 分鐘內（夜檢 12/11：一天手動更正兩次）。
 # 安裝（本機，不進共用 check-handoff）：ln -sf ../../tools/check-progress-updated.sh "$(git rev-parse --git-common-dir)/hooks/pre-commit"
 git diff --cached --name-only | grep -qx 'PROGRESS.md' || exit 0
+# 夜檢 12/12：一次取代把底下 11 段舊紀錄的 BLOCKERS／UPDATED 全覆寫成同一天。表頭欄位只准頂端一份，舊段要加 PREV- 前綴。
+for k in STATUS OBJECTIVE NEXT_ACTION VALIDATION BLOCKERS PATHS UPDATED; do
+  n=$(git show :PROGRESS.md | grep -c "^$k:")
+  if [ "$n" -gt 1 ]; then
+    echo "❌ PROGRESS.md 有 $n 行「$k:」。只有頂端表頭能用 $k:，底下舊段改成 PREV-$k:（別用全檔取代改表頭）。" >&2; exit 1
+  fi
+done
 line=$(git show :PROGRESS.md | grep -m1 '^UPDATED:')
 ts=$(echo "$line" | grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2} [0-9]{1,2}:[0-9]{2}')
 now=$(TZ=Asia/Taipei date '+%Y-%m-%d %H:%M')
