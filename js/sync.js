@@ -175,6 +175,8 @@
       // 讀到哪、最後一次碰是什麼時候、最佳成績：取較多／較新的
       ["seg", "pos", "act"].forEach(function (f) { if ((b[f] || 0) > (a[f] || 0)) { a[f] = b[f]; changed = true; } });
       if (b.read && !a.read) { a.read = true; changed = true; }
+      // 家長標「這堂不用補」：較晚標的那台為準（skipAt），取消也是一次標記（12/13 夜檢）
+      if ((b.skipAt || 0) > (a.skipAt || 0)) { a.skip = b.skip; a.skipAt = b.skipAt; changed = true; }
       if (b.runs && a.runs && b.total === a.total) {
         if (b.best > a.best) { a.best = b.best; changed = true; }
         if (b.runs > a.runs) { a.runs = b.runs; changed = true; }

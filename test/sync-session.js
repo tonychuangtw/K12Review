@@ -359,6 +359,11 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   const cur = (at, a) => ({ runs: 0, best: 0, total: 0, ts: '', cur: { o: ['q1', 'q2', 'q3'], a, at } });
   r = run(S({ a: cur(100, { q1: 0 }) }), S({ a: cur(200, { q1: 1, q2: 1 }) }), false);
   ok(r.log.a.cur.a.q1 === 0 && r.log.a.cur.a.q2 === 1, '兩台各做一半：先開始那台的作答優先，其餘補齊');
+  // 這堂不用補（12/13 夜檢）：較晚標的那台為準，取消也算一次標記
+  r = run(S({ a: { read: true } }), S({ a: { read: true, skip: 1, skipAt: 300 } }), true);
+  ok(r.log.a.skip === 1, '雲端標了不用補，本機勝出也保住');
+  r = run(S({ a: { read: true, skip: 0, skipAt: 500 } }), S({ a: { read: true, skip: 1, skipAt: 300 } }), true);
+  ok(!r.log.a.skip, '本機較晚取消不用補，不被雲端舊的標記蓋回');
 }
 
 {

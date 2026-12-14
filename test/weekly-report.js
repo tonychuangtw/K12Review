@@ -95,6 +95,20 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const tdt = [{ id: 'd1', date: '2026-12-04', title: '吳敏男國文20261204', segs: [], qs: [] }, { id: 'd2', date: '2026-12-04', title: '學校英文', segs: [], qs: [] }];
   const t6 = R.tutorTodoLines({ zz: {} }, tdt, '2026-12-05', new Set()).join('\n');
   ok(/· 吳敏男國文20261204：/.test(t6) && /· 12\/04 學校英文：/.test(t6) && t6.indexOf('吳敏男') < t6.indexOf('學校英文'), '標題有日期不重複印、同日照原順序（' + t6 + '）');
+  // 夜檢 12/13：0 題的科目也要列；家長標「這堂不用補」的不列
+  ok(JSON.stringify(R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }] }, tu, '2026-12-13').bySubj) === '{"chinese":1,"english":0}', 'bySubj 列出 0 題的科目');
+  ok(!/課1/.test(R.tutorTodoLines({ c1: { read: 1, skip: 1 }, c2: { read: 1 } }, tc, '2026-12-05', new Set()).join('\n')), '標了不用補的課不列進還沒做完');
+  // #W7HN 今天先複習用量：上週日到本週六；到期 A→B 有值、缺科當 0、歸零、沒基準
+  const dlog = { '2026-12-05': { chinese: { n: 99, ok: 99 } }, '2026-12-06': { chinese: { n: 10, ok: 8 } }, '2026-12-09': { chinese: { n: 6, ok: 3 }, english: { n: 4, ok: 4 } }, '2026-12-13': { chinese: { n: 7, ok: 7 } } };
+  const du = R.tutorDueLines(dlog, win, { chinese: 30 }, { chinese: 22, english: 0 }).join('\n');
+  ok(/今天先複習（國文）：本週做 2 天、16 題，答對 11 題；到期 30 → 22 題/.test(du) && /今天先複習（英文）：本週做 1 天、4 題，答對 4 題；到期 0 → 0 題/.test(du), '用量算上週日到本週六、上期缺科當 0（' + du + '）');
+  const du2 = R.tutorDueLines({}, win, { chinese: 5, english: 3 }, { chinese: 0, english: 0 }).join('\n');
+  ok(/國文）：本週沒做；到期 5 → 0 題/.test(du2) && /英文）：本週沒做；到期 3 → 0 題/.test(du2), '歸零也要列（' + du2 + '）');
+  const du3 = R.tutorDueLines({}, win, undefined, { chinese: 4, english: 0 }).join('\n');
+  ok(du3 === '  · 今天先複習（國文）：本週沒做；到期 4 題', '沒有上期基準只寫到期 B、沒做也沒到期的科不列（' + du3 + '）');
+  // 本週清單：點開測驗沒答不算做到一半
+  const st2 = Object.assign({}, state, { tutorLog: { s1: { read: true, seg: 3, act: tpe('2026-12-09T18:00:00'), cur: { o: ['x', 'y'], a: {} } } } });
+  ok(/：複習完成，還沒測驗/.test(R.reportForUser(st2, '孩子', 1, opt).text), '點開測驗沒答，本週清單也不印做到 0 題');
   ok(!R.tutorWrongLines([{ t: 'tutorCustom', id: 'q1', n: 5, ok: 2 }], tu).length, '已經連對 2 次的不再列最常錯');
   ok(/錯 4 次：手寫 ㄒㄧㄠ 貓頭鷹\n    正解：鴞[\s\S]*錯 2 次：題一\n    正解：乙/.test(wl) && !/錯 1 次|錯 9 次/.test(wl), '最常錯依累計次數排，手寫題印國字，只錯一次的不列');
   ok(!R.tutorWrongLines([], tu).length, '沒有補習錯題就不印');
@@ -102,7 +116,11 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   // 劍橋英檢：上週日到本週六
   const eng = { fce: { '2026-12-05': { uoe: { ms: 600000, n: 99, ok: 9 } }, '2026-12-06': { uoe: { ms: 600000, n: 30, ok: 15 }, daily: { ms: 900, n: 0, ok: 0 } },
     '2026-12-12': { uoe: { ms: 300000, n: 10, ok: 5 } }, '2026-12-13': { uoe: { ms: 600000, n: 77, ok: 7 } } }, cpe: { '2026-12-08': { writing: { ms: 1200000, n: 0, ok: 0 } } } };
-  ok(R.engLine(eng, win) === '🔤 劍橋英檢（12/06～12/12）：FCE 40 題，答對 50%，約 15 分鐘；CPE 沒有計分的題目，約 20 分鐘', '英檢算上週日到本週六，寫作只有時間');
+  ok(R.engLine(eng, win) === '🔤 劍橋英檢（12/06～12/12）：FCE 40 題，答對 50%，約 15 分鐘，上週 99 題，最弱：語言運用 50%；CPE 沒有計分的題目，約 20 分鐘', '英檢算上週日到本週六，寫作只有時間；上週題數、最弱題型（' + R.engLine(eng, win) + '）');
+  // 夜檢 12/13：最弱題型要 ≥5 題且 <65% 才列；上週沒練不寫「上週」
+  const eng2 = { cae: { '2026-12-07': { uoe: { ms: 60000, n: 4, ok: 0 }, reading: { ms: 60000, n: 10, ok: 7 }, vocab: { ms: 60000, n: 10, ok: 6 } } } };
+  const el2 = R.engLine(eng2, win);
+  ok(/CAE 24 題，答對 54%，約 3 分鐘，最弱：單字卡 60%$/.test(el2) && !/上週/.test(el2), '最弱只看 ≥5 題、低於 65% 的題型（' + el2 + '）');
   ok(/12\/13～12\/19）：FCE 77 題/.test(R.engLine(eng, R.weekWindow(0, '2026-12-20'))), '本週日的英檢列進下一份');
   const only = R.buildReport([{ label: 'B', state: idle, eng }, { label: 'D', state: null, eng }, { label: 'E', state: null, eng: {} }], opt);
   ok(/👤 B\n🔤/.test(only) && /👤 D\n🔤/.test(only) && !/沒練習|完全沒有|本週練 0|👤 E/.test(only), '只練英檢的人列一行，不當成沒練習');

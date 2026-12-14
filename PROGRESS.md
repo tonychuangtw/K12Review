@@ -1,10 +1,12 @@
 STATUS: paused
-OBJECTIVE: 收尾每晚檢視、做 #W7HN（家長週報 12/13 首發已驗收）；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
-NEXT_ACTION: 家長週報 12/13 首發已驗收通過、劍橋題型用量已隨驗收回報 Tony（等他決定要不要開第 88 輪）。接著做 #W7HN：資料已在記（tutorDueLog[日期][科]={n,ok}，v150 起；tutorDue 不動），只剩週報補習段那一行「本週做 X 天、Y 題，答對 Z 題，到期 A → B」——寫純函式彙整 tutorDueLog（上週日到本週六）＋上一期 due.json 的 subj，配測試；「到期 A→B」第一個有基準的是 12/20 那期。之後才做「這堂不用補」（tl[id].skip）。擴題：等 Tony 說繼續才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
-VALIDATION: K12Review v153（53395561；v152 是 58036c7d）：test.js、zy-check、weekly-report 測試全過，browser-smoke 412 項 0 敗。LanExamMock v153（ee7674e8；v152 是 0dca4327）：test.js 449,916 passed 0 failed、sync-session 全過、browser-smoke 與 audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
+OBJECTIVE: 收尾每晚檢視；家長週報 #W7HN 已做（v154）；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
+NEXT_ACTION: 12/20（週日）20:00 週報是第一期有「到期 A → B」基準的，當晚跑 `node tools/weekly-report.js --check --end 2026-12-20` 驗收那一行。「這堂不用補」資料面已做（tl[id].skip＋skipAt，同步合併、週報略過），之後要做的是家長頁的按鈕。擴題：等 Tony 回 lanexammock 案子頁「開不開第 88 輪」才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+VALIDATION: K12Review v154：test.js、zy-check、weekly-report（60 項）、sync-session 全過，browser-smoke 全過；`--check --end 2026-12-13` 過、重試 0 次；`--dry-run --end 2026-12-20` 印出「今天先複習」那一行。LanExamMock v155（26553b89；v154 是單字確認題）：test.js 449,922 passed 0 failed、sync-session 全過、browser-smoke 104 項全過（含翻卡延後、新卡升盒、Duo 三種尺寸）、audio-playback 全過。線上 versions.js 兩站比對見下一行紀錄。
 BLOCKERS: 擴題等 Tony 說繼續（自 12/07，TG 3760）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
 PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v153）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-13 20:46 台北（家長週報 12/13 首發驗收通過：送 1 則、沒重複、數字對 progress.db）
+UPDATED: 2026-12-14 08:08 台北（夜檢 12/13 處理完，K12Review v154、LanExamMock v155）
+
+12/14 夜檢 12/13 處理完：K12Review v154（週報 #W7HN「今天先複習」一行、錯題各科補 0、英檢上週比與最弱題型、點開沒答照實寫、ipv4first＋重試次數、skip 資料面）；LanExamMock v155（翻卡後 Know it 延後兩張直接出題、確認題不露字與不重複、舊卡先排、vbcheck_log、修 8 條自含本字的釋義）；第 88 輪待 Tony；seenIds 排後。
 
 12/13 家長週報首發驗收通過：1 則、單一執行（第一次 ETIMEDOUT 沒送出、重試成功）、--check 過；英檢、K12、錯題本、未完課數字對 progress.db；記錄在 plans k12review-weekly-report。
 
