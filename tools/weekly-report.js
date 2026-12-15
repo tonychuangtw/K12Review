@@ -15,6 +15,7 @@
  *   tutorLog[堂id]  補習及學校複習每一堂的複習進度與測驗成績
  *   wrong[]  錯題本；補習題（t=tutorCustom）另列到期題數與累計最常錯的 3 題
  *   劍橋英檢（同一個資料庫 app=lanexammock，<級別>.tlog[日期][項目]={ms,n,ok}）：每人一行
+ *     <級別>.vbcheck_log[日期]={n,ok}＝單字卡確認題，接在該級後面
  *   ~/.local/state/chinese-weekly-report/（本機，不進 git）：sent-<期別>.json 整份訊息與已送則數、
  *     due.json 每期每人的到期題數（下一期拿來比「比上週多幾題」）
  *   eduLog 不用：按下「開始」就會更新 ts，不代表有做；做了的題目 tlog 已經有。
@@ -183,6 +184,9 @@ function engLine(eng, win) {
     const weak = Object.entries(cur.by).filter(([, b]) => b.n >= ENG_WEAK_N && 100 * b.ok / b.n < ENG_WEAK_PCT)
       .sort((x, y) => x[1].ok / x[1].n - y[1].ok / y[1].n)[0];
     if (weak) bits.push(`最弱：${ENG_ACT[weak[0]] || weak[0]} ${Math.round(100 * weak[1].ok / weak[1].n)}%`);
+    // 單字卡按 Know it 後的確認題（12/14 夜檢）：看得出按 Know it 是不是真的會
+    const vc = days.reduce((a, d) => { const r = ((((eng || {}).vbcheck || {})[lv]) || {})[d] || {}; return { n: a.n + (+r.n || 0), ok: a.ok + (+r.ok || 0) }; }, { n: 0, ok: 0 });
+    if (vc.n) bits.push(`單字確認題 ${vc.n} 題、答對 ${Math.round(100 * vc.ok / vc.n)}%`);
     parts.push(lv.toUpperCase() + ' ' + bits.filter(Boolean).join('，'));
   });
   if (!parts.length) return '';
@@ -482,8 +486,10 @@ function loadUsers() {
   const engBy = {};
   db.prepare("SELECT user_id, level, blob FROM progress WHERE app='lanexammock'").all().forEach((r) => {
     try {
-      const t = JSON.parse(JSON.parse(r.blob)[r.level + '.tlog'] || 'null');
+      const b = JSON.parse(r.blob), t = JSON.parse(b[r.level + '.tlog'] || 'null');
       if (t) (engBy[r.user_id] = engBy[r.user_id] || {})[r.level] = t;
+      const vc = JSON.parse(b[r.level + '.vbcheck_log'] || 'null');   // 單字確認題 {日期:{n,ok}}，放 eng.vbcheck[級別]
+      if (t && vc) (engBy[r.user_id].vbcheck = engBy[r.user_id].vbcheck || {})[r.level] = vc;
     } catch (e) { /* 壞資料跳過 */ }
   });
   // user_id(Google sub) → email：優先 users 表（同步時記錄），退而求其次用 grants 的 owner_email

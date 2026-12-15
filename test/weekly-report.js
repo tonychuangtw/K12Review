@@ -121,6 +121,11 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const eng2 = { cae: { '2026-12-07': { uoe: { ms: 60000, n: 4, ok: 0 }, reading: { ms: 60000, n: 10, ok: 7 }, vocab: { ms: 60000, n: 10, ok: 6 } } } };
   const el2 = R.engLine(eng2, win);
   ok(/CAE 24 題，答對 54%，約 3 分鐘，最弱：單字卡 60%$/.test(el2) && !/上週/.test(el2), '最弱只看 ≥5 題、低於 65% 的題型（' + el2 + '）');
+  // 夜檢 12/14：單字確認題接在該級後面，只算這一週
+  const eng3 = Object.assign({}, eng2, { vbcheck: { cae: { '2026-12-07': { n: 8, ok: 6 }, '2026-12-08': { n: 2, ok: 1 }, '2026-12-01': { n: 50, ok: 0 } } } });
+  const el3 = R.engLine(eng3, win);
+  ok(/最弱：單字卡 60%，單字確認題 10 題、答對 70%$/.test(el3), '單字確認題只算本週、接在該級後面（' + el3 + '）');
+  ok(!/確認題/.test(R.engLine(eng, win)), '沒有確認題資料就不印');
   ok(/12\/13～12\/19）：FCE 77 題/.test(R.engLine(eng, R.weekWindow(0, '2026-12-20'))), '本週日的英檢列進下一份');
   const only = R.buildReport([{ label: 'B', state: idle, eng }, { label: 'D', state: null, eng }, { label: 'E', state: null, eng: {} }], opt);
   ok(/👤 B\n🔤/.test(only) && /👤 D\n🔤/.test(only) && !/沒練習|完全沒有|本週練 0|👤 E/.test(only), '只練英檢的人列一行，不當成沒練習');
