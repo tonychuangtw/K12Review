@@ -1,10 +1,12 @@
 STATUS: paused
 OBJECTIVE: 收尾每晚檢視；家長週報 #W7HN 已做（v154）；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
-NEXT_ACTION: 12/20（週日）20:00 週報是第一期有「到期 A → B」基準的，當晚跑 `node tools/weekly-report.js --check --end 2026-12-20` 驗收那一行。「這堂不用補」資料面已做（tl[id].skip＋skipAt，同步合併、週報略過），之後要做的是家長頁的按鈕。擴題：Tony 12/14 選 B 續停（TG 3810），等他說要開才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
-VALIDATION: LanExamMock v156（5b9a48cb）：test.js 449,931 passed 0 failed、sync-session、browser-smoke 全過（含新 3 項），線上 versions.js v156。K12Review 週報加單字確認題（60812aae）：test/weekly-report.js 全過、--dry-run 正常。前一版 K12Review v154：test.js、zy-check、weekly-report、sync-session、browser-smoke 全過；`--check --end 2026-12-13` 過。
-BLOCKERS: 擴題續停（Tony 12/14 第 88 輪選 B，TG 3810；等他說開）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
-PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v153）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-15 08:18 台北（夜檢 12/14 處理完）
+NEXT_ACTION: 12/20（週日）20:45 chinese-weekly-verify-1220.timer 會叫本線跑 `node tools/weekly-report.js --check --end 2026-12-20`，驗收第一期有基準的「到期 A → B」與英檢行，做完停用刪除那支 timer／service。Tony 回 plans k12review 四件待確認（aaron 有沒有練、「這堂不用補」鈕、久沒練先出 5 題、連 3 天沒紀錄通知）就照答案做。擴題：Tony 12/14 選 B 續停（TG 3810），等他說要開才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+VALIDATION: LanExamMock v157（4140deee）：test.js 449,935 passed 0 failed、sync-session、browser-smoke 108 項全過，線上 versions.js v157。K12Review v154（網站沒改）：test/weekly-report.js 全過（含 --check 新 5 項），`--check --end 2026-12-13` 過、真資料模擬 12/20 期過。版號有沒有寫進案子頁與本檔表頭由 tools/check-version-docs.sh 在 commit 時檢查。
+BLOCKERS: 等 Tony 自 12/16：plans k12review 四件待確認；擴題續停（Tony 12/14 第 88 輪選 B，TG 3810；等他說開）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
+PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v154）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
+UPDATED: 2026-12-16 06:46 台北（夜檢 12/15 處理完）
+
+12/16 夜檢 12/15 處理完：LanExamMock v157（確認題同一輪每張卡只記第一次、拼寫低盒字最多占一半）；週報 --check 核對到期 A→B 與英檢行；12/20 喚醒 timer；案子頁補到 v154／v157＋版號檢查；aaron 兩站最後上傳都停在 12/07 晚上、後端正常，等 Tony 說有沒有練。
 
 12/15 夜檢 12/14 處理完：LanExamMock v156（確認題三處狀態錯、6 條解釋不露變化形＋字尾檢查、bank-hash 版號自動回寫、vocab_state 逐字合併、拼寫先抽低盒卡）；週報英檢加單字確認題；tiffany 對帳是換級不是同步壞。
 

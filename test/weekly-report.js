@@ -174,6 +174,28 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const make3 = () => ({ texts: ['乙 3 題'], due: { u: { due: 1, total: 1, subj: { chinese: 1 } } } });
   await R.deliver('2026-12-27', make3, async () => {}, dir);
   ok(R.checkSent('2026-12-27', dir).length === 0, '送滿、有分科、內容乾淨就通過');
+
+  // --check 的內容核對（12/15 夜檢）
+  {
+    const E = '2026-12-20', P = '2026-12-13', w = R.weekWindow(0, E), tutorC = [{ id: 's1', title: 'T', subject: 'chinese', segs: [1], qs: [{ id: 'q1' }, { id: 'q2' }] }];
+    const stC = (n) => ({ answers: [{ ts: tpe('2026-12-16T10:00:00'), t: 'idioms', ok: 1, id: 'a' }], tlog: { '2026-12-16': { chinese: { review: { ms: 0, n: 1, ok: 1 } } } },
+      tutorLog: { s1: { read: true, at: tpe('2026-12-01T10:00:00') } }, tutorDueLog: { '2026-12-16': { chinese: { n, ok: 5 } } }, wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-01', n: 1 }] });
+    const usersC = (n, e, synced) => [{ id: 'u', label: 'A', state: stC(n), eng: { fce: { '2026-12-15': { uoe: { ms: 0, n: e, ok: 3 } } } }, synced, engSynced: synced }, { id: 'v', label: 'B', state: null, eng: {} }];
+    const prevDue = { u: { due: 3, total: 3, subj: { chinese: 3 } } }, curDue = { u: { due: 1, total: 1, subj: { chinese: 1 } } };
+    const text = R.buildReport(usersC(9, 6, 0), { now: w.to, win: w, tutor: tutorC, prevDue });
+    const put = (due) => { fs.writeFileSync(path.join(dir, 'due.json'), JSON.stringify(due)); fs.writeFileSync(path.join(dir, `sent-${E}.json`), JSON.stringify({ sent: 1, texts: [text] })); };
+    put({ [P]: prevDue, [E]: curDue });
+    const c = (u) => R.checkLines(E, dir, u, tutorC, 1000);
+    const good = c(usersC(9, 6, 0));
+    ok(good.lines.length === 2 && /到期 3 → 1 題/.test(good.lines[0]) && /FCE 6 題/.test(good.lines[1]) && !good.bad.length && !good.notes.length, '--check 印出複習行與英檢行，一致就過（' + JSON.stringify(good) + '）');
+    ok(c(usersC(8, 7, 0)).bad.length === 2, '--check：題數跟資料庫不同 → 兩行都抓到');
+    const later = c(usersC(8, 7, 2000));
+    ok(!later.bad.length && later.notes.length === 2, '--check：送出後又同步過 → 只提醒');
+    put({ [P]: { u: { subj: { chinese: 4 } } }, [E]: curDue });
+    ok(/到期數/.test(c(usersC(9, 6, 2000)).bad.join()), '--check：到期 A→B 跟 due.json 不同 → 一律算錯');
+    put({ [E]: curDue });
+    ok(!c(usersC(1, 1, 0)).bad.length && /只印不比/.test(c(usersC(1, 1, 0)).notes.join()), '--check：沒有上一期基準就只印');
+  }
   fs.rmSync(dir, { recursive: true });
 
   // 發送重試

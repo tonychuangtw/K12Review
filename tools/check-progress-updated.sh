@@ -21,3 +21,5 @@ if [ ${d#-} -gt 1800 ]; then
   echo "   用 TZ=Asia/Taipei date '+%Y-%m-%d %H:%M' 產生，改成：UPDATED: $now 台北（…）" >&2
   exit 1
 fi
+# 夜檢 12/15：案子頁停在 v148、PATHS 停在 v153 都沒人發現。兩站最新版號要同時出現在案子頁和 PROGRESS 表頭（前 8 行）。
+"$(dirname "$(readlink -f "$0")")/check-version-docs.sh"

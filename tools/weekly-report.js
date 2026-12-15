@@ -6,6 +6,7 @@
  *
  *   node tools/weekly-report.js              真的發送
  *   node tools/weekly-report.js --dry-run    只印出來，不發送、不讀 bot token
+ *   node tools/weekly-report.js --check      驗收已送出的那一期：送滿、格式、複習行與英檢行對 due.json 和資料庫
  *   加 --resend                              這一期已經發完還要整份重發（平常重跑只送沒送出的那幾則）
  *   加 --end 2026-12-06                      指定週報的那個週日（預設：最近一個週日，今天是週日就是今天）
  *
@@ -483,8 +484,9 @@ function loadUsers() {
   const Database = require(path.join(BACKEND, 'node_modules', 'better-sqlite3'));
   const db = new Database(DB_PATH, { readonly: true });
   const rows = db.prepare("SELECT user_id, blob, updated_at FROM progress WHERE app='chinese' AND level='main'").all();
-  const engBy = {};
-  db.prepare("SELECT user_id, level, blob FROM progress WHERE app='lanexammock'").all().forEach((r) => {
+  const engBy = {}, engSynced = {};
+  db.prepare("SELECT user_id, level, blob, updated_at FROM progress WHERE app='lanexammock'").all().forEach((r) => {
+    engSynced[r.user_id] = Math.max(engSynced[r.user_id] || 0, Number(r.updated_at) || 0);
     try {
       const b = JSON.parse(r.blob), t = JSON.parse(b[r.level + '.tlog'] || 'null');
       if (t) (engBy[r.user_id] = engBy[r.user_id] || {})[r.level] = t;
@@ -507,10 +509,10 @@ function loadUsers() {
   rows.forEach((row, i) => {
     let state = null;
     try { state = JSON.parse(JSON.parse(row.blob)['chinese-review-v1'] || 'null'); } catch (e) { /* 壞資料跳過 */ }
-    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id], synced: Number(row.updated_at) || 0 });
+    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id], synced: Number(row.updated_at) || 0, engSynced: engSynced[row.user_id] || 0 });
     if (state) delete engBy[row.user_id];
   });
-  Object.keys(engBy).forEach((id) => users.push({ id, label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id] }));
+  Object.keys(engBy).forEach((id) => users.push({ id, label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id], engSynced: engSynced[id] || 0 }));
   return users;
 }
 
@@ -589,6 +591,40 @@ function checkSent(end, dir) {
   job.texts.forEach((t, i) => { const m = /NaN|undefined|\[object Object\]/.exec(t); if (m) bad.push(`第 ${i + 1} 則有「${m[0]}」`); });
   return bad;
 }
+// --check 加看內容（12/15 夜檢）：把送出的「今天先複習」行與英檢行印出來，對 due.json（到期 A→B）和資料庫（題數、天數、英檢）。
+// 送出之後那個帳號又同步過，資料庫的數字本來就可能變 → 只提醒（notes），不算不過。上一期沒有基準就只印不比。
+function checkLines(end, dir, users, tutor, sentAt) {
+  const out = { lines: [], bad: [], notes: [] };
+  const job = readJson(path.join(dir, `sent-${end}.json`), null);
+  if (!job) return out;
+  const win = weekWindow(0, end), hist = readJson(path.join(dir, 'due.json'), {});
+  const cur = hist[end] || {}, prev = hist[win.prevSun];
+  const blocks = job.texts.map((t) => t.replace(/^（\d+\/\d+）\n/, '')).join('\n').split('──────────');
+  const isDueLine = (l) => l.includes('今天先複習（'), isEng = (l) => l.startsWith('🔤 劍橋英檢（');
+  if (!prev) out.notes.push(`due.json 沒有上一期 ${win.prevSun}，只印不比`);
+  users.forEach((u) => {
+    const block = users.length > 1 ? blocks.find((b) => b.split('\n').includes('👤 ' + u.label)) : blocks[0];
+    const rows = (block || '').split('\n'), due = rows.filter(isDueLine), eng = rows.filter(isEng);
+    due.concat(eng).forEach((l) => out.lines.push(`${u.label}：${l.trim()}`));
+    if (!prev) return;
+    const st = u.state || {};
+    // 30 天沒練的帳號只有英檢行，不列複習行
+    const wantDue = rows.some((l) => l.startsWith('⭐ K12')) && Object.keys(st.tutorLog || {}).length
+      ? tutorDueLines(st.tutorDueLog, win, (prev[u.id] || {}).subj, (cur[u.id] || {}).subj) : [];
+    const wantEng = [engLine(u.eng, win)].filter(Boolean);
+    // A→B 兩個數字都在 due.json，跟同步無關，對不上一定是錯
+    const ab = (ls) => ls.map((l) => l.replace(/^.*今天先複習（(.+?)）.*；/, '$1 ')).join('｜');
+    if (ab(due) !== ab(wantDue)) out.bad.push(`${u.label} 到期數：送出「${ab(due) || '沒有這行'}」，due.json 是「${ab(wantDue) || '不該有'}」`);
+    const diff = (name, got, want, synced) => {
+      if (got.join('\n') === want.join('\n')) return;
+      const msg = `${u.label} ${name}：送出「${got.map((l) => l.trim()).join('｜') || '沒有這行'}」，資料庫現在算是「${want.map((l) => l.trim()).join('｜') || '沒有'}」`;
+      if (synced > sentAt) out.notes.push(msg + '（送出後又同步過，數字可能因此不同）'); else out.bad.push(msg);
+    };
+    if (ab(due) === ab(wantDue)) diff('今天先複習', due, wantDue, u.synced || 0);
+    diff('英檢', eng, wantEng, u.engSynced || 0);
+  });
+  return out;
+}
 function alertChinese(msg) {
   const tg = path.join(os.homedir(), 'TelegramClaude', 'claude-shared', 'machines', 'claudebot500', 'tg-sessions', 'tg-send.sh');
   try { require('child_process').execFileSync(tg, ['chinese'], { input: msg, timeout: 60000 }); } catch (e) { console.error('告警送不出去：' + e.message); }
@@ -615,8 +651,15 @@ async function main(argv) {
   if (argv.includes('--check')) {
     const bad = checkSent(win.end, STATE_DIR);
     console.log(bad.length ? `✗ ${win.end} 期自檢不過：\n- ` + bad.join('\n- ') : `✓ ${win.end} 期自檢通過`);
-    const job = readJson(path.join(STATE_DIR, `sent-${win.end}.json`), null);
-    if (job) console.log(`連線重試：${job.retries || 0} 次`);
+    const sentFile = path.join(STATE_DIR, `sent-${win.end}.json`), job = readJson(sentFile, null);
+    if (job) {
+      console.log(`連線重試：${job.retries || 0} 次`);
+      const c = checkLines(win.end, STATE_DIR, loadUsers(), loadTutor(), fs.statSync(sentFile).mtimeMs);
+      console.log('送出的複習行與英檢行：\n' + (c.lines.map((l) => '- ' + l).join('\n') || '- （沒有）'));
+      c.notes.forEach((x) => console.log('ℹ️ ' + x));
+      console.log(c.bad.length ? '✗ 內容對不上：\n- ' + c.bad.join('\n- ') : c.notes.length ? '' : '✓ 內容跟 due.json、資料庫一致');
+      bad.push(...c.bad);
+    }
     if (bad.length) process.exitCode = 1;
     return;
   }
@@ -655,4 +698,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, checkSent, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, checkSent, checkLines, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
