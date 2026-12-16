@@ -1058,6 +1058,12 @@ console.log('歷屆學測');
   const due = PURE.pickDue([{ id: 'a', due: '2026-12-08', n: 1 }, { id: 'b', due: '2026-12-09', n: 9 }, { id: 'c', due: '2026-12-01', n: 1 },
     { id: 'd', due: '2026-12-08', n: 3 }], '2026-12-08', 10).map((w) => w.id).join('');
   ok(due === 'cda', '今天先複習：只挑到期的，最早到期、錯最多次的先（' + due + '）');
+  const mw = PURE.pickDue([{ id: 'a', due: '2026-11-01', n: 1 }, { id: 'b', due: '2026-12-01', n: 5 }, { id: 'c', due: '2026-11-20', n: 5 }, { id: 'd', due: '2027-01-01', n: 9 }], '2026-12-08', 2, true).map((w) => w.id).join('');
+  ok(mw === 'cb', '久沒練：到期的裡面先出錯最多次的（' + mw + '）');
+  const tl = (d) => ({ tlog: { [d]: { chinese: { daily: { ms: 1, n: 3, ok: 1 } } } } });
+  ok(PURE.longGap(tl('2026-11-30'), '2026-12-08') && !PURE.longGap(tl('2026-12-01'), '2026-12-08') && !PURE.longGap({}, '2026-12-08'), '隔 8 天才算久沒練，隔 7 天、從沒練過都不算');
+  const back = tl('2026-11-30'); back.tlog['2026-12-08'] = { chinese: { import: { n: 4 } } };
+  ok(PURE.longGap(back, '2026-12-08') && !PURE.longGap(back, '2026-12-09'), '回來當天整天都是 5 題，隔天恢復 10 題');
   const D0 = new Date('2026-12-08T09:00:00').getTime();
   const pile = Array.from({ length: 90 }, (_, i) => ({ id: 'o' + i, due: '2026-11-01', n: 3, ok: 1, lastWrong: D0 - 40 * 864e5 }));
   const fresh = (k) => Array.from({ length: k }, (_, i) => ({ id: 'f' + i, due: '2026-12-08', n: 1, ok: 0, lastWrong: D0 - 864e5 }));

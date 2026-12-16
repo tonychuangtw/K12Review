@@ -480,6 +480,11 @@ function buildReport(users, opt) {
   return body;
 }
 
+// 家長在自己手機標「這堂不用補」也會推進雲端的更新時間，那不是孩子裝置的同步 → 用標記前的時間
+function syncedAt(state, updatedAt) {
+  const at = Number(updatedAt) || 0, m = (state || {}).parentMark;
+  return m && m.at === at ? Number(m.was) || 0 : at;
+}
 function loadUsers() {
   const Database = require(path.join(BACKEND, 'node_modules', 'better-sqlite3'));
   const db = new Database(DB_PATH, { readonly: true });
@@ -509,7 +514,7 @@ function loadUsers() {
   rows.forEach((row, i) => {
     let state = null;
     try { state = JSON.parse(JSON.parse(row.blob)['chinese-review-v1'] || 'null'); } catch (e) { /* 壞資料跳過 */ }
-    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id], synced: Number(row.updated_at) || 0, engSynced: engSynced[row.user_id] || 0 });
+    if (state) users.push({ id: row.user_id, label: emails[row.user_id] || `帳號 ${i + 1}（尚未取得 email，該裝置下次同步後自動補上）`, state, eng: engBy[row.user_id], synced: syncedAt(state, row.updated_at), engSynced: engSynced[row.user_id] || 0 });
     if (state) delete engBy[row.user_id];
   });
   Object.keys(engBy).forEach((id) => users.push({ id, label: emails[id] || '英檢帳號（尚未取得 email）', state: null, eng: engBy[id], engSynced: engSynced[id] || 0 }));
@@ -698,4 +703,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, checkSent, checkLines, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, loadUsers, alertChinese, syncedAt, lastEng, dateOf, STATE_DIR, readJson, writeJson, tgToken, checkSent, checkLines, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

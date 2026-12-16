@@ -32,7 +32,7 @@
   var SUBJECTS = W.APP_SUBJECTS || [{ key: 'chinese', name: '國語', icon: '📖', ready: true, desc: '' }];
   var CHECKS = W.APP_CHECKS || {};   // 解析確認題（js/data/checks-*.js）
   // 補習錯題「今天先複習」每天幾題、各科簡稱：選科目頁、補習日曆、到期卡共用（放檔頭，渲染順序不影響）
-  var DUE_N = 10;
+  var DUE_N = 10, DUE_BACK_N = 5, DUE_GAP = 7;   // 平常 10 題；超過 7 天沒練，先出 5 題
   var SUBJ_NAME_SHORT = { chinese: '國文', english: '英文', math: '數學', science: '自然', social: '社會' };
 
   /* ---------- 純函式（node 測試用，經 window.PURE 匯出） ---------- */
@@ -626,16 +626,37 @@
 
   // 補習「今天先複習」：從到期的錯題挑 n 題，最早到期的先，同一天的錯越多次越前面
   // 但最多四成留給近 3 天才答錯、之後還沒答對的：積了上百題時，昨天錯的不必等十天才輪到（2026-12-08）
-  function pickDue(list, todayStr, n) {
+  function pickDue(list, todayStr, n, mostWrong) {
     var due = list.filter(function (w) { return (w.due || '') <= todayStr; }).sort(function (a, b) {
       var x = a.due || '', y = b.due || '';
       return x < y ? -1 : x > y ? 1 : (b.n || 0) - (a.n || 0);
     });
+    if (mostWrong) due.sort(function (a, b) { return (b.n || 0) - (a.n || 0); });   // 久沒練：先出錯最多次的
     if (due.length <= n) return due;
     var since = new Date(todayStr + 'T00:00:00').getTime() - 3 * 86400000;
+    if (mostWrong) return due.slice(0, n);
     var fresh = due.filter(function (w) { return !w.ok && (w.lastWrong || 0) >= since; })
       .sort(function (a, b) { return b.lastWrong - a.lastWrong; }).slice(0, Math.ceil(n * 0.4));
     return fresh.concat(due.filter(function (w) { return fresh.indexOf(w) < 0; })).slice(0, n);
+  }
+  // 今天以前最後一次練習的日期。不看今天，當天開始練之後份量才不會中途從 5 題跳回 10 題
+  function lastPractice(st, todayStr) {
+    var last = '', see = function (d) { if (d < todayStr && d > last) last = d; };
+    Object.keys(st.tlog || {}).forEach(function (d) {
+      if (d <= last) return;
+      var day = st.tlog[d] || {};
+      if (Object.keys(day).some(function (s) { return Object.keys(day[s] || {}).some(function (k) { return (day[s][k] || {}).n > 0; }); })) see(d);
+    });
+    (st.answers || []).forEach(function (a) { if (a && a.ts) see(fmtDate(new Date(a.ts))); });
+    Object.keys(st.daily || {}).forEach(function (k) { if ((st.daily[k] || {}).done) see(k.split('|')[0]); });
+    Object.keys(st.gen || {}).forEach(function (d) { if ((st.gen[d] || {}).n) see(d); });
+    Object.keys(st.tutorDueLog || {}).forEach(see);
+    return last;
+  }
+  // 久沒練（超過 7 天）→ 今天先複習只出 5 題；從來沒練過的照平常
+  function longGap(st, todayStr) {
+    var last = lastPractice(st, todayStr);
+    return !!last && Math.round((new Date(todayStr + 'T00:00:00') - new Date(last + 'T00:00:00')) / 86400000) > DUE_GAP;
   }
   // 答對後隔幾天再考。補習題錯題多又不刪，連對越多次隔越久（30、60 天），積壓才消得掉；其他題照舊最多 14 天
   function okDays(t, ok) {
@@ -696,7 +717,7 @@
     buildEvidenceQ: buildEvidenceQ,
     rngFromString: rngFromString, seededPick: seededPick, composeDaily: composeDaily,
     composeReview: composeReview,
-    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, okDays: okDays, expByOrder: expByOrder, buildUnits: buildUnits,
+    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, longGap: longGap, okDays: okDays, expByOrder: expByOrder, buildUnits: buildUnits,
     dailyStreak: dailyStreak, customBooks: customBooks, customPool: customPool,
     nextDue: nextDue, gradeLabel: gradeLabel
   };
@@ -5417,6 +5438,8 @@
           (rec && rec.runs ? ' · ' + tutorFirstText(rec) + '／最佳 ' + rate + '% · 測過 ' + rec.runs + ' 次（最近 ' + rec.last + '/' + rec.total + '，' + rec.ts + '）' : '') +
           (rec && rec.cur ? ' · 測驗做到一半（' + Object.keys(rec.cur.a || {}).length + '/' + (t.qs || []).length + ' 題）' : '') +
           '</span>';
+        // 沒做完的課可以標「這堂不用補」（2026-12-16 Tony 選 A）：提醒卡和週報就不再列，隨時能恢復
+        if (t.date <= today() && !(rec && rec.runs && rec.total)) tutorSkipBtn(row3, t, st, ownerEmail);
         body.appendChild(row3);
       });
       // 錯題有沒有在減少（2026-12-11 Tony 選 A）：補習錯題答對後要連對 2 次才算記住，不用等週報就看得到
@@ -5434,7 +5457,8 @@
       hintEl('共 ' + TUTOR.length + ' 堂補習／學校內容，已測驗 ' + tDone + ' 堂。' +
         '孩子從「📦 匯入題庫 →📅 補習及學校複習」點日曆選日期，先看當天的複習內容再做測驗；' +
         '「首次」是第一次測驗時每題第一次作答的正確率，重測不會改；' +
-        '精熟度取歷次最好的一次（🟢90% 以上精熟／🟡70% 以上基礎／🔴 待加強）。');
+        '精熟度取歷次最好的一次（🟢90% 以上精熟／🟡70% 以上基礎／🔴 待加強）。' +
+        '還沒做完的課可以按「這堂不用補」，提醒卡和週報就不再列，按「恢復」會再出現。');
     }
 
     /* 康軒版：孩子做了哪些單元、對幾題、精熟到哪裡（2026-09-13 Tony：
@@ -5552,6 +5576,38 @@
 
     // 總結測驗歷次成績
     renderReviewScores(body, st.review || []);
+  }
+
+  /* 看自己的帳號：直接記在這台、照常同步。看孩子的帳號：家長是唯讀授權，走後端只改這一個標記的 API。 */
+  function tutorSkipBtn(row, t, st, ownerEmail) {
+    var b = document.createElement('button'), note = document.createElement('i');
+    b.className = 'btn-ghost pt-skip'; b.dataset.skip = t.id;
+    note.className = 'pt-skip-note'; note.textContent = '這堂不用補';
+    function paint() {
+      var on = !!((st.tutorLog || {})[t.id] || {}).skip;
+      row.classList.toggle('pt-skipped', on);
+      note.hidden = !on;
+      b.textContent = on ? '恢復' : '這堂不用補';
+    }
+    b.addEventListener('click', function () {
+      var want = !((st.tutorLog || {})[t.id] || {}).skip;
+      if (!ownerEmail) {
+        var r = tutorRec(t.id);
+        r.skip = want ? 1 : 0; r.skipAt = Date.now();
+        save(); paint(); return;
+      }
+      b.disabled = true; b.textContent = '儲存中…';
+      ptApi('POST', '/api/tutor-skip?owner=' + encodeURIComponent(ownerEmail), { id: t.id, skip: want }, function (err, res) {
+        b.disabled = false;
+        if (err) { paint(); UIDialog.alert('沒有存成功，請再按一次：' + err); return; }
+        var L = st.tutorLog = st.tutorLog || {}, r2 = L[t.id] || (L[t.id] = { runs: 0, best: 0, last: 0, total: 0, ts: '' });
+        r2.skip = res.skip; r2.skipAt = res.skipAt;
+        paint();
+      });
+    });
+    paint();
+    row.classList.add('pt-canskip');
+    row.appendChild(note); row.appendChild(b);
   }
 
   /* ---- 跨帳號檢視（email 綁定授權，後端 /api/grants + /api/progress?owner=）---- */
@@ -5874,30 +5930,34 @@
     while (days.length > 30) delete state.tutorDueLog[days.shift()];
     save();
   }
+  function dueMax() { return longGap(state, today()) ? DUE_BACK_N : DUE_N; }
   function startTutorDue(subj, from) {
     var n = tutorDueN(subj);
-    var list = pickDue(tutorWrongs(subj), today(), n < DUE_N ? DUE_N - n : DUE_N);
+    var max = dueMax();
+    var list = pickDue(tutorWrongs(subj), today(), max - n % max, max < DUE_N);
     if (!list.length) { if (from === 'subject') renderSubjects(); else renderTutorCal(); return; }
     tutorQuizPending = subj === 'english' ? 'en' : null;
     try {
       beginQuiz(shuffle(list).map(function (w) { return { t: w.t, id: w.id }; }), 'retry', 'tutorCustom', { due: subj, from: from });
     } finally { tutorQuizPending = null; }
   }
-  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; state.tutorDueLog = s.tutorDueLog || {}; if (s.tutorLog) state.tutorLog = s.tutorLog; save(); renderTutorCal(); } };   // 測試用
+  W.DueDebug = { load: function (s) { state.wrong = s.wrong; state.tutorDue = s.tutorDue; state.tutorDueLog = s.tutorDueLog || {}; if (s.tutorLog) state.tutorLog = s.tutorLog; ['tlog', 'answers', 'daily', 'gen'].forEach(function (k) { if (s[k]) state[k] = s[k]; }); save(); renderTutorCal(); } };   // 測試用
   /* 選科目頁的「今天先複習」卡（2026-12-09 Tony 選 A）：有到期的補習錯題、今天還沒做完才出現，國文、英文各一張；
      做完或離開回到選科目頁。 */
   function renderSubjDue() {
     var box = $('subjDue');
     box.innerHTML = '';
-    var names = SUBJ_NAME_SHORT;
+    var names = SUBJ_NAME_SHORT, max = dueMax();
     Object.keys(names).forEach(function (subj) {
-      var due = tutorDueList(subj).length, n = tutorDueN(subj), left = Math.min(due, DUE_N - n);
-      if (left <= 0) return;
+      var due = tutorDueList(subj).length, n = tutorDueN(subj), left = Math.min(due, max - n);
+      // 久沒練先做 5 題，做完留著卡片讓孩子自己決定要不要再做 5 題；滿 10 題就收起來
+      var more = left <= 0 && due && n < DUE_N ? Math.min(due, max - n % max) : 0;
+      if (left <= 0 && !more) return;
       var b = document.createElement('button');
       b.className = 'card card-wide card-due';
       b.dataset.due = subj;
-      b.innerHTML = '<span class="card-icon">⏰</span><span class="card-title">' + names[subj] + '：' +
-        (n ? '接著複習，還有 ' + left + ' 題' : '今天先複習 ' + left + ' 題') +
+      b.innerHTML = '<span class="card-icon">' + (more ? '✅' : '⏰') + '</span><span class="card-title">' + names[subj] + '：' +
+        (more ? '今天的複習做完了，想多練再做 ' + more + ' 題' : n ? '接著複習，還有 ' + left + ' 題' : '今天先複習 ' + left + ' 題') +
         '</span><span class="card-sub">補習及學校複習的到期錯題 ' + due + ' 題</span>';
       b.addEventListener('click', function () { startTutorDue(subj, 'subject'); });
       box.appendChild(b);
@@ -5926,7 +5986,7 @@
     var td = today();
     var list = TUTOR.filter(function (t) {
       var r = tutorStat(t.id);
-      return t.date && t.date <= td && !(r && r.runs && r.total);
+      return t.date && t.date <= td && !(r && (r.skip || (r.runs && r.total)));
     }).sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
     if (!list.length) return null;
     var t = list[0], r = tutorStat(t.id) || {}, segN = (t.segs || []).length;
@@ -5937,16 +5997,17 @@
   function renderTutorDue() {
     var box = $('tutorDue');
     box.innerHTML = '';
+    var max = dueMax();
     Object.keys(SUBJ_NAME_SHORT).forEach(function (subj) {
       var due = tutorDueList(subj).length, n = tutorDueN(subj), name = SUBJ_NAME_SHORT[subj];
       if (!due && !n) return;
-      var left = Math.min(due, DUE_N - n), b = document.createElement('button');
+      var left = Math.min(due, max - n), b = document.createElement('button');
       b.className = 'card card-wide';
       b.dataset.due = subj;
       b.disabled = !due;
       b.innerHTML = '<span class="card-icon">' + (left > 0 ? '⏰' : '✅') + '</span><span class="card-title">' +
         name + '：' + (left <= 0 ? '今天的複習做完了' : n ? '接著複習，還有 ' + left + ' 題' : '今天先複習 ' + left + ' 題') +
-        '</span><span class="card-sub">' + (!due ? '沒有到期的錯題' : '到期錯題 ' + due + ' 題' + (left <= 0 ? '，想多練可以再做 ' + Math.min(due, DUE_N) + ' 題' : '')) + '</span>';
+        '</span><span class="card-sub">' + (!due ? '沒有到期的錯題' : '到期錯題 ' + due + ' 題' + (left <= 0 ? '，想多練可以再做 ' + Math.min(due, max - n % max) + ' 題' : '')) + '</span>';
       b.addEventListener('click', function () { startTutorDue(subj); });
       box.appendChild(b);
     });

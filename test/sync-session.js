@@ -364,6 +364,9 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   ok(r.log.a.skip === 1, '雲端標了不用補，本機勝出也保住');
   r = run(S({ a: { read: true, skip: 0, skipAt: 500 } }), S({ a: { read: true, skip: 1, skipAt: 300 } }), true);
   ok(!r.log.a.skip, '本機較晚取消不用補，不被雲端舊的標記蓋回');
+  // 家長從自己的裝置標（v155 /api/tutor-skip）：孩子那台有還沒上傳的進度，兩邊都要留
+  r = run(S({ b: { runs: 0, seg: 3 } }), S({ a: { runs: 0, best: 0, last: 0, total: 0, ts: '', skip: 1, skipAt: 900 }, b: { runs: 0, seg: 1 } }), true);
+  ok(r.log.a && r.log.a.skip === 1 && r.log.b.seg === 3 && r.absorbed && r.absorbed.a.skip === 1, '家長標的課孩子沒碰過：標記補進孩子那台，沒上傳的進度也留著');
 }
 
 {

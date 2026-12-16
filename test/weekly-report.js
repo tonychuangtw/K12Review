@@ -98,6 +98,19 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   // 夜檢 12/13：0 題的科目也要列；家長標「這堂不用補」的不列
   ok(JSON.stringify(R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }] }, tu, '2026-12-13').bySubj) === '{"chinese":1,"english":0}', 'bySubj 列出 0 題的科目');
   ok(!/課1/.test(R.tutorTodoLines({ c1: { read: 1, skip: 1 }, c2: { read: 1 } }, tc, '2026-12-05', new Set()).join('\n')), '標了不用補的課不列進還沒做完');
+  // 家長標記會推進雲端更新時間，那不算孩子的裝置同步；孩子之後自己上傳就照新時間
+  ok(R.syncedAt({ parentMark: { at: 900, was: 500 } }, 900) === 500 && R.syncedAt({ parentMark: { at: 900, was: 500 } }, 950) === 950 && R.syncedAt({}, 7) === 7, '家長標「不用補」不算孩子的裝置同步');
+  // 斷練提醒：整 3 天才發、同一次中斷只發一則、英檢有練不發、停太久不發
+  const { idleList } = require('../tools/idle-alert.js');
+  const kid = (k12, eng) => [{ label: 'k', state: { answers: k12 ? [{ ts: tpe(k12 + 'T18:00:00') }] : [] }, eng: eng ? { fce: { [eng]: { daily: { ms: 0, n: 5, ok: 3 } } } } : undefined, synced: tpe('2026-12-07T21:44:00') }];
+  const idleOf = (u, sent, d) => idleList(u, [{ email: 'k', name: '小明' }], sent || {}, d);
+  ok(idleOf(kid('2026-12-06'), {}, '2026-12-09').length === 0 && idleOf(kid('2026-12-06'), {}, '2026-12-10').length === 1, '過完整整 3 天沒練才提醒');
+  ok(/小明 連 3 天[\s\S]*最後練習：12\/06[\s\S]*上傳：12\/07/.test(idleOf(kid('2026-12-06'), {}, '2026-12-10')[0].text), '提醒寫明停幾天、最後練習與最後上傳');
+  ok(idleOf(kid('2026-12-06', '2026-12-09'), {}, '2026-12-10').length === 0, 'K12 沒練、英檢有練，不提醒');
+  const st1 = { k: { last: '2026-12-06', at: '2026-12-10' } };
+  ok(idleOf(kid('2026-12-06'), st1, '2026-12-11').length === 0 && idleOf(kid('2026-12-07'), st1, '2026-12-12').length === 0, '同一次中斷只發一則，晚同步上來的舊紀錄也不重發');
+  ok(idleOf(kid('2026-12-10'), st1, '2026-12-14').length === 1, '回來練過又停 3 天，才再提醒');
+  ok(idleOf(kid('2026-10-01'), {}, '2026-12-10').length === 0, '停超過 30 天不提醒');
   // #W7HN 今天先複習用量：上週日到本週六；到期 A→B 有值、缺科當 0、歸零、沒基準
   const dlog = { '2026-12-05': { chinese: { n: 99, ok: 99 } }, '2026-12-06': { chinese: { n: 10, ok: 8 } }, '2026-12-09': { chinese: { n: 6, ok: 3 }, english: { n: 4, ok: 4 } }, '2026-12-13': { chinese: { n: 7, ok: 7 } } };
   const du = R.tutorDueLines(dlog, win, { chinese: 30 }, { chinese: 22, english: 0 }).join('\n');

@@ -982,6 +982,13 @@ body.anim-lock { overflow: hidden; }
 .prog-row { gap: .6rem; align-items: flex-start; }
 .prog-row b { white-space: nowrap; flex: 0 0 auto; }
 .prog-row span { text-align: right; }
+/* 補習課「這堂不用補／恢復」：按鈕自己一行靠右，長課名和窄螢幕都不會擠 */
+.prog-row.pt-canskip { flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.prog-row.pt-canskip b { flex: 1 1 100%; white-space: normal; }
+.prog-row.pt-canskip span { flex: 1 1 100%; text-align: left; }
+.pt-skip { white-space: nowrap; min-height: 40px; }
+.pt-skip-note { color: var(--dim); font-style: normal; font-size: .85rem; margin-right: auto; }
+.prog-row.pt-skipped b, .prog-row.pt-skipped span { opacity: .55; }
 
 /* ── 歷屆學測（整卷作答）─────────────────────────────────────────────────
    2026-08-31 Tony：「所有學測題另外做一個大項，進去可選哪一年哪一科直接做全部，做完可評分」 */
