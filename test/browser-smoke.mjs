@@ -1765,6 +1765,16 @@ async (js) => {
   await js(`document.getElementById('quizAgain').click()`); await sleep(500);
   check('再做 5 題，滿 10 題卡片就收起來', /^1 \/ 5/.test(b6) && (await sdTxt('chinese')) === '', b6 + await sdTxt('chinese'));
   // 錯題都沒到期：今天先複習卡不出現；留 4 題給家長頁「已連對 2 次」（國文 2/3、英文 0/1）
+  // 平常份量 10 題、今天已做 12 題再開：補到下一個 10 的倍數＝8 題，畫面寫 1 / 8（夜檢 12/16）
+  await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')), f=function(n){ var d=new Date(); d.setDate(d.getDate()-n); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); };
+    s.tlog={}; s.tlog[f(1)]={chinese:{daily:{ms:1,n:1,ok:1}}}; s.tutorDue={chinese:{d:f(0),n:12}}; s.tutorDueLog={};
+    s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'}); var i=0;
+    window.APP_TUTOR.forEach(function(t){ if ((t.subject||'chinese')==='chinese') t.qs.forEach(function(q){ if (q.t!=='write' && i<14) { i++; s.wrong.push({t:'tutorCustom',id:q.id,n:1,ok:0,due:'2026-01-01'}); } }); });
+    window.DueDebug.load(s); })()`); await sleep(300);
+  const b8 = await dueGo('chinese', 1);
+  check('今天做過 12 題再開，出 8 題（1 / 8）', /^1 \/ 8/.test(b8), b8);
+  await js.shot('due-1of8');
+  await js(`document.getElementById('quizExit').click()`); await sleep(400);
   await js(`(function(){ var s=JSON.parse(localStorage.getItem('chinese-review-v1')); s.wrong=s.wrong.filter(function(w){return w.t!=='tutorCustom'});
     var qs=function(sub){ return [].concat.apply([],window.APP_TUTOR.filter(function(t){return (t.subject||'chinese')===sub}).map(function(t){return t.qs})); };
     var c=qs('chinese'), e=qs('english'); [[c[0],2],[c[1],0],[c[2],3],[e[0],0]].forEach(function(x){ s.wrong.push({t:'tutorCustom',id:x[0].id,n:1,ok:x[1],due:'2099-01-01'}); });
@@ -1790,6 +1800,8 @@ async (js) => {
   const todoTxt = () => js(`[].map.call(document.querySelectorAll('#subjDue [data-todo]'), function(c){return c.textContent}).join('|')`);
   await todoSet(`function(){ return {}; }`); await sleep(400);
   check('沒有補習紀錄的帳號不出「還沒做完的課」卡', (await todoTxt()) === '', await todoTxt());
+  await todoSet(`function(p){ var L={}; L[p[1].id]={skip:1,skipAt:5}; return L; }`); await sleep(400);
+  check('只有家長標「不用補」的空紀錄也不出卡（夜檢 12/16）', (await todoTxt()) === '', await todoTxt());
   const pastN = await todoSet(`function(p){ var L={}; L[p[0].id]={runs:0,best:0,last:0,total:0,ts:'',read:true,seg:99,cur:{o:['x'],a:{}}}; return L; }`); await sleep(400);
   const tt2 = await todoTxt();
   check('有未完成的課出卡、寫另有幾堂未完', tt2 !== '' && (pastN < 2 || tt2.includes('另有 ' + (pastN - 1) + ' 堂未完')), tt2);
@@ -1835,7 +1847,7 @@ async (js) => {
   await sk('b.click()'); await sleep(150);
   check('按「恢復」就取消', (await sk('b.textContent')) === '這堂不用補' && /"skip":0/.test(await skLog()), await skLog());
   // 家長看孩子的帳號（唯讀授權）：標記走 /api/tutor-skip，不碰自己的紀錄；失敗要講、鈕要復原
-  await js(`(function(){ var mine=JSON.parse(localStorage.getItem('chinese-review-v1')); var kid=JSON.parse(JSON.stringify(mine)); kid.tutorLog={};
+  await js(`(function(){ var mine=JSON.parse(localStorage.getItem('chinese-review-v1')); var kid=JSON.parse(JSON.stringify(mine)); kid.tutorLog={}; window.__kid=kid;
     window.__calls=[]; window.__skipFail=0; window.__realXHR=window.XMLHttpRequest;
     window.CloudSync=Object.assign({}, window.CloudSync||{}, { signedIn:function(){return true}, token:function(){return 't'}, apiBase:'https://x.test' });
     window.XMLHttpRequest=function(){ var me=this; me.open=function(m,u){me.m=m;me.u=u}; me.setRequestHeader=function(){}; me.send=function(b){ window.__calls.push([me.m,me.u,b]); var r, st=200;
@@ -1844,6 +1856,11 @@ async (js) => {
       else r={blob:{'chinese-review-v1':JSON.stringify(kid)}};
       me.status=st; me.responseText=JSON.stringify(r); setTimeout(function(){me.onload()},20); }; };
     window.NavDebug.go('home'); document.querySelector('.card[data-go="progress"]').click(); })()`); await sleep(600);
+  await js(`document.querySelector('#progBody .pt-open').click()`); await sleep(500);
+  await js(`[].filter.call(document.querySelectorAll('#parentBody button'), function(b){ return /kid@example/.test(b.textContent); })[0].click()`); await sleep(600);
+  check('孩子沒用過補習複習就不畫「這堂不用補」鈕（夜檢 12/16）', await js(`!document.querySelector('#parentBody [data-skip]') && /kid@example/.test(document.getElementById('parentBody').textContent)`));
+  await js.shot('skip-unused');
+  await js(`(function(){ window.__kid.tutorLog[window.APP_TUTOR[0].id]={runs:0,best:0,last:0,total:0,ts:'',seg:1,act:5}; window.NavDebug.go('home'); document.querySelector('.card[data-go="progress"]').click(); })()`); await sleep(600);
   await js(`document.querySelector('#progBody .pt-open').click()`); await sleep(500);
   await js(`[].filter.call(document.querySelectorAll('#parentBody button'), function(b){ return /kid@example/.test(b.textContent); })[0].click()`); await sleep(600);
   const own = await js(`localStorage.getItem('chinese-review-v1')`);

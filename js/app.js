@@ -651,7 +651,12 @@
     Object.keys(st.daily || {}).forEach(function (k) { if ((st.daily[k] || {}).done) see(k.split('|')[0]); });
     Object.keys(st.gen || {}).forEach(function (d) { if ((st.gen[d] || {}).n) see(d); });
     Object.keys(st.tutorDueLog || {}).forEach(see);
+    Object.keys(st.tutorLog || {}).forEach(function (id) { var a = (st.tutorLog[id] || {}).act; if (a) see(fmtDate(new Date(a))); });   // 只讀段落、沒測驗也算練過
     return last;
+  }
+  // 這帳號有沒有真的用過補習複習（跟 tools/weekly-report.js 同一判法）：只有家長標「不用補」的空紀錄不算
+  function tutorUsed(tl) {
+    return Object.keys(tl || {}).some(function (id) { var r = tl[id]; return !!(r && (r.runs || r.seg || r.read || r.cur || r.act)); });
   }
   // 久沒練（超過 7 天）→ 今天先複習只出 5 題；從來沒練過的照平常
   function longGap(st, todayStr) {
@@ -717,7 +722,7 @@
     buildEvidenceQ: buildEvidenceQ,
     rngFromString: rngFromString, seededPick: seededPick, composeDaily: composeDaily,
     composeReview: composeReview,
-    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, longGap: longGap, okDays: okDays, expByOrder: expByOrder, buildUnits: buildUnits,
+    weakStrong: weakStrong, bumpWrongSchedule: bumpWrongSchedule, pickDue: pickDue, longGap: longGap, tutorUsed: tutorUsed, okDays: okDays, expByOrder: expByOrder, buildUnits: buildUnits,
     dailyStreak: dailyStreak, customBooks: customBooks, customPool: customPool,
     nextDue: nextDue, gradeLabel: gradeLabel
   };
@@ -5438,8 +5443,8 @@
           (rec && rec.runs ? ' · ' + tutorFirstText(rec) + '／最佳 ' + rate + '% · 測過 ' + rec.runs + ' 次（最近 ' + rec.last + '/' + rec.total + '，' + rec.ts + '）' : '') +
           (rec && rec.cur ? ' · 測驗做到一半（' + Object.keys(rec.cur.a || {}).length + '/' + (t.qs || []).length + ' 題）' : '') +
           '</span>';
-        // 沒做完的課可以標「這堂不用補」（2026-12-16 Tony 選 A）：提醒卡和週報就不再列，隨時能恢復
-        if (t.date <= today() && !(rec && rec.runs && rec.total)) tutorSkipBtn(row3, t, st, ownerEmail);
+        // 沒做完的課可以標「這堂不用補」（2026-12-16 Tony 選 A）：提醒卡和週報就不再列，隨時能恢復。沒用過補習複習的帳號本來就不會提醒，不畫鈕
+        if (tutorUsed(st.tutorLog) && t.date <= today() && !(rec && rec.runs && rec.total)) tutorSkipBtn(row3, t, st, ownerEmail);
         body.appendChild(row3);
       });
       // 錯題有沒有在減少（2026-12-11 Tony 選 A）：補習錯題答對後要連對 2 次才算記住，不用等週報就看得到
@@ -5982,7 +5987,7 @@
   // 日期最近、已經上過（不晚於今天）、還沒交過卷的那一堂＋總共幾堂未完；狀態寫法跟週報「還沒做完的課」一樣。
   // 完全沒有補習紀錄的帳號（沒在用這功能）不出卡；測驗要真的答過一題才算「做到一半」（點開就會建 cur.o）
   function tutorLatestTodo() {
-    if (!Object.keys(tutorLog()).length) return null;
+    if (!tutorUsed(tutorLog())) return null;
     var td = today();
     var list = TUTOR.filter(function (t) {
       var r = tutorStat(t.id);

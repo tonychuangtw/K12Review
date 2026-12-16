@@ -93,7 +93,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   const t5 = R.tutorTodoLines({ c1: { read: 1, cur: { o: ['x', 'y'], a: {} } }, c2: { read: 1, cur: { o: ['x', 'y'], a: { x: 1 } } } }, tc, '2026-12-02', new Set()).join('\n');
   ok(/課1：讀完未測/.test(t5) && /課2：測驗沒交卷/.test(t5), '點開測驗沒答題仍算讀完未測（' + t5 + '）');
   const tdt = [{ id: 'd1', date: '2026-12-04', title: '吳敏男國文20261204', segs: [], qs: [] }, { id: 'd2', date: '2026-12-04', title: '學校英文', segs: [], qs: [] }];
-  const t6 = R.tutorTodoLines({ zz: {} }, tdt, '2026-12-05', new Set()).join('\n');
+  const t6 = R.tutorTodoLines({ zz: { act: 1 } }, tdt, '2026-12-05', new Set()).join('\n');
   ok(/· 吳敏男國文20261204：/.test(t6) && /· 12\/04 學校英文：/.test(t6) && t6.indexOf('吳敏男') < t6.indexOf('學校英文'), '標題有日期不重複印、同日照原順序（' + t6 + '）');
   // 夜檢 12/13：0 題的科目也要列；家長標「這堂不用補」的不列
   ok(JSON.stringify(R.wrongTotals({ wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-13' }] }, tu, '2026-12-13').bySubj) === '{"chinese":1,"english":0}', 'bySubj 列出 0 題的科目');
@@ -111,6 +111,16 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
   ok(idleOf(kid('2026-12-06'), st1, '2026-12-11').length === 0 && idleOf(kid('2026-12-07'), st1, '2026-12-12').length === 0, '同一次中斷只發一則，晚同步上來的舊紀錄也不重發');
   ok(idleOf(kid('2026-12-10'), st1, '2026-12-14').length === 1, '回來練過又停 3 天，才再提醒');
   ok(idleOf(kid('2026-10-01'), {}, '2026-12-10').length === 0, '停超過 30 天不提醒');
+  // 夜檢 12/16：補傳後再斷練要再發；英檢只停在頁面不算練、寫作只有時間算；一個帳號找不到不擋其他人
+  ok(idleOf(kid('2026-12-07'), st1, '2026-12-13').length === 1, '補傳改了最後練習日，離上次提醒滿 3 天還是沒練，再提醒一次');
+  ok(idleOf(kid('2026-12-06'), st1, '2026-12-20').length === 0, '最後練習日沒變就不重發');
+  const engDay = (act, r) => { const u = kid('2026-12-06'); u[0].eng = { cpe: { '2026-12-09': { [act]: r } } }; return idleOf(u, {}, '2026-12-10').length; };
+  ok(engDay('uoe', { ms: 127041, n: 0 }) === 1 && engDay('writing', { ms: 127041, n: 0 }) === 0 && engDay('writing', { ms: 900, n: 0 }) === 1, '英檢停在頁面沒作答不算有練，寫作看計時');
+  const errs = [], two = idleList(kid('2026-12-06'), [{ email: 'x', name: '小華' }, { email: 'k', name: '小明' }], {}, '2026-12-10', errs);
+  ok(two.length === 1 && errs.length === 1 && /小華/.test(errs[0]), '一個帳號找不到，其他人照樣提醒');
+  // 只有家長標「不用補」的帳號＝沒用過：不列還沒做完、不列今天先複習
+  ok(!R.tutorTodoLines({ c1: { skip: 1, skipAt: 5 } }, tc, '2026-12-05', new Set()).length && !/今天先複習|還沒做完/.test(R.reportForUser({ tutorLog: { s1: { skip: 1 } }, wrong: [{ t: 'tutorCustom', id: 'q1', due: '2026-12-01', n: 1 }] }, '', 1, opt).text), '只有不用補標記的帳號不列補習');
+  ok(R.tutorUsed({ a: { seg: 1, skip: 1 } }) && !R.tutorUsed({ a: { skip: 0, runs: 0 } }), 'tutorUsed：讀過一段就算用過');
   // #W7HN 今天先複習用量：上週日到本週六；到期 A→B 有值、缺科當 0、歸零、沒基準
   const dlog = { '2026-12-05': { chinese: { n: 99, ok: 99 } }, '2026-12-06': { chinese: { n: 10, ok: 8 } }, '2026-12-09': { chinese: { n: 6, ok: 3 }, english: { n: 4, ok: 4 } }, '2026-12-13': { chinese: { n: 7, ok: 7 } } };
   const du = R.tutorDueLines(dlog, win, { chinese: 30 }, { chinese: 22, english: 0 }).join('\n');
@@ -196,7 +206,7 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
     const usersC = (n, e, synced) => [{ id: 'u', label: 'A', state: stC(n), eng: { fce: { '2026-12-15': { uoe: { ms: 0, n: e, ok: 3 } } } }, synced, engSynced: synced }, { id: 'v', label: 'B', state: null, eng: {} }];
     const prevDue = { u: { due: 3, total: 3, subj: { chinese: 3 } } }, curDue = { u: { due: 1, total: 1, subj: { chinese: 1 } } };
     const text = R.buildReport(usersC(9, 6, 0), { now: w.to, win: w, tutor: tutorC, prevDue });
-    const put = (due) => { fs.writeFileSync(path.join(dir, 'due.json'), JSON.stringify(due)); fs.writeFileSync(path.join(dir, `sent-${E}.json`), JSON.stringify({ sent: 1, texts: [text] })); };
+    const put = (due) => { fs.writeFileSync(path.join(dir, 'due.json'), JSON.stringify(due)); fs.writeFileSync(path.join(dir, `sent-${E}.json`), JSON.stringify({ sent: 1, madeAt: 1000, texts: [text] })); };
     put({ [P]: prevDue, [E]: curDue });
     const c = (u) => R.checkLines(E, dir, u, tutorC, 1000);
     const good = c(usersC(9, 6, 0));
@@ -207,7 +217,12 @@ const tutor = [{ id: 's1', title: '國文第一堂', segs: [1, 2, 3], qs: [{ id:
     put({ [P]: { u: { subj: { chinese: 4 } } }, [E]: curDue });
     ok(/到期數/.test(c(usersC(9, 6, 2000)).bad.join()), '--check：到期 A→B 跟 due.json 不同 → 一律算錯');
     put({ [E]: curDue });
-    ok(!c(usersC(1, 1, 0)).bad.length && /只印不比/.test(c(usersC(1, 1, 0)).notes.join()), '--check：沒有上一期基準就只印');
+    const np = c(usersC(1, 1, 0));
+    ok(np.bad.length === 1 && /英檢/.test(np.bad[0]) && /只印不比/.test(np.notes.join()), '--check：沒有上一期基準，複習行只印、英檢照比');
+    put({ [P]: prevDue, [E]: curDue });
+    const en0 = (synced) => { const u = usersC(9, 6, synced); u[0].state.tutorDueLog['2026-12-17'] = { english: { n: 2, ok: 1 } }; return c(u); };
+    ok(!en0(2000).bad.length && en0(2000).notes.length === 1 && en0(0).bad.length === 1, '--check：補同步多出的 0 → 0 科只提醒');
+    ok(JSON.parse(fs.readFileSync(path.join(dir, 'sent-2026-12-27.json'))).retries === 0, '沒重試也記 0，跟舊期的無紀錄分得開');
   }
   fs.rmSync(dir, { recursive: true });
 

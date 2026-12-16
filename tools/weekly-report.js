@@ -272,10 +272,14 @@ function tutorProgress(v, s) {
   return { read, seg, segN, text: read ? '複習完成' : `已讀 ${seg}${segN ? '/' + segN : ''} 段` };
 }
 
+// 這帳號有沒有真的用過補習複習（跟 app.js tutorUsed 同一判法）：只有家長標「不用補」的空紀錄不算（12/16 夜檢）
+function tutorUsed(tl) {
+  return Object.values(tl || {}).some((r) => !!(r && (r.runs || r.seg || r.read || r.cur || r.act)));
+}
 // 還沒做完的補習課（2026-12-09 Tony 選 A）：只看有補習紀錄的帳號；本週已列進度的不重複列。
 // 最近的先列，最多 3 堂，其餘只講幾堂。
 function tutorTodoLines(tl, tutor, end, listed) {
-  if (!Object.keys(tl || {}).length) return [];
+  if (!tutorUsed(tl)) return [];
   const todo = tutor.filter((s) => s.date && s.date <= end && !listed.has(s.id)).map((s) => {
     const v = tl[s.id];
     if (v && v.runs && v.total) return null;
@@ -416,7 +420,7 @@ function reportForUser(state, label, total, opt) {
   const tw = tutorWrongLines(book, tutor);
   const listed = new Set(Object.keys(tl).filter((id) => { const at = tutorAt(tl[id]); return at >= win.from && at < win.to; }));
   const todo = tutorTodoLines(tl, tutor, win.end, listed);
-  const dueUse = Object.keys(tl).length ? tutorDueLines(state.tutorDueLog, win, (opt.prevDue || {}).subj, wrongTotals(state, tutor, win.end).bySubj) : [];
+  const dueUse = tutorUsed(tl) ? tutorDueLines(state.tutorDueLog, win, (opt.prevDue || {}).subj, wrongTotals(state, tutor, win.end).bySubj) : [];
   if (tutorLines.length || dueUse.length || tw.length || todo.length) lines.push('', '補習及學校複習：', ...tutorLines, ...dueUse, ...todo, ...tw);
   if (topWrong.length) {
     lines.push('', `本週答錯的題目（${Object.keys(byQ).length} 題，列 ${topWrong.length} 題）：`);
@@ -566,7 +570,7 @@ function writeJson(file, obj) {      // 先寫暫存檔再換名，寫到一半�
 async function deliver(end, make, send, dir, resend) {
   const file = path.join(dir, `sent-${end}.json`);
   let job = resend ? null : readJson(file, null);
-  if (!job) { job = Object.assign({ sent: 0 }, make()); writeJson(file, job); }
+  if (!job) { const madeAt = Date.now(); job = Object.assign({ sent: 0, retries: 0, madeAt }, make()); writeJson(file, job); }
   const from = job.sent;
   while (job.sent < job.texts.length) {
     const tries = await send(job.texts[job.sent]);
@@ -597,7 +601,7 @@ function checkSent(end, dir) {
   return bad;
 }
 // --check 加看內容（12/15 夜檢）：把送出的「今天先複習」行與英檢行印出來，對 due.json（到期 A→B）和資料庫（題數、天數、英檢）。
-// 送出之後那個帳號又同步過，資料庫的數字本來就可能變 → 只提醒（notes），不算不過。上一期沒有基準就只印不比。
+// 送出之後那個帳號又同步過，資料庫的數字本來就可能變 → 只提醒（notes），不算不過。上一期沒有基準：複習行只印不比，英檢照比。
 function checkLines(end, dir, users, tutor, sentAt) {
   const out = { lines: [], bad: [], notes: [] };
   const job = readJson(path.join(dir, `sent-${end}.json`), null);
@@ -606,33 +610,36 @@ function checkLines(end, dir, users, tutor, sentAt) {
   const cur = hist[end] || {}, prev = hist[win.prevSun];
   const blocks = job.texts.map((t) => t.replace(/^（\d+\/\d+）\n/, '')).join('\n').split('──────────');
   const isDueLine = (l) => l.includes('今天先複習（'), isEng = (l) => l.startsWith('🔤 劍橋英檢（');
-  if (!prev) out.notes.push(`due.json 沒有上一期 ${win.prevSun}，只印不比`);
+  if (!prev) out.notes.push(`due.json 沒有上一期 ${win.prevSun}，複習行只印不比`);
   users.forEach((u) => {
     const block = users.length > 1 ? blocks.find((b) => b.split('\n').includes('👤 ' + u.label)) : blocks[0];
     const rows = (block || '').split('\n'), due = rows.filter(isDueLine), eng = rows.filter(isEng);
     due.concat(eng).forEach((l) => out.lines.push(`${u.label}：${l.trim()}`));
-    if (!prev) return;
     const st = u.state || {};
     // 30 天沒練的帳號只有英檢行，不列複習行
-    const wantDue = rows.some((l) => l.startsWith('⭐ K12')) && Object.keys(st.tutorLog || {}).length
-      ? tutorDueLines(st.tutorDueLog, win, (prev[u.id] || {}).subj, (cur[u.id] || {}).subj) : [];
+    const wantDue = rows.some((l) => l.startsWith('⭐ K12')) && tutorUsed(st.tutorLog)
+      ? tutorDueLines(st.tutorDueLog, win, ((prev || {})[u.id] || {}).subj, (cur[u.id] || {}).subj) : [];
     const wantEng = [engLine(u.eng, win)].filter(Boolean);
+    const later = (u.synced || 0) > sentAt;
     // A→B 兩個數字都在 due.json，跟同步無關，對不上一定是錯
     const ab = (ls) => ls.map((l) => l.replace(/^.*今天先複習（(.+?)）.*；/, '$1 ')).join('｜');
-    if (ab(due) !== ab(wantDue)) out.bad.push(`${u.label} 到期數：送出「${ab(due) || '沒有這行'}」，due.json 是「${ab(wantDue) || '不該有'}」`);
-    const diff = (name, got, want, synced) => {
+    // 送出後才補同步上來的作答，會讓原本沒列的科多出「0 → 0」一行，不是送錯
+    const same = ab(due) === ab(later ? wantDue.filter((l) => !/到期 0 → 0 題/.test(l) || ab(due).includes(ab([l]))) : wantDue);
+    if (prev && !same) out.bad.push(`${u.label} 到期數：送出「${ab(due) || '沒有這行'}」，due.json 是「${ab(wantDue) || '不該有'}」`);
+    const diff = (name, got, want, synced, old) => {
       if (got.join('\n') === want.join('\n')) return;
       const msg = `${u.label} ${name}：送出「${got.map((l) => l.trim()).join('｜') || '沒有這行'}」，資料庫現在算是「${want.map((l) => l.trim()).join('｜') || '沒有'}」`;
-      if (synced > sentAt) out.notes.push(msg + '（送出後又同步過，數字可能因此不同）'); else out.bad.push(msg);
+      if (old) out.notes.push(msg + old); else if (synced > sentAt) out.notes.push(msg + '（送出後又同步過，數字可能因此不同）'); else out.bad.push(msg);
     };
-    if (ab(due) === ab(wantDue)) diff('今天先複習', due, wantDue, u.synced || 0);
-    diff('英檢', eng, wantEng, u.engSynced || 0);
+    if (prev && same) diff('今天先複習', due, wantDue, u.synced || 0);
+    // 沒有 madeAt 的是 12/16 以前的舊版寫法，那時的英檢行沒有最弱題型等欄位，拿現在的寫法比一定不同
+    diff('英檢', eng, wantEng, u.engSynced || 0, job.madeAt ? '' : '（舊版週報的寫法，不比）');
   });
   return out;
 }
 function alertChinese(msg) {
   const tg = path.join(os.homedir(), 'TelegramClaude', 'claude-shared', 'machines', 'claudebot500', 'tg-sessions', 'tg-send.sh');
-  try { require('child_process').execFileSync(tg, ['chinese'], { input: msg, timeout: 60000 }); } catch (e) { console.error('告警送不出去：' + e.message); }
+  try { require('child_process').execFileSync(tg, ['chinese'], { input: msg, timeout: 60000 }); return true; } catch (e) { console.error('告警送不出去：' + e.message); return false; }
 }
 
 async function main(argv) {
@@ -658,8 +665,8 @@ async function main(argv) {
     console.log(bad.length ? `✗ ${win.end} 期自檢不過：\n- ` + bad.join('\n- ') : `✓ ${win.end} 期自檢通過`);
     const sentFile = path.join(STATE_DIR, `sent-${win.end}.json`), job = readJson(sentFile, null);
     if (job) {
-      console.log(`連線重試：${job.retries || 0} 次`);
-      const c = checkLines(win.end, STATE_DIR, loadUsers(), loadTutor(), fs.statSync(sentFile).mtimeMs);
+      console.log(`連線重試：${job.retries == null ? '無紀錄' : job.retries + ' 次'}`);
+      const c = checkLines(win.end, STATE_DIR, loadUsers(), loadTutor(), job.madeAt || fs.statSync(sentFile).mtimeMs);
       console.log('送出的複習行與英檢行：\n' + (c.lines.map((l) => '- ' + l).join('\n') || '- （沒有）'));
       c.notes.forEach((x) => console.log('ℹ️ ' + x));
       console.log(c.bad.length ? '✗ 內容對不上：\n- ' + c.bad.join('\n- ') : c.notes.length ? '' : '✓ 內容跟 due.json、資料庫一致');
@@ -682,6 +689,13 @@ async function main(argv) {
   catch (e) { e.message = `週報 ${win.end} 期發送失敗（已送的不會重送，重跑只補沒送的）：` + e.message; throw e; }   // 告警看 journal 就知道是哪一期
   console.log(n ? `weekly report sent（${n} 則）` : `${win.end} 這一期已經發過，沒有重發`);
   const bad = checkSent(win.end, STATE_DIR);
+  // 內容也自動核對（12/16 夜檢）。核對本身出錯只告警，不讓 systemd 以為週報沒發成又重跑
+  try {
+    const job = readJson(path.join(STATE_DIR, `sent-${win.end}.json`), null);
+    const c = checkLines(win.end, STATE_DIR, loadUsers(), loadTutor(), (job && job.madeAt) || now);
+    c.notes.forEach((x) => console.log('ℹ️ ' + x));
+    bad.push(...c.bad);
+  } catch (e) { bad.push('內容核對沒跑成：' + e.message); }
   if (bad.length) { console.error('自檢不過：' + bad.join('；')); alertChinese(`⚠️ 家長週報 ${win.end} 期發送後自檢不過：\n- ${bad.join('\n- ')}\n（檔在 ~/.local/state/chinese-weekly-report/，重查：node tools/weekly-report.js --check --end ${win.end}）`); }
 }
 
@@ -703,4 +717,4 @@ function splitForTelegram(text, limit) {
 if (require.main === module) {
   main(process.argv.slice(2)).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { main, loadUsers, alertChinese, syncedAt, lastEng, dateOf, STATE_DIR, readJson, writeJson, tgToken, checkSent, checkLines, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };
+module.exports = { main, tutorUsed, ENG_LEVELS, loadUsers, alertChinese, syncedAt, lastEng, dateOf, STATE_DIR, readJson, writeJson, tgToken, checkSent, checkLines, splitForTelegram, mergeDaily, weekWindow, lastActive, reportForUser, buildReport, engLine, tutorWrongLines, tutorTodoLines, tutorDueLines, tutorProgress, wrongTotals, deliver, sendChunk, CAT_NAME, ACT_NAME, SUBJ };

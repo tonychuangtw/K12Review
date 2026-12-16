@@ -432,5 +432,43 @@ console.log('\n同步不會把進度弄不見（2026-09-14 codex 體檢後補）
   ok(B.get().wrong.length === 0 && !B.get().gen, '清除所有紀錄後，別台的舊資料不會併回來');
 }
 
+{
+  // 家長按「這堂不用補」→ 孩子同步 → 恢復，兩個測試帳號走真的後端＋暫存資料庫（夜檢 12/16；CI 沒有後端就跳過）
+  const BE = process.env.BACKEND_DIR || path.join(require('os').homedir(), 'TelegramClaude/claude-shared/projects/LanExamMock/backend');
+  if (!fs.existsSync(path.join(BE, 'server.js')) || !fs.existsSync(path.join(BE, 'node_modules'))) console.log('  （沒有後端程式，跳過兩帳號實走）');
+  else {
+    const { spawn, spawnSync, execFileSync } = require('child_process');
+    const R = require('../tools/weekly-report.js'), key = 'chinese-review-v1';
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'skip-e2e-'));
+    const db = path.join(dir, 't.db');
+    const call = (port, m, p, body) => {
+      const a = ['-s', '-m', '20', '--retry', '10', '--retry-connrefused', '--retry-delay', '1', '-w', '\n%{http_code}', '-X', m, '-H', 'Authorization: Bearer devtok', '-H', 'Content-Type: application/json'];
+      if (body) a.push('--data-binary', '@-');
+      const o = spawnSync('curl', a.concat(`http://127.0.0.1:${port}${p}`), { input: body || '', encoding: 'utf8' }).stdout, i = o.lastIndexOf('\n');
+      let j = {}; try { j = JSON.parse(o.slice(0, i)); } catch (e) { /* 空回應 */ }
+      return { status: +o.slice(i + 1), body: j };
+    };
+    const PK = 20000 + process.pid % 10000 * 2, PP = PK + 1, srv = [];
+    const boot = (u, port) => { srv.push(spawn(process.execPath, [path.join(BE, 'server.js')], { cwd: dir, stdio: 'ignore',
+      env: Object.assign({}, process.env, { LANEXAM_DB: db, PORT: String(port), DEV_MODE: 'true', DEV_TOKEN: 'devtok', DEV_USER_SUB: u, DEV_USER_EMAIL: u + '@example.com' }) })); return call(port, 'GET', '/api/health').status; };
+    try {
+      // 一支起來才開另一支：同時初始化同一個新資料庫會有一支起不來
+      ok(boot('kid', PK) === 200 && boot('parent', PP) === 200, '兩帳號實走：測試後端起得來');
+      execFileSync(process.execPath, ['-e', "require(process.argv[1]).putGrant('kid','kid@example.com','parent@example.com','chinese','viewer')", path.join(BE, 'db.js')], { env: Object.assign({}, process.env, { LANEXAM_DB: db }) });
+      const kid = signedInEnv({ unpushed: true, route: (m, u, b) => call(PK, m, u.replace(/^https:\/\/[^/]+/, ''), b) });
+      kid.localStorage.setItem(key, JSON.stringify({ tutorLog: { a: { runs: 0, seg: 1, act: 5 } } })); kid.localStorage.setItem('chinese-review.sync_ts', '0');
+      const sync = () => { kid.CS._test.pull((err, newer) => { if (newer) kid.CS._test.safeReload(); }); kid.CS._test.push(() => {}); kid.CS._test.push(() => {}); return JSON.parse(kid.localStorage.getItem(key)).tutorLog; };
+      const cls = ['a', 'b'].map((id) => ({ id, date: '2026-12-01', title: '課' + id, segs: [1, 2], qs: [] }));
+      const todo = (L) => R.tutorTodoLines(L, cls, '2026-12-13', new Set()).join(' ');
+      const press = (skip) => call(PP, 'POST', '/api/tutor-skip?owner=kid@example.com', JSON.stringify({ id: 'b', skip })).status;
+      ok(/課a[\s\S]*課b/.test(todo(sync())), '兩帳號實走：按之前兩堂都列在還沒做完');
+      const p1 = press(true), L1 = sync();
+      ok(p1 === 200 && L1.b && L1.b.skip === 1 && L1.a.seg === 1 && !/課b/.test(todo(L1)), '兩帳號實走：家長按下、孩子同步後那堂不再列，原本進度還在（' + p1 + JSON.stringify(L1) + '）');
+      const p2 = press(false), L2 = sync();
+      ok(p2 === 200 && L2.b && !L2.b.skip && /課b/.test(todo(L2)), '兩帳號實走：家長按恢復、孩子同步後又列回來（' + p2 + JSON.stringify(L2) + '）');
+    } finally { srv.forEach((x) => x.kill()); fs.rmSync(dir, { recursive: true, force: true }); }
+  }
+}
+
 console.log(fail ? `\n✗ ${fail} 項失敗` : '\n全部通過');
 process.exit(fail ? 1 : 0);
