@@ -1,10 +1,12 @@
 STATUS: paused
-OBJECTIVE: 收尾每晚檢視；K12Review v155 已上線；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
-NEXT_ACTION: 12/20（週日）20:45 chinese-weekly-verify-1220.timer 會叫本線跑 `node tools/weekly-report.js --check --end 2026-12-20`，驗收第一期有基準的「到期 A → B」與英檢行，做完停用刪除那支 timer／service。擴題：Tony 12/14 選 B 續停（TG 3810），等他說要開才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
-VALIDATION: LanExamMock v157（4140deee）：test.js 449,935 passed 0 failed、sync-session、browser-smoke 108 項全過，線上 versions.js v157。K12Review v155（3a76e841）：test.js、zy-check、sync-session、weekly-report 全過，browser-smoke 0 敗，線上 versions.js v155；後端 backend/test/tutor-skip-test.js 13 項全過。週報 `--check --end 2026-12-13` 過、真資料模擬 12/20 期過。版號有沒有寫進案子頁與本檔表頭由 tools/check-version-docs.sh 在 commit 時檢查。
+OBJECTIVE: 收尾每晚檢視；K12Review v156 已上線；劍橋擴題暫停中（只新增 FCE、CAE、CPE；Tony 12/04 授權例行擴題驗收後自行發布）。
+NEXT_ACTION: 12/20（週日）20:45 chinese-weekly-verify-1220.timer 會叫本線跑 `node tools/weekly-report.js --check --end 2026-12-20`，驗收第一期有基準的「到期 A → B」與英檢行，做完停用刪除那支 timer／service。補習複習驗收：aaron 練滿 3 天後看每日題數、答對率、到期題數（tutorDueLog 與 due.json），之前不調題量與間隔。擴題：Tony 12/14 選 B 續停（TG 3810），等他說要開才跑 `tools/cambridge-round.sh 88 A`，流程照 LanExamMock/docs/expansion-brief.md，⛔ 不自己開新一輪。
+VALIDATION: LanExamMock v157（4140deee）：test.js 449,935 passed 0 failed、sync-session、browser-smoke 108 項全過，線上 versions.js v157。K12Review v156（e86aa224）：test.js、zy-check、sync-session、weekly-report 全過，browser-smoke 0 敗，線上 versions.js v156；後端 backend/test/tutor-skip-test.js 13 項全過。週報 `--check --end 2026-12-13` 過、真資料模擬 12/20 期過。版號有沒有寫進案子頁與本檔表頭由 tools/check-version-docs.sh 在 commit 時檢查。
 BLOCKERS: 擴題續停（Tony 12/14 第 88 輪選 B，TG 3810；等他說開）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
-PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v155）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；斷練提醒 tools/idle-alert.js，chinese-idle-alert.timer（user 層，每天台北 08:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-16 13:32 台北（v155 上線）
+PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v156）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；斷練提醒 tools/idle-alert.js，chinese-idle-alert.timer（user 層，每天台北 08:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review 、/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
+UPDATED: 2026-12-17 07:05 台北（v156 上線，夜檢 12/16）
+
+12/17 夜檢 12/16 處理：K12Review v156（不用補判斷、只讀段落算有練、斷練提醒漏發與重發、週報送完自動核對內容、兩測試帳號實走測試）。
 
 12/16 Tony 回「1A 2A 3A 4A」（TG 3816）：aaron 是沒練，結案；v155 上線「這堂不用補」鈕、久沒練先 5 題；斷練提醒已啟用（aaron 這次記基準不發）。
 
