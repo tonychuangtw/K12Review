@@ -47,7 +47,7 @@ for line in raw.splitlines():
     if not m_pct:
         continue
     pct = int(m_pct.group(1))
-    m_ts = re.search(r'(\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC)', s)
+    m_ts = re.search(r'(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z|\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+UTC)', s)
     ts = m_ts.group(1) if m_ts else ""
     if re.search(r'weekly', s, re.I):
         w_rem = pct
