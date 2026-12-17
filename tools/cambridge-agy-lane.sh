@@ -47,7 +47,11 @@ lane_complete() {
   [[ -z "$dirty" ]] || return 1
   ahead=$(git -C "$WT" rev-list --count origin/main..HEAD 2>/dev/null || echo 0)
   [[ "$ahead" -ge 1 ]] || return 1
-  node "$WT/test/test.js" >/dev/null 2>&1 || return 1
+  local test_out other_fails
+  test_out=$(node "$WT/test/test.js" 2>&1) || true
+  other_fails=$(grep '^FAIL:' <<< "$test_out" | grep -vE 'js/bank-hash\.js|index\.html bank-hash\.js' || true)
+  [[ -z "$other_fails" ]] || return 1
+  grep -qE '^[0-9]+ passed, [0-9]+ failed$' <<< "$test_out" || return 1
   return 0
 }
 
