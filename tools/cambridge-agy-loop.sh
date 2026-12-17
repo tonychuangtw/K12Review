@@ -21,7 +21,16 @@ if ! flock -n 9; then
   exit 0
 fi
 
-trap 'kill 0 2>/dev/null || true' EXIT TERM INT
+cleanup() {
+  trap - EXIT TERM INT
+  local p
+  for p in $(jobs -pr); do
+    kill "$p" 2>/dev/null || true
+  done
+}
+trap cleanup EXIT
+trap 'cleanup; exit 143' TERM
+trap 'cleanup; exit 130' INT
 
 send_tg() {
   bash "$TG_SEND" chinese >/dev/null 2>&1 || true
