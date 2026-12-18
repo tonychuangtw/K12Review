@@ -150,7 +150,9 @@ verify_done() {
   head_sha=$(git -C "$LAN" rev-parse HEAD 2>/dev/null)
   orig_sha=$(git -C "$LAN" rev-parse origin/main 2>/dev/null)
   [[ -n "$head_sha" && "$head_sha" == "$orig_sha" ]] || return 1
-  node "$LAN/test/test.js" >/dev/null 2>&1 || return 1
+  local test_out
+  test_out=$(node "$LAN/test/test.js" 2>&1) || return 1
+  grep -qE '^[0-9]+ passed, 0 failed$' <<< "$test_out" || return 1
   return 0
 }
 

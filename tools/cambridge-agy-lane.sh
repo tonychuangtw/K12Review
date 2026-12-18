@@ -49,7 +49,7 @@ lane_complete() {
   [[ "$ahead" -ge 1 ]] || return 1
   local test_out other_fails
   test_out=$(node "$WT/test/test.js" 2>&1) || true
-  other_fails=$(grep '^FAIL:' <<< "$test_out" | grep -vE 'js/bank-hash\.js|index\.html bank-hash\.js' || true)
+  other_fails=$(grep '^FAIL:' <<< "$test_out" | grep -vFx 'FAIL: js/bank-hash.js is up to date (run: node tools/stamp-banks.js)' || true)
   [[ -z "$other_fails" ]] || return 1
   grep -qE '^[0-9]+ passed, [0-9]+ failed$' <<< "$test_out" || return 1
   return 0
@@ -112,7 +112,7 @@ while :; do
 上次工作未完全結束，請繼續完成第 $N 輪（$G 組）${L^^} 線（工作目錄 $WT，分支 chinese/r$N-$L）。
 請先檢查 LANE-PROGRESS.md、git status、git log -n 5 origin/main..HEAD。
 目前檢查結果：${MISS:-請確認 test/test.js 與 git push 狀態}。
-不要重做已經 commit 且通過檢查的題庫檔；請補齊尚未完成或尚未通過檢查的檔案、登記 js/loader.js、跑完所有必要檢查（topic-check.js、similar-check.js、showgap/showuoe/showkey、史實查證、node test/test.js 0 failed、git diff --check），以 [chinese/gemini] 開頭 commit 並 git push -u origin chinese/r$N-$L，最後更新 LANE-PROGRESS.md。
+不要重做已經 commit 且通過檢查的題庫檔；請補齊尚未完成或尚未通過檢查的檔案、登記 js/loader.js、跑完所有必要檢查（topic-check.js、similar-check.js、showgap/showuoe/showkey、史實查證、node test/test.js（除 "FAIL: js/bank-hash.js is up to date (run: node tools/stamp-banks.js)" 一條外不得有任何 FAIL）、git diff --check），以 [chinese/gemini] 開頭 commit 並 git push -u origin chinese/r$N-$L，最後更新 LANE-PROGRESS.md。
 原始任務要求如下：
 $(cat "$P.txt")
 EOF

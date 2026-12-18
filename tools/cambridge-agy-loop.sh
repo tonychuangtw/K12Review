@@ -99,7 +99,12 @@ for i, ln in enumerate(lines):
         if ln.startswith('STATUS:') and 'STATUS' not in done_keys:
             out.append('STATUS: paused'); done_keys.add('STATUS'); continue
         if ln.startswith('OBJECTIVE:') and 'OBJECTIVE' not in done_keys:
-            out.append(f'OBJECTIVE: {note}；K12Review v156 已上線'); done_keys.add('OBJECTIVE'); continue
+            if '；' in ln:
+                tail = ln.split('；', 1)[1]
+                out.append(f'OBJECTIVE: {note}；{tail}')
+            else:
+                out.append(f'OBJECTIVE: {note}')
+            done_keys.add('OBJECTIVE'); continue
         if ln.startswith('UPDATED:') and 'UPDATED' not in done_keys:
             out.append(f'UPDATED: {now_tpe} 台北（{note}）'); done_keys.add('UPDATED'); continue
     out.append(ln)
@@ -157,7 +162,7 @@ fi
 
 while :; do
   if [[ -e "$STOP_FILE" ]]; then
-    pause_progress_md "agy Claude 擴題收到停止指令（第 $ROUND 輪，已完成 $ROUNDS_DONE 輪）"
+    pause_progress_md "agy Claude 擴題收到停止指令（第 $ROUND 輪停下，已完成 $ROUNDS_DONE 整輪）"
     send_tg <<MSG
 已依指示停止英檢擴題（停在第 ${ROUND} 輪 ${GROUP} 組前，本次共完成 ${ROUNDS_DONE} 輪）。
 MSG
@@ -166,7 +171,7 @@ MSG
 
   parse_agy_quota
   if [[ "${WEEKLY_REM:- -1}" == "0" ]]; then
-    pause_progress_md "agy Claude 週額度已用完（本次共完成 $ROUNDS_DONE 輪）"
+    pause_progress_md "agy Claude 週額度已用完（第 $ROUND 輪停下，已完成 $ROUNDS_DONE 整輪）"
     send_tg <<MSG
 agy 的 Claude/GPT 週額度已用完（剩 0%），劍橋英檢擴題自動結束，本次共完成 ${ROUNDS_DONE} 輪，目前已停在第 ${ROUND} 輪之前。
 MSG
@@ -186,28 +191,36 @@ MSG
     case "$L" in fce) LV=B2;; cae) LV=C1;; cpe) LV=C2;; esac
     WT="/home/tonychuangtw/TelegramClaude/LanExamMock-wt-r$ROUND-$L"
     if [[ ! -d "$WT" ]]; then
-      if git -C "$LAN" show-ref --verify --quiet "refs/heads/chinese/r$ROUND-$L"; then
-        git -C "$LAN" worktree add -q "$WT" "chinese/r$ROUND-$L"
-      else
-        git -C "$LAN" worktree add -q -b "chinese/r$ROUND-$L" "$WT" origin/main
-      fi
+      git -C "$LAN" worktree add -q -B "chinese/r$ROUND-$L" "$WT" origin/main
     fi
 
+    EXPECTED_CSV=""
     if [[ -s "$OUT/r$ROUND-$L.files" ]]; then
-      EXPECTED_CSV=$(cat "$OUT/r$ROUND-$L.files")
-      # 讀回檔名組 TASK
-      IFS=',' read -ra EF <<< "$EXPECTED_CSV"
-      if [[ "$GROUP" == "A" ]]; then
-        TASK="1. 段落填句 ${EF[0]}：8 組（格數照該級既有檔），每組用 tools/showgap.js 還原全文讀一遍。
+      raw_csv=$(cat "$OUT/r$ROUND-$L.files")
+      IFS=',' read -ra EF_RAW <<< "$raw_csv"
+      KEPT=()
+      for f in "${EF_RAW[@]}"; do
+        [[ -n "$f" ]] || continue
+        if ! git -C "$LAN" cat-file -e "origin/main:$f" 2>/dev/null; then
+          KEPT+=("$f")
+        fi
+      done
+      if (( ${#KEPT[@]} == ${#EF_RAW[@]} && ${#KEPT[@]} > 0 )); then
+        EXPECTED_CSV="$raw_csv"
+        EF=("${KEPT[@]}")
+        if [[ "$GROUP" == "A" ]]; then
+          TASK="1. 段落填句 ${EF[0]}：8 組（格數照該級既有檔），每組用 tools/showgap.js 還原全文讀一遍。
 2. 段落標題配對 ${EF[1]}：6 組。
 3. True/False/Not Given ${EF[2]}：6 組。
 4. Use of English Part 1 ${EF[3]} 與 Part 2 ${EF[4]}：各 40 題（Part 2 每格只能有一個正解字，把答案填回整句讀一遍）；兩檔 commit 前跑 node tools/showuoe.js <檔>，標「~」的逐筆讀，跟舊題同句型或同笑話就換；Part 2 至少一半的格子考功能詞，工具印 ✗ 就要改到過。"
-      else
-        TASK="1. 多篇配對 ${EF[0]}：4 組。
+        else
+          TASK="1. 多篇配對 ${EF[0]}：4 組。
 2. 聽力 ${EF[1]}：8 組（獨白、對話各 4 組，格式照該級最新聽力檔）。
 3. 閱讀選擇 ${EF[2]}：6 篇。"
+        fi
       fi
-    else
+    fi
+    if [[ -z "$EXPECTED_CSV" ]]; then
       if [[ "$GROUP" == "A" ]]; then
         f1="js/levels/$L/banks/reading-gap-w$(next_wave "$L" reading-gap).js"
         f2="js/levels/$L/banks/reading-head-w$(next_wave "$L" reading-head).js"
@@ -243,7 +256,7 @@ MSG
 - 解析必須從原文複製引句，說明為何對與為何最接近誘答錯；至少 20 字，全英文、禁中文。
 - 答案位置打散：草稿先把正解寫在選項第一個（索引 0），由腳本搬到目標位置並同時寫 answer，不要手打數字索引；聽力與閱讀選擇 commit 前跑 node tools/showkey.js <檔> 逐題確認 KEY 與解析一致。
 - 新檔登記到 js/loader.js 的 LEVEL_EXTRA_BANKS.$L 末尾。
-- 每檔跑 node test/test.js（0 failed）與 git diff --check，一個題型一個 commit（開頭 [chinese/gemini] ），commit 後 git push -u origin chinese/r$ROUND-$L，並更新 LANE-PROGRESS.md（不 commit）。
+- 每檔跑 node test/test.js（lane 階段不改 js/bank-hash.js，除 "FAIL: js/bank-hash.js is up to date (run: node tools/stamp-banks.js)" 一條外不得有任何 FAIL）與 git diff --check，一個題型一個 commit（開頭 [chinese/gemini] ），commit 後 git push -u origin chinese/r$ROUND-$L，並更新 LANE-PROGRESS.md（不 commit）。
 
 本線只做 $UL 這一級：
 $TASK
@@ -342,7 +355,7 @@ MSG
         ssh -o BatchMode=yes -o ConnectTimeout=10 tony@192.168.1.154 \
           "bash ~/TelegramClaude/claude-shared/machines/claudebot500/tg-sessions/tg-wake-line.sh chinese --say '第 ${ROUND} 輪部分完成但 agy Claude/GPT 週額度已用完，請檢視 LanExamMock-wt-r${ROUND}-* 並決定整合或收尾'" >/dev/null 2>&1 || true
       fi
-      pause_progress_md "agy Claude 週額度已用完（第 $ROUND 輪部分完成，已完成 $ROUNDS_DONE 輪）"
+      pause_progress_md "agy Claude 週額度已用完（第 $ROUND 輪部分完成，已完成 $ROUNDS_DONE 整輪）"
       send_tg <<MSG
 agy 的 Claude/GPT 週額度已用完（剩 0%），第 ${ROUND} 輪部分完成已停下並通知檢視 worktree，本次共完成並發布 ${ROUNDS_DONE} 輪。
 MSG
@@ -388,7 +401,7 @@ MSG
       if [[ "${WEEKLY_REM:- -1}" == "0" ]]; then
         ssh -o BatchMode=yes -o ConnectTimeout=10 tony@192.168.1.154 \
           "bash ~/TelegramClaude/claude-shared/machines/claudebot500/tg-sessions/tg-wake-line.sh chinese --say '第 ${ROUND} 輪三線已完成但整合時 agy Claude/GPT 週額度已用完，請接手合併 LanExamMock-wt-r${ROUND}-* 與發布'" >/dev/null 2>&1 || true
-        pause_progress_md "agy Claude 週額度已用完（第 $ROUND 輪待整合，已完成 $ROUNDS_DONE 輪）"
+        pause_progress_md "agy Claude 週額度已用完（第 $ROUND 輪三線已完成待整合，已完成 $ROUNDS_DONE 整輪）"
         send_tg <<MSG
 第 ${ROUND} 輪三線已完成，但整合發布時 agy Claude/GPT 週額度已用完（剩 0%），已轉請主線接手合併與發布；本次已完成 ${ROUNDS_DONE} 輪。
 MSG
