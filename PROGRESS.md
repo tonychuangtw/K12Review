@@ -1,10 +1,12 @@
 STATUS: paused
 OBJECTIVE: 劍橋英檢第 88 輪部分完成（9/15 檔，v158 上線 384 題，夜檢 12/18 完成並上線 LanExamMock v159）；K12Review v156 已上線。
-NEXT_ACTION: 12/20（週日）20:45 chinese-weekly-verify-1220.timer 會叫本線跑 `node tools/weekly-report.js --check --end 2026-12-20`，驗收第一期有基準的「到期 A → B」與英檢行，做完停用刪除那支 timer／service；補習複習驗收：aaron 練滿 3 天後看每日題數、答對率、到期題數（tutorDueLog 與 due.json），之前不調題量與間隔。劍橋擴題：第 88 輪部分完成（9/15 檔），agy Claude/GPT 週額度已歸零，台北 12/25 00:07 重置也不會自動開跑，待 Tony 指示再決定是否續做其餘 6 檔。
+NEXT_ACTION: 12/20（週日）20:45 chinese-weekly-verify-1220.timer 會叫本線跑 `node tools/weekly-report.js --check --end 2026-12-20`，驗收第一期有基準的「到期 A → B」與英檢行，做完停用刪除那支 timer／service；補習複習驗收：aaron 練滿 3 天後看每日題數、答對率、到期題數（tutorDueLog 與 due.json），之前不調題量與間隔。劍橋擴題：依 Tony 12/19 11:49 指示，擴題一律等明示才開始、不自動開跑（舊排程已停用、腳本需 --by-tony）；第 88 輪部分完成（9/15 檔），agy Claude/GPT 週額度已歸零，台北 12/25 00:07 重置也不會自動開跑。
 VALIDATION: LanExamMock v159（d5ec1674）：test.js 451,849 passed 0 failed、showkey --scan 28,407 題 0 錯、showuoe 39/40 過、browser-smoke 全過、git diff --check 無錯、線上 versions.js v159。K12Review v156（e86aa224）：test.js、zy-check、sync-session、weekly-report 全過，browser-smoke 0 敗，線上 versions.js v156；後端 backend/test/tutor-skip-test.js 13 項全過。週報 `--check --end 2026-12-13` 過、真資料模擬 12/20 期過。版號有沒有寫進案子頁與本檔表頭由 tools/check-version-docs.sh 在 commit 時檢查。
-BLOCKERS: 無（劍橋擴題第 88 輪部分完成 9/15 檔，agy Claude/GPT 週額度已歸零，12/25 重置不會自動開跑，待 Tony 指示）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
+BLOCKERS: 無（依 Tony 12/19 11:49 指示，擴題一律等明示才開始、不自動開跑；舊排程已停用、腳本需 --by-tony；第 88 輪部分完成 9/15 檔）；十校頁 Tony 12/12 選 #QQZD A，夜檢 12/12 改成 116 學測五標公布後單輪做：chinese-taiwan-uni-0226.timer（user 常駐，2027-02-26 台北 09:00）叫本線照案子頁企劃段派 scout 查齊再改版；Tony 12/12 回 #2WDI：快篩兩組都做，還沒要入學、先當參考。
 PATHS: K12Review workdir（分支 chinese/cambridge-handoff-20261130，已併 main v156）；週報 tools/weekly-report.js，排程 chinese-weekly-report.timer（系統層，週日台北 20:00）；斷練提醒 tools/idle-alert.js，chinese-idle-alert.timer（user 層，每天台北 08:00）；~/TelegramClaude/LanExamMock（main），劍橋題型用量唯讀腳本 LanExamMock/tools/usage.js；擴題腳本 tools/cambridge-agy-loop.sh、cambridge-agy-lane.sh、cambridge-agy-integrate.sh；擴題規則 LanExamMock/docs/expansion-brief.md、避坑 docs/authoring-pitfalls.md；案子頁 https://tony-plans.pages.dev/chinese/k12review 、/chinese/k12review-weekly-report 、/chinese/k12review-tutor 、/chinese/lanexammock 、/chinese/taiwan-mainland-universities ；每晚檢視 /chinese/nightly-review
-UPDATED: 2026-12-19 05:19 台北（夜檢 12/18 處理完，LanExamMock v159 上線）
+UPDATED: 2026-12-19 11:50 台北（落實 Tony 12/19 擴題須明示才開始規則）
+
+12/19 11:49 Tony 規則：擴題須明示才開始、不自動開跑；已停用 runner 兩支舊排程（chinese-cambridge-continue.timer、chinese-cambridge-progress.timer）、CLAUDE.md／記憶／案子頁更新、擴題腳本加 --by-tony 卡關。
 
 12/19 夜檢 12/18 處理完（LanExamMock v159 d5ec1674 上線，5 條全 [x]）：查獲 12/17 23:58 台北 TG 3827 擴題授權原話並補入案子頁（無須列待確認）；v159 修 cpe-rhead47-04 起始年 1952→1954、cae p2-w40 第 34 題補收 short、cae-rgap64-08 oast cowl 背風；刪本機／遠端 r88 舊分支與 handoff 舊檔並強化 loop/lane/integrate 腳本（wt-r36-gap 含未併入撞題改寫暫留）；案子頁 L17 刪 OpenAI 並對齊 PROGRESS；補查 5 組實景／制度細節與 showgap 抽讀 6 組。
 

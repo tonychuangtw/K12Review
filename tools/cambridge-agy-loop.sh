@@ -3,6 +3,29 @@
 # 由 systemd-run --user --unit=chinese-agy-expand 啟動，確保不受 60 分鐘對話逾時限制。
 set -uo pipefail
 
+# 依 2026-12-19 11:49 Tony 指示：擴題一律等 Tony 當次明確指示才開始，不可自動啟動。
+TONY_AUTH=""
+while (( $# > 0 )); do
+  case "$1" in
+    --by-tony)
+      TONY_AUTH="${2:-}"
+      shift 2
+      ;;
+    --by-tony=*)
+      TONY_AUTH="${1#--by-tony=}"
+      shift
+      ;;
+    *)
+      echo "未知參數：$1" >&2
+      exit 2
+      ;;
+  esac
+done
+if [[ -z "$TONY_AUTH" ]]; then
+  echo "⛔ 拒絕自動啟動：依 2026-12-19 Tony 指示，擴題必須等 Tony 明確指示開始才可執行（需傳入 --by-tony \"<依據>\"）。" >&2
+  exit 2
+fi
+
 CHINESE_DIR="/home/tonychuangtw/TelegramClaude/chinese"
 LAN="/home/tonychuangtw/TelegramClaude/LanExamMock"
 HANDOFF="$CHINESE_DIR/handoff"

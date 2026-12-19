@@ -9,6 +9,28 @@
 # ⛔ 不在 runner 跑（會把 brain 的 Claude 登入擠掉，見 chinese CLAUDE.md）。
 set -euo pipefail
 N=${1:?輪次}; G=${2:?A 或 B}
+shift 2
+TONY_AUTH=""
+while (( $# > 0 )); do
+  case "$1" in
+    --by-tony)
+      TONY_AUTH="${2:-}"
+      shift 2
+      ;;
+    --by-tony=*)
+      TONY_AUTH="${1#--by-tony=}"
+      shift
+      ;;
+    *)
+      echo "未知參數：$1" >&2
+      exit 2
+      ;;
+  esac
+done
+if [[ -z "$TONY_AUTH" ]]; then
+  echo "⛔ 拒絕自動啟動：依 2026-12-19 Tony 指示，擴題必須等 Tony 明確指示開始才可執行（需傳入 --by-tony \"<依據>\"）。" >&2
+  exit 2
+fi
 [[ $(hostname) == claudebot500 ]] || { echo "只在 brain 跑" >&2; exit 1; }
 REPO=$HOME/TelegramClaude/LanExamMock
 OUT=$HOME/TelegramClaude/chinese/handoff/lanes; mkdir -p "$OUT"
